@@ -37,8 +37,7 @@ Auditeur -d-> creation_post
 Auditeur -d-> signaler_contenu
 
 /' Artiste '/
-Artiste -u-> creer_compte
-Artiste -d-> partager_musique
+Artiste --|> Auditeur
 Artiste -d-> publier_nouveautes
 
 /' Administrateur '/
