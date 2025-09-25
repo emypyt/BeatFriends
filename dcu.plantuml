@@ -1,0 +1,50 @@
+@startuml dcu1
+left to right direction
+
+actor Auditeur
+actor Artiste
+actor Administrateur
+
+rectangle "BeatFriends" {
+    usecase "Créer un compte" as creer_compte
+    usecase "Se connecter" as connexion
+    usecase "Gérer son profil" as gerer_profil
+    usecase "Partager une musique" as partager_musique
+    usecase "Ajouter des amis" as ajouter_amis
+    usecase "Rechercher une musique" as recherche_musique
+    usecase "Intéragir avec le feed (commenter, liker, partager)" as interaction_feed
+    usecase "Créer un post" as creation_post
+    usecase "Signaler un contenu" as signaler_contenu
+    usecase "Publier des nouveautés" as publier_nouveautes
+    usecase "Modérer le contenu" as moderer_contenu
+    usecase "Gérer les signalements" as gerer_signalements
+    usecase "Censurer une musique" as censurer_musique
+    usecase "Supprimer un message" as supprimer_message
+    usecase "Bannir un compte" as bannir_compte
+}
+
+/' Auditeur '/
+Auditeur -u-> connexion
+creer_compte .u.> connexion : <<extend>>
+Auditeur -u-> gerer_profil
+gerer_profil .u.> connexion : <<include>>
+Auditeur -d-> partager_musique
+partager_musique .d.> ajouter_amis : <<include>>
+Auditeur -d-> recherche_musique
+Auditeur -d-> interaction_feed
+interaction_feed .d.> ajouter_amis : <<include>>
+Auditeur -d-> creation_post
+Auditeur -d-> signaler_contenu
+
+/' Artiste '/
+Artiste -u-> creer_compte
+Artiste -d-> partager_musique
+Artiste -d-> publier_nouveautes
+
+/' Administrateur '/
+Administrateur -d-> moderer_contenu
+Administrateur -d-> gerer_signalements
+moderer_contenu <.d. censurer_musique : <<extend>>
+moderer_contenu <.d. supprimer_message : <<extend>>
+moderer_contenu <.d. bannir_compte : <<extend>>
+@enduml
