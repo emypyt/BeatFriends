@@ -1,0 +1,26 @@
+
+@startuml authentification
+actor Utilisateur as utilisateur
+participant "Système" as systeme
+participant "Base de données" as bd
+
+
+utilisateur -> systeme : Authentifier()
+activate systeme
+systeme -> utilisateur : DemandeIdentifiants()
+utilisateur -> systeme : EnvoiIdentifiants(identifiants)
+
+systeme -> bd : VérificationIdentifiants(identifiants)
+activate bd
+bd --> systeme : ResultatVerification(valide/invalide)
+deactivate bd
+
+alt Identifiants valides
+    systeme -> utilisateur : AccèsAccordé()
+else Identifiants invalides
+    systeme -> utilisateur : AccèsRefusé()
+end
+
+deactivate utilisateur
+deactivate systeme
+@enduml
