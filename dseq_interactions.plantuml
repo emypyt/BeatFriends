@@ -1,0 +1,24 @@
+@startuml messagerie
+actor Utilisateur1 as utilisateur1
+actor Utilisateur2 as utilisateur2
+participant "Système" as systeme
+database "Base de données" as bd
+participant "Service de notification" as notification
+
+activate systeme
+utilisateur1 -> systeme : EnvoyerMessage(contenu, destinataire)
+systeme -> bd : EnregistrerMessage(contenu, expediteur, destinataire)
+activate bd
+bd --> systeme : ConfirmationEnregistrement(succès/échec)
+deactivate bd   
+
+alt Enregistrement réussi
+    systeme -> notification : NotifierDestinataire(destinataire)
+    activate notification
+    notification --> utilisateur2 : Notification("Vous avez un nouveau message")
+    deactivate notification
+else Enregistrement échoué
+    systeme -> utilisateur1 : AfficherErreur("Échec de l'envoi du message")
+end
+deactivate systeme
+@enduml
