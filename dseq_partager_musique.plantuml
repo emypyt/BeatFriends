@@ -1,0 +1,37 @@
+@startuml dseq_partagermusique
+actor "Utilisateur" as U
+participant "Interface" as interface
+participant "Base de données" as bdd
+
+U -> interface : ChoisirMusique(nomMusique, artiste)
+activate interface
+
+opt Utilisateur non identifié
+    ref over U,interface
+        Authentification(credentials)
+    end ref
+end
+
+interface -> bdd : VérifierExistence(nomMusique, artiste)
+activate bdd
+
+alt Musique inexistante
+    bdd --> interface :  Musique inexistante
+    interface -> U : MessageErreur("Musique inconnue")
+else Musique existante
+    bdd --> interface : Musique existante
+    deactivate bdd
+
+    interface -> bdd : RécupérerMusique(nomMusique, artiste)
+    activate bdd
+
+    bdd -> interface : InfosMusique(nom, artiste, genre, cover)
+    deactivate bdd
+
+    interface -> U : demanderDescription()
+    U -> interface : Description(message)
+
+    interface -> interface : EnregistrerPost(musique, description, utilisateur)
+    interface -> U : Confiramtion("Post réalisé avec succès")
+end
+@enduml
