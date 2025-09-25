@@ -1,26 +1,89 @@
-
 @startuml authentification
 actor Utilisateur as utilisateur
 participant "Système" as systeme
 participant "Base de données" as bd
 
-
-utilisateur -> systeme : Authentifier()
 activate systeme
-systeme -> utilisateur : DemandeIdentifiants()
-utilisateur -> systeme : EnvoiIdentifiants(identifiants)
 
-systeme -> bd : VérificationIdentifiants(identifiants)
-activate bd
-bd --> systeme : ResultatVerification(valide/invalide)
-deactivate bd
+loop Tant que tentatives < 3 et identifiants invalides
+    utilisateur -> systeme : Authentifier(identifiants)
+    systeme -> bd : VérificationIdentifiants(identifiants)
+    activate bd
+    bd --> systeme : ResultatVerification(valide/invalide)
+    deactivate bd
 
-alt Identifiants valides
-    systeme -> utilisateur : AccèsAccordé()
-else Identifiants invalides
-    systeme -> utilisateur : AccèsRefusé()
+    break Identifiants valides
+        systeme -> utilisateur : ConnexionRéussie()
+    end
+    alt Identifiants invalides
+        systeme --> utilisateur : AfficherMessageErreur("Identifiants invalides")
+    end
+
+
 end
 
-deactivate utilisateur
+alt 3 tentatives échouées
+    systeme -> utilisateur : BloquerConnexion()
+end
+
+deactivate systeme
+@enduml
+
+@startuml authentification2
+actor Utilisateur as utilisateur
+participant "Système" as systeme
+participant "Base de données" as bd
+
+activate systeme
+
+loop Tant que tentatives < 3 et identifiants invalides
+    utilisateur -> systeme : Authentifier(identifiants)
+    systeme -> bd : VérificationIdentifiants(identifiants)
+    activate bd
+    bd --> systeme : ResultatVerification(valide/invalide)
+    deactivate bd
+
+    alt Identifiants valides
+        systeme -> utilisateur : ConnexionRéussie()
+        break
+    end
+    else Identifiants invalides
+        systeme --> utilisateur : AfficherMessageErreur("Identifiants invalides")
+    end
+end
+
+alt 3 tentatives échouées
+    systeme -> utilisateur : BloquerConnexion()
+end
+
+deactivate systeme
+@enduml
+
+@startuml authentification3
+actor Utilisateur as utilisateur
+participant "Système" as systeme
+participant "Base de données" as bd
+
+activate systeme
+
+loop Tant que tentatives < 3 et identifiants invalides
+    utilisateur -> systeme : Authentifier(identifiants)
+    systeme -> bd : VérificationIdentifiants(identifiants)
+    activate bd
+    bd --> systeme : ResultatVerification(valide/invalide)
+    deactivate bd
+
+    alt Identifiants valides
+        systeme -> utilisateur : ConnexionRéussie()
+        break
+    else Identifiants invalides
+        systeme --> utilisateur : AfficherMessageErreur("Identifiants invalides")
+    end
+end
+
+alt 3 tentatives échouées
+    systeme -> utilisateur : BloquerConnexion()
+end
+
 deactivate systeme
 @enduml
