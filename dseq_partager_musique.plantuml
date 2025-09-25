@@ -33,5 +33,6 @@ else Musique existante
 
     interface -> interface : EnregistrerPost(musique, description, utilisateur)
     interface -> U : Confiramtion("Post réalisé avec succès")
+    deactivate interface
 end
 @enduml
