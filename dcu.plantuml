@@ -1,7 +1,7 @@
 @startuml dcu1
 left to right direction
 
-actor Auditeur
+actor Utilisateur
 actor Artiste
 actor Administrateur
 
@@ -9,10 +9,10 @@ rectangle "BeatFriends" {
     usecase "Créer un compte" as creer_compte
     usecase "Se connecter" as connexion
     usecase "Gérer son profil" as gerer_profil
-    usecase "Partager une musique" as partager_musique
+    usecase "Envoyer ou partager des messages et publications \nvia la messagerie privé" as messagerie
     usecase "Ajouter des amis" as ajouter_amis
     usecase "Rechercher une musique" as recherche_musique
-    usecase "Intéragir avec le feed (commenter, liker, partager)" as interaction_feed
+    usecase "Intéragir avec le feed \n(commenter, liker, partager)" as interaction_feed
     usecase "Créer un post" as creation_post
     usecase "Signaler un contenu" as signaler_contenu
     usecase "Publier des nouveautés" as publier_nouveautes
@@ -24,21 +24,22 @@ rectangle "BeatFriends" {
 }
 
 /' Auditeur '/
-Auditeur -u-> connexion
+Utilisateur -u-> connexion
 creer_compte .u.> connexion : <<extend>>
-Auditeur -u-> gerer_profil
-gerer_profil .u.> connexion : <<include>>
-Auditeur -d-> partager_musique
-partager_musique .d.> ajouter_amis : <<include>>
-Auditeur -d-> recherche_musique
-Auditeur -d-> interaction_feed
-interaction_feed .d.> ajouter_amis : <<include>>
-Auditeur -d-> creation_post
-Auditeur -d-> signaler_contenu
+Utilisateur -u-> gerer_profil
+connexion .d.> gerer_profil : <<extend>>
+Utilisateur -d-> messagerie
+Utilisateur -d-> ajouter_amis
+ajouter_amis .d.> messagerie : <<extend>>
+Utilisateur -d-> recherche_musique
+Utilisateur -d-> interaction_feed
+ajouter_amis .u.> interaction_feed : <<extend>>
+Utilisateur -d-> creation_post
+Utilisateur -d-> signaler_contenu
 
 /' Artiste '/
-Artiste --|> Auditeur
-Artiste -d-> publier_nouveautes
+Artiste --|> Utilisateur
+Artiste -u-> publier_nouveautes
 
 /' Administrateur '/
 Administrateur -d-> moderer_contenu
