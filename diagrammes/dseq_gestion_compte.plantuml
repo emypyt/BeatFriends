@@ -1,0 +1,85 @@
+
+@startuml authentification
+actor Utilisateur as U
+participant "Système" as S
+database "Base de données" as BD
+
+activate S
+
+loop Tant que tentatives < 3 et identifiants invalides
+    U -> S : Authentifier(identifiants)
+    S -> BD : VérificationIdentifiants(identifiants)
+    activate BD
+    BD --> S : ResultatVerification(valide/invalide)
+    deactivate BD
+
+    alt Identifiants valides
+        S -> U : ConnexionRéussie()
+    else Identifiants invalides
+        S --> U : AfficherMessageErreur("Identifiants invalides")
+    end
+end
+
+alt 3 tentatives échouées
+    S -> U : BloquerConnexion()
+end
+
+deactivate S
+@enduml
+
+@startuml creation_profil
+actor Utilisateur as U
+participant "Système" as S
+database "Base de données" as DB
+participant "Service Musique" as M 
+
+U -> S : CréationOuModificationProfil()
+activate S
+opt Profil existant
+    S -> DB : RecupererProfil(UtilisateurID)
+    activate DB
+    DB --> S : InfosProfil()
+    deactivate DB
+end
+
+S -> U : AfficherFormulaire()
+
+loop Saisie de 3 musiques préférées
+    U -> S : RechercheMusique(nom_musique)
+    S -> M  : InterrogeBDMusique(nom_musique)
+    activate M 
+    M  --> S : RetourneListeMusiques(musiques)
+    deactivate M 
+    S -> U : AfficheSuggestionsMusiques(musiques)
+    U -> S : SélectionneMusique(musique)
+end
+
+loop Saisie de 3 genres préférés
+    U -> S : SaisitGenre(genre)
+    S -> M  : InterrogeBDGenre(genre)
+    activate M 
+    M  --> S : RetourneListeGenres(genres)
+    deactivate M 
+    S -> U : AfficheSuggestionsGenres(genres)
+    U -> S : SélectionneGenre(genre)
+end
+
+loop Saisie de 3 artistes préférés
+    U -> S : RechercheArtiste(nom_artiste)
+    S -> M  : InterrogeBDArtiste(nom_artiste)
+    activate M 
+    M  --> S : RetourneListeArtistes(artistes)
+    deactivate M 
+    S -> U : AfficheSuggestionsArtistes(artistes)
+    U -> S : SélectionneArtiste(artiste)
+end
+
+U -> S : ValiderProfil()
+S -> DB : EnregistrerProfil(profil)
+activate DB
+DB --> S : ConfirmationEnregistrement()
+deactivate DB
+S --> U : AfficheConfirmation("Profil créé avec succès")
+
+deactivate S
+@enduml

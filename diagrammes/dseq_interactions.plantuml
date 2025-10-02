@@ -1,3 +1,7 @@
+@startuml abonnement 
+//à insérer par sacha 
+@enduml
+
 @startuml messagerie
 actor Utilisateur1 as utilisateur1
 actor Utilisateur2 as utilisateur2
@@ -22,3 +26,11 @@ else Enregistrement échoué
 end
 deactivate systeme
 @enduml
+
+@startuml partager_post 
+//à insérer par emy 
+@enduml
+
+@startuml commentaire 
+//à faire
+@enduml 

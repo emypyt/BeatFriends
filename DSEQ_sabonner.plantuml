@@ -1,0 +1,74 @@
+@startuml sabonner
+
+actor "Utilisateur 1" as U1
+actor "Utilisateur 2" as U2
+participant "Système" as S 
+
+U1->S : Suivre(idUtillisateur2)
+alt Utilisateur 2 = compte privé
+    S->U2 : NotifDemandeAjout()
+    alt Demande accepté
+    S->S : MaJ nombre abo et déverouillage profil
+    S->U1 : NotifAcceptation()
+    else Demande Refusé
+    S->S : retour à l'etat de relation initial
+    end alt
+else Utilisateur 2 = compte public
+    S->U2 : NotifAjout()
+    S->S : MaJ nombre abonné 
+end
+@enduml
+
+
+@startuml proposition leia
+
+actor "Utilisateur 1" as U1
+actor "Utilisateur 2" as U2
+participant "Système" as S 
+database "Base de données" as BD
+participant "Système de notification" as NS
+
+U1->S : Suivre(idUtillisateur2)
+activate S
+S->BD : EnregistrerRelation(U1, U2, "en_attente")
+activate BD
+BD->S : ConfirmationEnregistrement()
+deactivate BD
+
+alt Utilisateur 2 = compte privé
+    S->NS : DemandeAjout(U1, U2)
+    activate NS
+    NS->U2 : EnvoyerNotifDemandeAjout("l'utilisateur U1 souhaite vous suivre")
+    deactivate NS
+
+    alt Demande acceptée
+    S->BD : MaJRelation(U1, U2, "abonné")
+    activate BD
+    BD->S : ConfirmationMiseAJour()
+    deactivate BD
+    S->S : DeverrouillageProfil(U1, U2)
+    S->NS : Acceptation(U1, U2)
+    activate NS
+    NS->U1 : EnvoyerNotifAcceptation(U1)
+    deactivate NS
+
+    else Demande refusée
+    S->BD : SupprimerRelation(U1, U2)
+    activate BD
+    BD->S : ConfirmationSuppression()
+    deactivate BD
+    end alt
+
+else Utilisateur 2 = compte public
+    S->BD : EnregistrerRelation(U1, U2, "abonné")
+    activate BD
+    BD->S : ConfirmationEnregistrement()
+    deactivate BD
+    S->NS : NouvelAbonnement(U1, U2)
+    activate NS
+    NS->U2 : EnvoyerNotifAjout("U1 vous suit maintenant")
+    deactivate NS
+end
+
+deactivate S
+@enduml
