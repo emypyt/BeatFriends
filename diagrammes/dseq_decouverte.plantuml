@@ -1,3 +1,23 @@
 @startuml suggestion_artiste (sur la carte)
+actor "Utilisateur" as U
+participant "Systeme" as S
+participant "Base de données" as BD
+
+S -> U : AfficherCarte()
+activate S
+U -> S : SélectionnerGenre(genre)
+
+U -> S : SélectionnerPays(pays)
+S -> BD : RechercherArtistes(genre, pays)
+activate BD
+alt Aucun résultat
+    BD --> S : ListeVide
+    S -> U : AfficherMessage("Aucun artiste trouvé")
+else Artistes trouvés
+    BD --> S : ListeArtistes
+    deactivate BD
+    S -> U : AfficherListeArtistes(ListeArtistes)
+    deactivate S
+end
 @enduml 
 
