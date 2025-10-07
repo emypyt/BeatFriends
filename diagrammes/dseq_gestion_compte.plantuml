@@ -27,7 +27,7 @@ end
 deactivate S
 @enduml
 
-@startuml creation_profil
+@startuml creation ou modification profil
 actor Utilisateur as U
 participant "Système" as S
 database "Base de données" as DB
@@ -45,33 +45,33 @@ end
 S -> U : AfficherFormulaire()
 
 loop Saisie de 3 musiques préférées
-    U -> S : RechercheMusique(nom_musique)
-    S -> M  : InterrogeBDMusique(nom_musique)
+    U -> S : RechercherMusique(nomMusique)
+    S -> M  : InterrogerBDMusique(nomMusique)
     activate M 
-    M  --> S : RetourneListeMusiques(musiques)
+    M  --> S : RetournerListeMusiques(musiques)
     deactivate M 
-    S -> U : AfficheSuggestionsMusiques(musiques)
-    U -> S : SélectionneMusique(musique)
+    S -> U : AfficherSuggestionsMusiques(musiques)
+    U -> S : SélectionnerMusique(musique)
 end
 
 loop Saisie de 3 genres préférés
-    U -> S : SaisitGenre(genre)
-    S -> M  : InterrogeBDGenre(genre)
+    U -> S : SaisirGenre(genre)
+    S -> M  : InterrogerBDGenre(genre)
     activate M 
-    M  --> S : RetourneListeGenres(genres)
+    M  --> S : RetournerListeGenres(genres)
     deactivate M 
-    S -> U : AfficheSuggestionsGenres(genres)
-    U -> S : SélectionneGenre(genre)
+    S -> U : AfficherSuggestionsGenres(genres)
+    U -> S : SélectionnerGenre(genre)
 end
 
 loop Saisie de 3 artistes préférés
-    U -> S : RechercheArtiste(nom_artiste)
-    S -> M  : InterrogeBDArtiste(nom_artiste)
+    U -> S : RechercherArtiste(nomArtiste)
+    S -> M  : InterrogerBDArtiste(nomArtiste)
     activate M 
-    M  --> S : RetourneListeArtistes(artistes)
+    M  --> S : RetournerListeArtistes(artistes)
     deactivate M 
-    S -> U : AfficheSuggestionsArtistes(artistes)
-    U -> S : SélectionneArtiste(artiste)
+    S -> U : AfficherSuggestionsArtistes(artistes)
+    U -> S : SélectionnerArtiste(artiste)
 end
 
 U -> S : ValiderProfil()
