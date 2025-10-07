@@ -134,6 +134,8 @@ opt Contenu inapproprié
     A -> S : SuppressionMessage(message)
     S -> BD : SuppressionMessage(message)
     BD --> S: Message supprimé
+    deactivate BD
     S -> U : AfficherMessage("Votre commentaire a été jugé comme inapproprié")
+    deactivate S
 end
 @enduml
