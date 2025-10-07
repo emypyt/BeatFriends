@@ -10,7 +10,7 @@ U1->S : Suivre(idUtillisateur2)
 activate S
 S->BD : EnregistrerRelation(U1, U2, "en_attente")
 activate BD
-BD->S : ConfirmationEnregistrement()
+BD-->S : ConfirmationEnregistrement()
 deactivate BD
 
 alt Utilisateur 2 = compte privé
@@ -22,7 +22,7 @@ alt Utilisateur 2 = compte privé
     alt Demande acceptée
     S->BD : MaJRelation(U1, U2, "abonné")
     activate BD
-    BD->S : ConfirmationMiseAJour()
+    BD-->S : ConfirmationMiseAJour()
     deactivate BD
     S->S : DeverrouillageProfil(U1, U2)
     S->NS : Acceptation(U1, U2)
@@ -33,14 +33,14 @@ alt Utilisateur 2 = compte privé
     else Demande refusée
     S->BD : SupprimerRelation(U1, U2)
     activate BD
-    BD->S : ConfirmationSuppression()
+    BD-->S : ConfirmationSuppression()
     deactivate BD
     end alt
 
 else Utilisateur 2 = compte public
     S->BD : EnregistrerRelation(U1, U2, "abonné")
     activate BD
-    BD->S : ConfirmationEnregistrement()
+    BD-->S : ConfirmationEnregistrement()
     deactivate BD
     S->NS : NouvelAbonnement(U1, U2)
     activate NS
