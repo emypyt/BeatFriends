@@ -78,9 +78,62 @@ deactivate systeme
 @enduml
 
 @startuml partager_post 
-//à insérer par emy 
+actor "Utilisateur" as U
+participant "Système" as S
+database "Base de données" as BD
+
+U -> S : ChoisirMusique(nomMusique, artiste)
+activate S
+
+opt Utilisateur non identifié
+    ref over U,S
+        Authentification(credentials)
+    end ref
+end
+
+S -> BD : VérifierExistence(nomMusique, artiste)
+activate BD
+
+alt Musique inexistante
+    BD --> S :  Musique inexistante
+    S -> U : MessageErreur("Musique inconnue")
+else Musique existante
+    BD --> S : Musique existante
+    deactivate BD
+
+    S -> BD : RécupérerMusique(nomMusique, artiste)
+    activate BD
+
+    BD -> S : InfosMusique(nom, artiste, genre, cover)
+    deactivate BD
+
+    S -> U : demanderDescription()
+    U -> S : Description(message)
+
+    S -> S : EnregistrerPost(musique, description, utilisateur)
+    S -> U : Confiramtion("Post réalisé avec succès")
+    deactivate S
+end
 @enduml
 
 @startuml commentaire 
-//à faire
-@enduml 
+actor "Utilisateur" as U
+actor "Administrateur" as A
+participant "Système" as S
+database "Base de données" as BD
+
+U -> S: PosterCommentaire(commentaire)
+activate S
+
+S -> BD: StockerCommentaire(commentaire)
+activate BD
+
+S -> A : DemanderVérification(commentaire)
+
+opt Contenu inapproprié
+    A -> S : SuppressionMessage(message)
+    S -> BD : SuppressionMessage(message)
+    BD --> S: Message supprimé
+    S -> U : AfficherMessage("Votre commentaire a été jugé comme inapproprié")
+end
+@enduml
