@@ -1,0 +1,38 @@
+@font-face { /* texte logo */
+    font-family: 'Micro5'; 
+    src: url("../fonts/Micro_5/Micro5-Regular.ttf") format('truetype');
+}
+
+@font-face { /* titre */
+    font-family: 'Daydream';
+    src: url("../fonts/daydream_3/Daydream\ DEMO.otf") format('truetype');
+}
+
+@font-face { /* police intermédiaire */
+    font-family: 'Minecraftia';
+    src: url("../fonts/minecraftia/Minecraftia-Regular.ttf") format('truetype');
+}
+
+@font-face { /* petit texte */
+    font-family: 'Afacad';
+    src: url("../fonts/Afacad/Afacad-VariableFont_wght.ttf") format('truetype');
+}
+
+
+header h1{
+    font-family: Micro5;
+    color: #063970;
+}
+
+header a{
+    font-family: Daydream;
+}
+
+footer{
+    font-family: Afacad;
+}
+
+a{
+    text-decoration: none;
+    color : black
+}
