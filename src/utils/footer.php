@@ -1,5 +1,5 @@
         <footer>
-            <p>Coyright</p>
+            <p>Copyright</p>
             <p>Privacy policy</p>
             <p>Contact</p>
         </footer>

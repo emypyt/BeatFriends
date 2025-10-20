@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="210mm"
-   height="297mm"
-   viewBox="0 0 210 297"
+   width="56.652996mm"
+   height="56.653mm"
+   viewBox="0 0 56.652996 56.653"
    version="1.1"
    id="svg1"
    xml:space="preserve"
@@ -15,7 +15,7 @@
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
      id="namedview1"
-     pagecolor="#ffffff"
+     pagecolor="#000000"
      bordercolor="#000000"
      borderopacity="0.25"
      inkscape:showpageshadow="2"
@@ -23,9 +23,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="1.9477379"
-     inkscape:cx="531.38566"
-     inkscape:cy="503.9179"
+     inkscape:zoom="0.48693448"
+     inkscape:cx="388.14257"
+     inkscape:cy="226.92992"
      inkscape:window-width="1920"
      inkscape:window-height="991"
      inkscape:window-x="-9"
@@ -35,8 +35,8 @@
      showgrid="true"><inkscape:grid
        id="grid2"
        units="mm"
-       originx="0"
-       originy="0"
+       originx="-59.760193"
+       originy="-102.75474"
        spacingx="0.99999998"
        spacingy="1"
        empcolor="#0099e5"
@@ -49,7 +49,8 @@
      id="defs1" /><g
      inkscape:label="Calque 1"
      inkscape:groupmode="layer"
-     id="layer1"><path
+     id="layer1"
+     transform="translate(-59.760193,-102.75474)"><path
        id="path4"
        style="fill:#063970;stroke-width:0;stroke-linecap:round"
        d="m 116.41319,131.08124 a 28.3265,28.3265 0 0 1 -28.326497,28.3265 28.3265,28.3265 0 0 1 -28.3265,-28.3265 28.3265,28.3265 0 0 1 28.3265,-28.3265 28.3265,28.3265 0 0 1 28.326497,28.3265 z" /><path

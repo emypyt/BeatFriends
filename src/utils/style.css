@@ -18,21 +18,112 @@
     src: url("../fonts/Afacad/Afacad-VariableFont_wght.ttf") format('truetype');
 }
 
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Inclure la bordure et le padding dans la taille totale des éléments */
+}
 
-header h1{
+header h1{ /*titre beatfriends*/
     font-family: Micro5;
+    font-size: 30px;
     color: #063970;
 }
 
-header a{
+h2{ /*titre des pages*/
     font-family: Daydream;
+    font-size: 20px;
+    color: #ffffff;
+    text-align: center;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Centre verticalement */
+  color: white;
+  /* background-color: red; */
+  padding: 8px;
+}
+
+img{
+    margin-left: 8px;
+}
+
+a{ /*liens vers autres pages*/
+    text-decoration: none;
+}
+
+.gauche { /*logo + titre*/
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espace entre le logo et le titre */
 }
 
 footer{
     font-family: Afacad;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    /* background-color: red; */
 }
 
-a{
-    text-decoration: none;
-    color : black
+.bouton{
+    font-family: Minecraftia;
+    font-size: 10px;
+    background-color: #456698;
+    color: white;
+    padding: 0px 6px;
+    box-shadow: 2px 2px 5px #00000040; /*ombre*/
+    text-align: center;
 }
+
+header .bouton{ /*boutons du header*/
+    font-family: Daydream;
+    padding: 6px 12px;
+    margin-right: 8px; /*marge à droite de chaque bouton*/
+}
+
+.bouton:hover{
+    background-color: #456698;
+    color: #ffffff80;
+    text-decoration: none;
+}
+
+.atouts{ /*liste atouts page index*/
+    font-family: Afacad;
+    font-size: 17px;
+    background-color: #456698;
+    color: white;
+    padding: 6px 20px;
+    padding-right: 40px;
+    box-shadow: 2px 2px 5px #00000040; /*ombre*/
+}
+
+.index{ /*page index*/
+    background-color: #063970;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+}
+
+.centre{ /*image et atouts page index*/
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    margin: 15px;
+    gap: 320px;
+
+    /* background-image: url("../img/musiqueBlancFlou.svg"); */
+    background-size: cover;        /* adapte l'image au conteneur */
+    background-position: center;   /* centre l'image */
+    width: 100%;                   /* nécessaire pour que le fond occupe tout le conteneur */
+    min-height: 300px;             /* donne de la hauteur pour que le fond soit visible */
+}
+
+
+
+
