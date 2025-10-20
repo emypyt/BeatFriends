@@ -1,14 +1,14 @@
 @startuml suggestion_artiste (sur la carte)
 actor "Utilisateur" as U
-participant "Systeme" as S
-participant "Base de données" as BD
+participant "Système" as S
+database "Base de données" as BD
 
 S -> U : AfficherCarte()
 activate S
 U -> S : SélectionnerGenre(genre)
 
-U -> S : SélectionnerPays(pays)
-S -> BD : RechercherArtistes(genre, pays)
+U -> S : SélectionnerRégion(région)
+S -> BD : RechercherArtistes(genre, région)
 activate BD
 alt Aucun résultat
     BD --> S : ListeVide
