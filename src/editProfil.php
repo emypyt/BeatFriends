@@ -1,4 +1,5 @@
-<?php require_once('utils/header.php');?>
+<?php require_once('utils/header.php');
+require_once('utils/fonctionsEditProfil.php');?>
 
 <?php 
     if (!isset($_SESSION['connecte']) || $_SESSION['connecte'] !== 'connecte') {
