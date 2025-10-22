@@ -13,4 +13,32 @@
         $stmt->execute([$nom, $tel, $mdp, $pseudo, $dateNaiss]);
     }
 
+    function getHashEmail($conn, $email){
+        $stmt = $conn->prepare("Select mdp from Utilisateur where email = ?;");
+        $stmt->execute([$email]);
+        $res = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $res ? $res['mdp'] : null;
+    }
+
+    function getHashPseudo($conn, $pseudo){
+        $stmt = $conn->prepare("Select mdp from Utilisateur where pseudo = ?;");
+        $stmt->execute([$pseudo]);
+        $res = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $res ? $res['pseudo'] : null;
+    }
+
+    function getHashTel($conn, $tel){
+        $stmt = $conn->prepare("Select mdp from Utilisateur where tel = ?;");
+        $stmt->execute([$tel]);
+        $res = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $res ? $res['tel'] : null;
+    }
+
+    function verifyPseudo($conn, $pseudo){
+        $stmt = $conn->prepare("Select pseudo from Utilisateur where pseudo = ?;");
+        $stmt->execute([$pseudo]);
+        $res = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $res ? $res['pseudo'] : null;
+    }
+
 ?>

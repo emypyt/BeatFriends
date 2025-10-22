@@ -1,5 +1,6 @@
 <?php
     include_once("./utils/header.php") ;
+include_once("./utils/pdo.php") ;
 
     $msgNomVide = null ;
     $msgPseudoVide = null ;
@@ -7,6 +8,7 @@
     $msgCoorVide = null ;
     $msgPseudoLong = null ;
     $msgCoorInvalide = null ;
+    $msgPseudoUtilise = null ;
     $msgAge = null ;
 
     $_SESSION['connecte'] = null ;
@@ -27,7 +29,9 @@
         else if(strlen($_POST['pseudo'])>50){
             $msgPseudoLong = "Your username can handle 50 characters only" ;
         }
-
+        else if(verifyPseudo($connexion, $_POST['pseudo']) != null){
+            $msgPseudoUtilise = "Your username is already taken" ;
+        }
 
         else{
             $verifMail = filter_var($_POST['coordonnees'], FILTER_VALIDATE_EMAIL);
@@ -66,24 +70,25 @@
 <form method="POST">
     <label>
         Name
-        <input type="text" name="nom" require>
+        <input type="text" name="nom" required>
         <?php affMessErr($msgNomVide) ;?>
     </label>
     <label>
         Username
-        <input type="text" name="pseudo" require>
+        <input type="text" name="pseudo" required>
         <?php affMessErr($msgPseudoVide) ;
-                affMessErr($msgPseudoLong) ;?>
+                affMessErr($msgPseudoLong) ;
+                affMessErr($msgPseudoUtilise) ;?>
     </label>
     <label>
         Email or phone number
-        <input type="text" name="coordonnees" require >
+        <input type="text" name="coordonnees" required >
         <?php affMessErr($msgCoorVide) ;
                 affMessErr($msgCoorInvalide) ;?>
     </label>
     <label>
         Date of birth
-        <input type="date" name="dateNaiss" require>
+        <input type="date" name="dateNaiss" required>
         format MM/DD/YYYY
         <?php affMessErr($msgNaissVide) ;
                 affMessErr($msgAge) ;?>
