@@ -4,8 +4,8 @@
 }
 
 @font-face { /* titre */
-    font-family: 'Daydream';
-    src: url("../fonts/daydream_3/Daydream\ DEMO.otf") format('truetype');
+    font-family: Daydream;
+    src: url("../fonts/daydream_3/Daydream.otf") format('truetype');
 }
 
 @font-face { /* police intermédiaire */
@@ -122,6 +122,35 @@ header .bouton{ /*boutons du header*/
     background-position: center;   /* centre l'image */
     width: 100%;                   /* nécessaire pour que le fond occupe tout le conteneur */
     min-height: 300px;             /* donne de la hauteur pour que le fond soit visible */
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    height : 50vh ;
+}
+
+label{
+    display: flex;
+    flex-direction: column;
+    font-family: Minecraftia;
+    color: #456698;
+}
+
+.titre{
+    display : flex ;
+    justify-content: center;
+    align-items: center;
+    height: 20vh;
+    color : #063970;
+    font-family: Daydream;
+    font-size: 1em;
+}
+
+span{
+    font-size: x-small;
 }
 
 

@@ -1,6 +1,6 @@
 <?php
     include_once("./utils/header.php") ;
-include_once("./utils/pdo.php") ;
+//include_once("./utils/pdo.php") ;
 
     $msgNomVide = null ;
     $msgPseudoVide = null ;
@@ -65,7 +65,7 @@ include_once("./utils/pdo.php") ;
     }
 ?>
 
-<h1>Create your account</h1>
+<div class = "titre"><h1>Create your account</h1></div>
 
 <form method="POST">
     <label>
@@ -89,7 +89,7 @@ include_once("./utils/pdo.php") ;
     <label>
         Date of birth
         <input type="date" name="dateNaiss" required>
-        format MM/DD/YYYY
+        <span>format MM/DD/YYYY</span>
         <?php affMessErr($msgNaissVide) ;
                 affMessErr($msgAge) ;?>
     </label>

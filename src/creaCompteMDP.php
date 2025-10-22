@@ -44,7 +44,7 @@ $msgDiff = null ;
     }
 ?>
 
-<h1>Create your account</h1>
+<div class="titre"><h1>Create your account</h1></div>
 
 <form method="POST">
     <label>
