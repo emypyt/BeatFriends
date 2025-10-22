@@ -6,6 +6,8 @@
     $msgNaissVide = null ;
     $msgCoorVide = null ;
     $msgPseudoLong = null ;
+    $msgCoorInvalide = null ;
+    $msgAge = null ;
 
     $_SESSION['connecte'] = null ;
 
@@ -25,29 +27,36 @@
         else if(strlen($_POST['pseudo'])>50){
             $msgPseudoLong = "Your username can handle 50 characters only" ;
         }
-        else if(!filter_var(($_POST['coordonnees']), FILTER_VALIDATE_EMAIL) || !filter_var(($_POST['coordonneed']), "^0[0-9]{9}$")){
-            $msgCoorInvalide = "Please enter a correct email or phone number" ;
-        }
+
+
         else{
-            $birthDate = $_POST['dateNaiss'] ;
-            $dateActu = time() ;
-            $age = $dateActu - $birthDate ;
-            if($age<12){
-                $msgAge = "L'age requis pour se connecter est de 12 ans minimum" ;
+            $verifMail = filter_var($_POST['coordonnees'], FILTER_VALIDATE_EMAIL);
+            $verifNum = preg_match("/^0[0-9]{9}$/", $_POST['coordonnees']) ;
+            if(!$verifMail && !$verifNum){
+                $msgCoorInvalide = "Please enter a correct email or phone number" ;
             }
             else{
-                $_SESSION['nom'] = $_POST['nom'] ;
-                $_SESSION['dateNaiss'] = $_POST['dateNaiss'] ;
-                $_SESSION['pseudo'] = $_POST['pseudo'] ;
-                if(filter_var(($_POST['coordonnees']), FILTER_VALIDATE_EMAIL)){
-                    $_SESSION['email'] = $_POST['coordonnees'] ; 
+                $birthDate = new DateTime($_POST['dateNaiss']) ;
+                $dateActu = new DateTime();
+                $age = $birthDate->diff($dateActu)->y; ;
+                if($age<12){
+                    $msgAge = "L'age requis pour se connecter est de 12 ans minimum" ;
                 }
                 else{
-                    $_SESSION['telephone'] = $_POST['coordonnees'] ;
+                    $_SESSION['nom'] = $_POST['nom'] ;
+                    $_SESSION['dateNaiss'] = $birthDate;
+                    $_SESSION['pseudo'] = $_POST['pseudo'] ;
+                    if(filter_var(($_POST['coordonnees']), FILTER_VALIDATE_EMAIL)){
+                        $_SESSION['email'] = $_POST['coordonnees'] ;
+                    }
+                    else{
+                        $_SESSION['telephone'] = $_POST['coordonnees'] ;
+                    }
+                    header("Location: ./creaCompteMDP.php") ;
+                    exit() ;
                 }
-                header("Location: ./creaCompteMDP.php") ;
-                exit() ;
             }
+
         }
     }
 ?>
@@ -82,4 +91,4 @@
     <button type="submit">Continue -></button>
 </form>
 
-<?php include_once("footer.php") ; ?>
+<?php include_once("./utils/footer.php") ; ?>
