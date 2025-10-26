@@ -24,59 +24,136 @@
     box-sizing: border-box; /* Inclure la bordure et le padding dans la taille totale des éléments */
 }
 
-header h1{ /*titre beatfriends*/
-    font-family: Micro5;
-    font-size: 30px;
-    color: #063970;
+/* STRUCTURE ------------------------------------------------------------------------------------------------------*/
+
+header, footer {
+    font-family: Afacad;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Centre verticalement */
+    color: white;
+    /* background-color: red; */
+    padding: 8px;
+    height: 70px;
 }
 
-h2{ /*titre des pages*/
-    font-family: Daydream;
-    font-size: 20px;
-    color: #ffffff;
-    text-align: center;
+footer{
+    padding-left: 20px;
+    padding-right: 20px;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center; /* Centre verticalement */
-  color: white;
-  /* background-color: red; */
-  padding: 8px;
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* La page fait toujours au moins la hauteur de l’écran */
+}
+
+
+main { /* Le main va s’étirer pour occuper tout l’espace libre */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.logo{ /*pour que le logo et le titre soient alignés*/
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 img{
     margin-left: 8px;
 }
 
-a{ /*liens vers autres pages*/
-    text-decoration: none;
-}
-
 .gauche { /*logo + titre*/
-  display: flex;
-  align-items: center;
-  gap: 10px; /* Espace entre le logo et le titre */
-}
-
-footer{
-    font-family: Afacad;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 8px;
-    /* background-color: red; */
+    gap: 10px; /* Espace entre le logo et le titre */
 }
 
+/* TYPOGRAPHIE -----------------------------------------------------------------------------------------------------*/
+
+.logo h1{ /*titre beatfriends*/
+    font-family: Micro5;
+    font-size: 30px;
+    color: #063970;
+    padding-bottom: 10px;
+}
+
+h1{ /*titre des pages*/
+    font-family: Daydream;
+    font-size: 25px;
+    color: white;
+    text-align: center;
+    padding-top: 10px;
+}
+
+.home h3{ /*noms des utilisateurs dans le feed*/
+    font-family: Minecraftia;
+    font-size: 20px;
+    color: white;
+    margin-bottom: 5px;
+    padding-top: 10px;
+    line-height: 1;
+
+}
+
+.home h1{ /*titre page home*/
+    text-align: left;
+}
+
+a{ /*liens vers autres pages*/
+    text-decoration: none;
+    color: #456698;
+}
+
+.copyrights a, .privacy a, .terms a{ /*liens footer*/
+    text-decoration: none;
+    color : #f8a62b
+
+}
+
+p{
+    font-family: Afacad;
+    color: white;
+}
+
+label{
+    display: flex;
+    flex-direction: column;
+    font-family: Minecraftia;
+    color: #456698;
+    padding-bottom: 20px;
+    /*pour supprimer l'espace en dessous du texte*/
+    padding-top: 8px;
+    line-height: 1;
+}
+
+.createAccount h1, .contact-form h1{ /*titre page création de compte et contact*/
+    font-size: 25px;
+    color : #063970;
+    font-family: Daydream;
+    margin-bottom: 10px;
+}
+
+.createAccount span{ /*petit texte sous formulaires*/
+    font-size: x-small;
+    padding-top: 10px;
+}
+
+/*BOUTONS-------------------------------------------------------------------------------------------------------*/
 .bouton{
     font-family: Minecraftia;
-    font-size: 10px;
+    font-size: 14px;
     background-color: #456698;
     color: white;
     padding: 0px 6px;
     box-shadow: 2px 2px 5px #00000040; /*ombre*/
     text-align: center;
+    padding-top: 10px;
+    line-height: 1;
+
 }
 
 header .bouton{ /*boutons du header*/
@@ -91,6 +168,98 @@ header .bouton{ /*boutons du header*/
     text-decoration: none;
 }
 
+/*
+.index .bouton{
+    margin-top: 120px;
+}
+*/
+.boutonCote{
+    font-family: Minecraftia;
+    background-color: #456698;
+    color: #ffffff80;
+    display: inline-block;
+    text-align: center;
+    box-shadow: 2px 2px 5px #00000040;
+    padding: 0px 10px;
+    border-radius: 12px;
+    padding-top: 10px;
+    line-height: 1;
+}
+
+.boutonCote:hover{
+    background-color: #456698;
+    color: white;
+}
+
+/* PAGES ET BLOCS ---------------------------------------------------------------------------------------------------*/
+
+main .index{ /*page index et home*/
+    background-color: #063970;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    flex: 1; /*prend toute la place disponible*/
+}
+
+main .home{ /*page index et home*/
+    background-color: #063970;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    flex:1;
+}
+
+
+main .createAccount, main .contact-form{ /*page 1 création de compte*/
+    display: flex;
+    flex-direction: column;
+    flex:1;
+
+    /*image de fond*/
+    background-image: url("../img/musiqueGrisFlou.svg");
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    min-height: 300px;
+}
+
+main .index{
+    background-image: url("../img/musiqueBlancFlou.svg");
+    background-size: cover;        /* adapte l'image au conteneur */
+    background-position: center;   /* centre l'image */
+    width: 100%;                   /* nécessaire pour que le fond occupe tout le conteneur */
+    min-height: 300px;             /* donne de la hauteur pour que le fond soit visible */
+}
+
+.centre{ /*image et atouts page index*/
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    margin: 15px;
+    gap: 320px;
+    margin-top: 60px;
+    margin-bottom: 100px;
+}
+
+.privacy, .copyrights, .terms{
+    background-color: #063970;
+    color: white;
+    font-family: Afacad;
+}
+
+.menuBoutons{ /*menu boutons gauche page home*/
+    position: static; /* plus fixé */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    padding-left: 10px;
+    
+}
+
 .atouts{ /*liste atouts page index*/
     font-family: Afacad;
     font-size: 17px;
@@ -101,57 +270,40 @@ header .bouton{ /*boutons du header*/
     box-shadow: 2px 2px 5px #00000040; /*ombre*/
 }
 
-.index{ /*page index*/
-    background-color: #063970;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 15px;
-}
 
-.centre{ /*image et atouts page index*/
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-around;
-    margin: 15px;
-    gap: 320px;
-
-    /* background-image: url("../img/musiqueBlancFlou.svg"); */
-    background-size: cover;        /* adapte l'image au conteneur */
-    background-position: center;   /* centre l'image */
-    width: 100%;                   /* nécessaire pour que le fond occupe tout le conteneur */
-    min-height: 300px;             /* donne de la hauteur pour que le fond soit visible */
-}
+/* FORMULAIRES -------------------------------------------------------------------------------------------------------*/
 
 form{
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
-    align-items: center;
-    height : 50vh ;
+    padding-left: 80px;
+    padding-right: 80px;
+    
 }
 
-label{
-    display: flex;
-    flex-direction: column;
+button{
     font-family: Minecraftia;
-    color: #456698;
+    color: white;
+    background-color: #456698;
+    padding-left: 8px;
+    padding-right: 8px;
+    align-self: center; /* bouton qui prend pas toute la place */
+
+    /*pour supprimer l'espace en dessous du texte*/
+    padding-top: 10px;
+    line-height: 1;
 }
 
-.titre{
-    display : flex ;
-    justify-content: center;
-    align-items: center;
-    height: 20vh;
-    color : #063970;
-    font-family: Daydream;
-    font-size: 1em;
+input, textarea{
+  height: 35px;
+  font-family: Afacad;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #456698;
 }
 
-span{
-    font-size: x-small;
-}
 
 
 

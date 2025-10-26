@@ -2,7 +2,7 @@
 
 <main>
     <section class="copyrights">
-        <h1>Copyright & Legal Notice</h1>
+        <h1>Copyright and Legal Notice</h1>
 
         <p>© <?php echo date("Y"); ?> <strong>BeatFriends</strong>. All rights reserved.</p>
 

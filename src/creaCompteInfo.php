@@ -72,31 +72,34 @@
     }
 ?>
 
-<div class = "titre"><h1>Create your account</h1></div>
+<div class="createAccount">
+    <h1>Create your account</h1>
 
-<form method="POST">
-    <label>
-        Name
-        <input type="text" name="nom" required>
-        <?php affMessErr($msgNom) ;?>
-    </label>
-    <label>
-        Username
-        <input type="text" name="pseudo" required>
-        <?php affMessErr($msgPseudo);?>
-    </label>
-    <label>
-        Email or phone number
-        <input type="text" name="coordonnees" required >
-        <?php affMessErr($msgCoor);?>
-    </label>
-    <label>
-        Date of birth
-        <input type="date" name="dateNaiss" required>
-        <span>format MM/DD/YYYY</span>
-        <?php affMessErr($msgNaiss);?>
-    </label>
-    <button type="submit">Continue -></button>
-</form>
+    <form method="POST">
+        <label>
+            Name
+            <input type="text" name="nom" required>
+            <?php affMessErr($msgNom) ;?>
+        </label>
+        <label>
+            Username
+            <input type="text" name="pseudo" required>
+            <?php affMessErr($msgPseudo);?>
+        </label>
+        <label>
+            Email or phone number
+            <input type="text" name="coordonnees" required >
+            <?php affMessErr($msgCoor);?>
+        </label>
+        <label>
+            Date of birth
+            <input type="date" name="dateNaiss" required>
+            <span>format MM/DD/YYYY</span>
+            <?php affMessErr($msgNaiss);?>
+        </label>
+        <button type="submit">Continue -></button>
+    </form>
+
+</div>
 
 <?php include_once("./utils/footer.php") ; ?>

@@ -4,11 +4,13 @@
         <section class="contact-form">
             <h1>Contact</h1>
             <form id="contactForm" action="https://formsubmit.co/leia.quilichini@gmail.com" method="POST">
-                <label for="name">Name :</label>
-                <input type="text" id="name" name="name" required />
+                <label for="name">Name :
+                    <input type="text" id="name" name="name" required />
+                </label>
 
-                <label for="message">Message :</label>
-                <textarea id="message" name="message" rows="4" required></textarea>
+                <label for="message">Message :
+                    <textarea id="message" name="message" rows="4" required></textarea>
+                </label>
 
                 <button type="submit">Send</button>
 

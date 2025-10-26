@@ -1,6 +1,6 @@
 <?php require_once("./utils/header.php") ?>
 <div class="index">
-    <h2>Why join BeatFriends</br>community?</h2>
+    <h1>Why join BeatFriends</br>community?</h1>
 
     <div class="centre">
         <img src="./img/vinyleBeatFriends.png" alt="vinyleBeatFriends" height="200" width="200">

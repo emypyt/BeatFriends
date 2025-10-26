@@ -7,6 +7,7 @@
 ?>
 
 <?php require_once('fonctions.php'); ?>
+<?php require_once('pdo.php'); ?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -19,8 +20,10 @@
     <body>
             <header>
                 <div class="gauche">
-                    <img src="/src/img/logoBeatFriends.svg" alt="logoBeatFriends" height="45" width="45">
-                    <h1>BeatFriends</h1>
+                    <a href="/src/index.php" class="logo">
+                        <img src="/src/img/logoBeatFriends.svg" alt="logoBeatFriends" height="45" width="45">
+                        <h1>BeatFriends</h1>
+                    </a>
                 </div>
                 <div class="droite">
                     <a href="/src/home.php" class="bouton">HOME</a>
@@ -29,3 +32,4 @@
                 </div>
                 
             </header>
+            <main>

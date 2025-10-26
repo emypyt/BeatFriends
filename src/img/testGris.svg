@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="44.203529mm"
+   height="22.92457mm"
+   viewBox="0 0 44.203529 22.92457"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   sodipodi:docname="testGris.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#000000"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="4"
+     inkscape:cx="36.375"
+     inkscape:cy="34.625"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <filter
+       inkscape:collect="always"
+       style="color-interpolation-filters:sRGB"
+       id="filter1"
+       x="-0.0044647252"
+       y="-0.0086089561"
+       width="1.0089295"
+       height="1.0172179">
+      <feGaussianBlur
+         inkscape:collect="always"
+         stdDeviation="0.082231924"
+         id="feGaussianBlur1" />
+    </filter>
+  </defs>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-89.236039,-112.59735)">
+    <path
+       id="rect9-5"
+       style="fill:#cdcdcd;fill-opacity:0.74901962;stroke-width:0;stroke-linecap:round;filter:url(#filter1)"
+       d="m 89.236039,125.3245 h 0.70468 v -3.667 h -0.70468 z m 2.44445,0.56154 h 0.70468 v -5.967 h -0.70468 z m -1.62677,0.48128 h 0.70468 v -5.467 h -0.70468 z m 0.82508,0.84413 h 0.70467 v -7.167 h -0.70467 z m 1.59356,0.47363 h 0.70467 v -8.967 h -0.70467 z m 0.93782,-2.15779 h 0.70467 v -4.167 h -0.70467 z m 1.69939,3.3132 h 0.70468 v -10.367 h -0.70468 z m -0.81002,2.03093 h 0.70468 v -16.367 h -0.70468 z m 1.5948,-4.71849 h 0.70468 v -5.867 h -0.70468 z m 3.41049,-0.23324 h 0.704681 v -4.967 h -0.704681 z m -2.5996,-0.39518 h 0.70468 v -4.667 h -0.70468 z m 0.79976,0.38979 h 0.70468 v -5.067 h -0.70468 z m 0.8958,4.76846 h 0.70468 v -15.367 h -0.70468 z m 1.755541,-5.39995 h 0.70468 v -3.467 h -0.70468 z m 0.80363,-0.42065 h 0.70467 v -2.967 h -0.70467 z m 0.82866,-0.42344 h 0.70468 v -2.467 h -0.70468 z m 0.80547,0.662 h 0.70468 v -3.367 h -0.70468 z m 0.85888,0.16601 h 0.70467 v -3.567 h -0.70467 z m 0.85025,0.5625 h 0.70468 v -4.967 h -0.70468 z m 6.74823,-0.54272 h 0.70467 v -3.867 h -0.70467 z m -5.05731,-0.24664 h 0.70468 v -3.367 h -0.70468 z m 0.795,-0.75463 h 0.70468 v -1.567 h -0.70468 z m 8.46948,6.85721 h 0.70467 v -13.867 h -0.70467 z m -1.7595,-1.29907 h 0.70467 v -13.167 h -0.70467 z m -4.11048,0.22676 h 0.70467 v -12.867 h -0.70467 z m -1.8141,-1.62796 h 0.70468 v -10.867 h -0.70468 z m 0.89564,2.27646 h 0.70468 v -15.167 h -0.70468 z m 5.94057,4.80328 h 0.70467 v -22.067 h -0.70467 z m -9.28106,-2.35757 h 0.70467 v -20.567 h -0.70467 z m 5.12187,-4.01191 h 0.70468 v -9.967 h -0.70468 z m 8.27985,-3.58197 h 0.70467 v -3.867 h -0.70467 z m -0.81733,-0.21229 h 0.70468 v -3.367 h -0.70468 z m -0.81689,0.30264 h 0.70468 v -3.667 h -0.70468 z m 4.16042,-0.42639 h 0.70468 v -3.567 h -0.70468 z m -0.80662,0.1116 h 0.70467 v -3.667 H 120.251 Z m -0.8697,-0.61962 h 0.70468 v -2.267 h -0.70468 z m -3.28437,0.79374 h 0.70468 v -3.267 h -0.70468 z m -4.24088,-0.43644 h 0.70467 v -3.667 h -0.70467 z m 0.81073,-0.2796 h 0.70467 v -3.267 h -0.70467 z m 10.03837,8.16251 h 0.705 v -17.067 h -0.705 z m -0.82933,-7.03103 h 0.70468 v -5.567 h -0.70468 z m 9.19951,2.56619 h 0.70468 v -8.167 h -0.70468 z m 1.65956,-1.6452 h 0.70468 v -5.467 h -0.70468 z m -0.84353,0.0327 h 0.70468 v -5.067 h -0.70468 z m -1.61151,-0.39241 h 0.70468 v -4.567 h -0.70468 z m -1.73202,-0.99487 h 0.70467 v -4.567 h -0.70467 z m 0.91296,4.01701 h 0.70468 v -10.267 h -0.70468 z m -2.57467,-2.8797 h 0.70468 v -5.167 h -0.70468 z m -3.32111,-0.27228 h 0.70468 v -5.167 h -0.70468 z m 0.85031,-0.53996 H 125.12 v -4.667 h -0.70468 z m 1.66852,9.53749 h 0.70467 v -20.567 h -0.70467 z m -0.85972,-5.34039 h 0.70468 v -11.267 h -0.70468 z m 2.48497,-0.19533 h 0.70468 v -12.067 h -0.70468 z"
+       sodipodi:nodetypes="ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+       transform="matrix(1.5056949,0,0,0.49376301,-56.302957,62.803576)" />
+  </g>
+</svg>
