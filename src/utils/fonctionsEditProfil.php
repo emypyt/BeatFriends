@@ -79,13 +79,13 @@
     }
 
     //AUTRES ATTRIBUTS
-    function getNom($conn, $email) {
+    function getNom($conn, $pseudo) {
         $stmt = $conn->prepare("
             SELECT u.nom 
             FROM Utilisateur u
-            WHERE u.email = :email
+            WHERE u.pseudo = :pseudo
         ");
-        $stmt->execute(['email' => $email]);
+        $stmt->execute(['pseudo' => $pseudo]);
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
         return $result ? $result['nom'] : null;
@@ -103,17 +103,19 @@
         return $result ? $result['prenom'] : null;
     }
 
-    function getDateNaissance($conn, $email) {
-        $stmt = $conn->prepare("
+    function getDateNaissance($conn, $pseudo) {
+            $stmt = $conn->prepare("
             SELECT u.date_naissance 
             FROM Utilisateur u
-            WHERE u.email = :email
-        ");
-        $stmt->execute(['email' => $email]);
+            WHERE u.pseudo = :coordonnees;
+            ")
+
+        $stmt->execute(['pseudo' => $pseudo]);
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
         return $result ? $result['date_naissance'] : null;
     }
+
 
     //----------FONCTIONS UPDATE----------
     function updatePseudo($conn, $email, $nouvPseudo) {

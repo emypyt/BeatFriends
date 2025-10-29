@@ -1,4 +1,5 @@
 <?php
+
     function affMessErr(?string $msg=null){
         echo "<span>$msg</span>" ;
     }
@@ -34,7 +35,7 @@
         return $res ? $res['tel'] : null;
     }
 
-    function verifyPseudo($conn, $pseudo){
+    function unicitePseudo($conn, $pseudo){
         $stmt = $conn->prepare("Select pseudo from Utilisateur where pseudo = ?;");
         $stmt->execute([$pseudo]);
         $res = $stmt->fetch(PDO::FETCH_ASSOC);
