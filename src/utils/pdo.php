@@ -1,7 +1,7 @@
 <?php
     $connexion = null;
     try {
-        $connexion = new PDO('mysql:host=localhost;dbname=BeatFriends;charset=utf8','root','',[PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        $connexion = new PDO('mysql:host=localhost;dbname=BeatFriends;charset=utf8','root','root',[PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     } catch(Exception $e){
         die("Erreur connexion bdd" . $e->getMessage());
     }

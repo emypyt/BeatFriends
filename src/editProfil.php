@@ -2,10 +2,10 @@
 require_once('utils/fonctionsEditProfil.php');?>
 
 <?php 
-    if (!isset($_SESSION['connecte']) || $_SESSION['connecte'] !== 'connecte') {
+    /* if (!isset($_SESSION['connecte']) || $_SESSION['connecte'] !== 'connecte') {
         header('Location: connexion.php');
         exit();
-    }
+    } */
 ?>
 
 <?php if (isset($_GET['updated'])): ?>

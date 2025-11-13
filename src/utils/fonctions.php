@@ -22,7 +22,7 @@
     }
 
     function getHashPseudo($conn, $pseudo){
-        $stmt = $conn->prepare("Select mdp from Utilisateur where pseudo = ?;");
+        $stmt = $conn->prepare("Select mdp from Utilisateur u join membre m on (u.id_utilisateur = m.id_utilisateur) where pseudo = ?;");
         $stmt->execute([$pseudo]);
         $res = $stmt->fetch(PDO::FETCH_ASSOC);
         return $res ? $res['pseudo'] : null;
@@ -36,7 +36,7 @@
     }
 
     function unicitePseudo($conn, $pseudo){
-        $stmt = $conn->prepare("Select pseudo from Utilisateur where pseudo = ?;");
+        $stmt = $conn->prepare("Select pseudo from Utilisateur u join membre m on (u.id_utilisateur = m.id_utilisateur) where pseudo = ?;");
         $stmt->execute([$pseudo]);
         $res = $stmt->fetch(PDO::FETCH_ASSOC);
         return $res ? $res['pseudo'] : null;

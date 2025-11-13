@@ -1,6 +1,6 @@
 <?php
-include_once("./fonctions.php") ;
-include_once("./fonctionsEditProfil.php") ;
+include_once("fonctions.php") ;
+include_once("fonctionsEditProfil.php") ;
 Class Utilisateur
 {
     private $pseudo;
@@ -136,7 +136,7 @@ Class Utilisateur
             return "Please at least one uppercase letter";
         } else if (!preg_match("/[0-9]/", $mdp)) {
             return "Please at least one number";
-        } else if (!preg_match("/[@#$%^&+=!]/", $mdp)) {
+        } else if (!preg_match("/[@#$%^&+=!?]/", $mdp)) {
             return "Please at least one special character";
         } else if (strlen($mdp) < 8) {
             return "Le mot de passe doit contenir 8 caractere minimum";
