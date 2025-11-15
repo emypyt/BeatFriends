@@ -1,7 +1,7 @@
 <?php
-include_once("./fonctions.php") ;
-include_once("./fonctionsEditProfil.php") ;
-Class Utilisateur
+include_once("./utils/fonctions.php") ;
+include_once("./utils/fonctionsEditProfil.php") ;
+Class  Utilisateur
 {
     private $pseudo;
     private $dateNaiss;
@@ -144,18 +144,18 @@ Class Utilisateur
         return null;
     }
 
-    public static function enregistrerBDD($nom, $pseudo, $coordonnees, $mdp, $dateNaiss, $typeCoor, $connexion)
+    public static function enregistrerBDD($nom, $coordonnees, $mdp, $dateNaiss, $typeCoor, $connexion)
     {
         if ($typeCoor == "tel") {
             insertMembreTel($connexion, $nom, $coordonnees, $mdp,
-                $pseudo, $dateNaiss);
+                 $dateNaiss);
         } else {
             insertMembreEmail($connexion, $nom, $coordonnees, $mdp,
-                $pseudo, $dateNaiss);
+                 $dateNaiss);
         }
     }
 
-    public static function verifierIdentifiant($connexion, $id, $mdp, $typeCoor)
+    public static function verifierIdentifiant($id, $mdp, $typeCoor, $connexion)
     {
         switch ($typeCoor) {
             case "tel":
@@ -187,10 +187,10 @@ Class Utilisateur
                 break ;
             default: return "Incorrect username";
         }
-        return null;
+        Utilisateur::enregistrerUtilisateur($id, $typeCoor);
     }
 
-    public static function enregistrerUtilisateur($connexion, $id, $typeCoor)
+    public static function enregistrerUtilisateur($id, $typeCoor, $connexion)
     {
         $email = null ;
         $tel = null ;

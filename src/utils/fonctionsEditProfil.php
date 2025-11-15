@@ -1,6 +1,5 @@
 <?php
 
-  include_once("./pdo.php") ;
 
     //-----------FONCTIONS GET----------
     //AVEC PSEUDO
@@ -108,7 +107,7 @@
             SELECT u.date_naissance 
             FROM Utilisateur u
             WHERE u.pseudo = :coordonnees;
-            ")
+            ") ;
 
         $stmt->execute(['pseudo' => $pseudo]);
         $result = $stmt->fetch(PDO::FETCH_ASSOC);

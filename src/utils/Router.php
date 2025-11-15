@@ -1,14 +1,19 @@
 <?php
     class Routeur{
         private $routes ;
-
+        private $connexion;
         public function __construct($routes=[]){
             $this -> routes = $routes ;
+            try {
+                $this->connexion =  new PDO('mysql:host=localhost;dbname=BeatFriends;charset=utf8','root','',[PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+            } catch(Exception $e){
+                die("Erreur connexion bdd" . $e->getMessage());
+             }
         }
 
         public function traiterRequete($uri){
             $path = parse_url($uri, PHP_URL_PATH) ;
-            $path = rtrim($uri, '/') ;
+            $path = rtrim($path, '/') ;
             if($path==''){
                 $path = '/' ;
             }
@@ -17,7 +22,8 @@
                 $pattern = "#^".$pattern."$#" ;
                 if(preg_match($pattern, $path, $matches)){
                     array_shift($matches) ;
-                    return this->appelerController($route[0], $route[1], $matches) ;
+                    var_dump($route) ;
+                    return $this->appelerController($route[0], $route[1], $matches) ;
                 }
             }
 
@@ -25,8 +31,9 @@
             echo "<h1>Erreur 404 - Fichier non trouvé</h1>" ;
         }
 
-        public function appelerController($name, $action, $param){
-            $controller = "../Controllers".$name.".php" ;
+        public function appelerController($name, $action, $param = []){
+            $controller = "./Controllers/".$name.".php" ;
+            var_dump($controller) ;
             if(!file_exists($controller)){
                 die("Fichier introuvable") ;
             }
@@ -34,8 +41,8 @@
             if(!method_exists($name, $action)){
                 die("Action Impossible") ;
             }
-            $controller = new $name() ;
-            call_user_func_array([$name, $action], $param) ;
+            $controller = new $name($this->connexion) ;
+            call_user_func_array([$controller, $action], $param) ;
         }
     } 
 ?>  
