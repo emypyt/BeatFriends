@@ -1,6 +1,4 @@
 <?php
-include_once("./utils/fonctions.php") ;
-include_once("./utils/fonctionsEditProfil.php") ;
 Class  Utilisateur
 {
     private $pseudo;
@@ -86,7 +84,7 @@ Class  Utilisateur
             return "Please enter your username";
         } else if (strlen($pseudo) > 50) {
             return "Your username can handle 50 characters only";
-        } else if (unicitePseudo($connexion, $pseudo) != null) {
+        } else if (Utilisateur::unicitePseudo($connexion, $pseudo) != null) {
             return "Your username is already taken";
         } else {
             return null;
@@ -147,10 +145,10 @@ Class  Utilisateur
     public static function enregistrerBDD($nom, $coordonnees, $mdp, $dateNaiss, $typeCoor, $connexion)
     {
         if ($typeCoor == "tel") {
-            insertMembreTel($connexion, $nom, $coordonnees, $mdp,
+            Utilisateur::insertMembreTel($connexion, $nom, $coordonnees, $mdp,
                  $dateNaiss);
         } else {
-            insertMembreEmail($connexion, $nom, $coordonnees, $mdp,
+            Utilisateur::insertMembreEmail($connexion, $nom, $coordonnees, $mdp,
                  $dateNaiss);
         }
     }
@@ -159,7 +157,7 @@ Class  Utilisateur
     {
         switch ($typeCoor) {
             case "tel":
-                $hash = getHashTel($connexion, $id);
+                $hash = Utilisateur::getHashTel($connexion, $id);
                 if($hash == null){
                     return "Incorrect phone number";
                 }
@@ -168,7 +166,7 @@ Class  Utilisateur
                 }
                 break ;
             case "email":
-                $hash = getHashEmail($connexion, $id);
+                $hash = Utilisateur::getHashEmail($connexion, $id);
                 if($hash == null){
                     return "Incorrect email";
                 }
@@ -177,7 +175,7 @@ Class  Utilisateur
                 }
                 break ;
             case "pseudo":
-                $hash = getHashPseudo($connexion, $id);
+                $hash = Utilisateur::getHashPseudo($connexion, $id);
                 if($hash == null){
                     return "Incorrect Username";
                 }
@@ -196,21 +194,21 @@ Class  Utilisateur
         $tel = null ;
         switch ($typeCoor) {
             case "tel":
-                $pseudo = getPseudoAvecTelephone($connexion, $id);
+                $pseudo = Utilisateur::getPseudoAvecTelephone($connexion, $id);
                 break ;
             case "email":
-                $pseudo = getPseudoAvecEmail($connexion, $id);
+                $pseudo = Utilisateur::getPseudoAvecEmail($connexion, $id);
                 break ;
             case "pseudo":
-                $email = getEmailAvecPseudo($connexion, $id);
+                $email = Utilisateur::getEmailAvecPseudo($connexion, $id);
                 if(empty($email)){
-                    $tel = getTelephoneAvecPseudo($connexion, $id);
+                    $tel = Utilisateur::getTelephoneAvecPseudo($connexion, $id);
                 }
                 break ;
             default: return null ;
         }
-        $nom = getNom($connexion, $pseudo);
-        $dateNaissance = getDateNaissance($connexion, $pseudo);
+        $nom = Utilisateur::getNomBD($connexion, $pseudo);
+        $dateNaissance = Utilisateur::getDateNaissance($connexion, $pseudo);
         if(empty($email)&&empty($tel)){
             return new Utilisateur($nom, $pseudo, $dateNaissance, $id, $typeCoor);
         }
@@ -222,6 +220,254 @@ Class  Utilisateur
         }
         else return null;
     }
+
+    public static function insertMembreEmail($conn, $nom, $mail, $mdp, $dateNaiss){
+        $stmt = $conn->prepare("INSERT into utilisateur(nom, email, mot_de_passe, date_naissance) VALUES(?,?,?,?,?,?);");
+        $stmt->execute([$nom, $mail, $mdp, $dateNaiss]);
+    }
+
+    public static function insertMembreTel($conn, $nom, $tel, $mdp, $pseudo, $dateNaiss){
+        $stmt = $conn->prepare("INSERT into utilisateur(nom, telephone, mot_de_passe, date_naissance) VALUES(?,?,?,?,?,?);");
+        $stmt->execute([$nom, $tel, $mdp, $dateNaiss]);
+    }
+
+    public static function getHashEmail($conn, $email){
+        $stmt = $conn->prepare("Select mdp from utilisateur where email = ?;");
+        $stmt->execute([$email]);
+        $res = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $res ? $res['mdp'] : null;
+    }
+
+    public static function getHashPseudo($conn, $pseudo){
+        $stmt = $conn->prepare("Select mdp from utilisateur where pseudo = ?;");
+        $stmt->execute([$pseudo]);
+        $res = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $res ? $res['pseudo'] : null;
+    }
+
+    public static function getHashTel($conn, $tel){
+        $stmt = $conn->prepare("Select mdp from utilisateur where tel = ?;");
+        $stmt->execute([$tel]);
+        $res = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $res ? $res['tel'] : null;
+    }
+
+    public static function unicitePseudo($conn, $pseudo){
+        $stmt = $conn->prepare("Select id_utilisateur from membre where pseudo = ?;");
+        $stmt->execute([$pseudo]);
+        $res = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $res ? $res['pseudo'] : null;
+    }
+
+    //-----------FONCTIONS GET----------
+    //AVEC PSEUDO
+    public static function getEmailAvecPseudo($conn, $pseudo) {
+        $stmt = $conn->prepare("
+            SELECT u.email 
+            FROM Membre m INNER JOIN Utilisateur u ON m.id_utilisateur = u.id_utilisateur
+            WHERE m.pseudo = :pseudo
+        ");
+        $stmt->execute(['pseudo' => $pseudo]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $result ? $result['email'] : null;
+    }
+
+    public static function getTelephoneAvecPseudo($conn, $pseudo) {
+        $stmt = $conn->prepare("
+            SELECT u.telephone 
+            FROM Membre m INNER JOIN Utilisateur u ON m.id_utilisateur = u.id_utilisateur
+            WHERE m.pseudo = :pseudo
+        ");
+        $stmt->execute(['pseudo' => $pseudo]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $result ? $result['telephone'] : null;
+    }
+
+    //AVEC EMAIL
+    public static function getPseudoAvecEmail($conn, $email) {
+        $stmt = $conn->prepare("
+            SELECT m.pseudo 
+            FROM Membre m INNER JOIN Utilisateur u ON m.id_utilisateur = u.id_utilisateur
+            WHERE u.email = :email
+        ");
+        $stmt->execute(['email' => $email]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $result ? $result['pseudo'] : null;
+    }
+
+    public static function getTelephoneAvecEmail($conn, $email) {
+        $stmt = $conn->prepare("
+            SELECT u.telephone 
+            FROM Utilisateur u
+            WHERE u.email = :email
+        ");
+        $stmt->execute(['email' => $email]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $result ? $result['telephone'] : null;
+    }
+
+    //AVEC TELEPHONE
+    public static function getPseudoAvecTelephone($conn, $telephone) {
+        $stmt = $conn->prepare("
+            SELECT m.pseudo 
+            FROM Membre m INNER JOIN Utilisateur u ON m.id_utilisateur = u.id_utilisateur
+            WHERE u.telephone = :telephone
+        ");
+        $stmt->execute(['telephone' => $telephone]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $result ? $result['pseudo'] : null;
+    }
+
+    public static function getEmailAvecTelephone($conn, $telephone) {
+        $stmt = $conn->prepare("
+            SELECT u.email 
+            FROM Utilisateur u
+            WHERE u.telephone = :telephone
+        ");
+        $stmt->execute(['telephone' => $telephone]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $result ? $result['email'] : null;
+    }
+
+    //AUTRES ATTRIBUTS
+    public static function getNomBD($conn, $pseudo) {
+        $stmt = $conn->prepare("
+            SELECT u.nom 
+            FROM Utilisateur u
+            WHERE u.pseudo = :pseudo
+        ");
+        $stmt->execute(['pseudo' => $pseudo]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $result ? $result['nom'] : null;
+    }
+
+    public static function getPrenom($conn, $email) {
+        $stmt = $conn->prepare("
+            SELECT u.prenom 
+            FROM Utilisateur u
+            WHERE u.email = :email
+        ");
+        $stmt->execute(['email' => $email]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $result ? $result['prenom'] : null;
+    }
+
+    public static function getDateNaissance($conn, $pseudo) {
+        $stmt = $conn->prepare("
+            SELECT u.date_naissance 
+            FROM Utilisateur u
+            WHERE u.pseudo = :coordonnees;
+            ") ;
+
+        $stmt->execute(['pseudo' => $pseudo]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $result ? $result['date_naissance'] : null;
+    }
+
+
+    //----------FONCTIONS UPDATE----------
+    public static function updatePseudo($conn, $email, $nouvPseudo) {
+        $stmt = $conn->prepare("
+            UPDATE Membre
+            SET pseudo = :pseudo
+            WHERE id_utilisateur = (
+                SELECT id_utilisateur FROM Utilisateur WHERE email = :email
+            )
+        ");
+        $stmt->execute([
+            'pseudo' => $nouvPseudo,
+            'email' => $email
+        ]);
+    }
+
+    public static function updateNom($conn, $email, $nouvNom) {
+        $stmt = $conn->prepare("
+            UPDATE Utilisateur
+            SET nom = :nom
+            WHERE email = :email
+        ");
+        $stmt->execute([
+            'nom' => $nouvNom,
+            'email' => $email
+        ]);
+    }
+
+    public static function updatePrenom($conn, $email, $nouvPrenom) {
+        $stmt = $conn->prepare("
+            UPDATE Utilisateur
+            SET prenom = :prenom
+            WHERE email = :email
+        ");
+        $stmt->execute([
+            'prenom' => $nouvPrenom,
+            'email' => $email
+        ]);
+        return $stmt->rowCount() > 0;
+    }
+
+    public static function updateEmail($conn, $email, $nouvEmail) {
+        $stmt = $conn->prepare("
+            UPDATE Utilisateur
+            SET email = :emailNew
+            WHERE email = :emailOld
+        ");
+        $stmt->execute([
+            'emailNew' => $nouvEmail,
+            'emailOld' => $email
+        ]);
+        return $stmt->rowCount() > 0;
+    }
+
+
+    public static function updateTelephone($conn, $email, $nouvTelephone) {
+        $stmt = $conn->prepare("
+            UPDATE Utilisateur
+            SET telephone = :telephone
+            WHERE email = :email
+        ");
+        $stmt->execute([
+            'telephone' => $nouvTelephone,
+            'email' => $email
+        ]);
+        return $stmt->rowCount() > 0;
+    }
+
+    public static function updateDateNaissance($conn, $email, $nouvDateNaissance) {
+        $stmt = $conn->prepare("
+            UPDATE Utilisateur
+            SET date_naissance = :dateNaissance
+            WHERE email = :email
+        ");
+        $stmt->execute([
+            'dateNaissance' => $nouvDateNaissance,
+            'email' => $email
+        ]);
+        return $stmt->rowCount() > 0;
+    }
+
+    public static function updateMdp($conn, $email, $nouvMdp) {
+        $mdp_hache = password_hash($nouvMdp, PASSWORD_DEFAULT);
+        $stmt = $conn->prepare("
+            UPDATE Utilisateur
+            SET mot_de_passe = :mdp
+            WHERE email = :email
+        ");
+        $stmt->execute([
+            'mdp' => $mdp_hache,
+            'email' => $email
+        ]);
+        return $stmt->rowCount() > 0;
+    }
+
 
 
 }

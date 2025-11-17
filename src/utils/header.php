@@ -7,7 +7,6 @@
 ?>
 
 <?php require_once('fonctions.php'); ?>
-<?php require_once('pdo.php'); ?>
 
 <!DOCTYPE html>
 <html lang="fr">
