@@ -4,6 +4,6 @@ $routes = [
     '/login' => ['UtilisateurController', 'login'],
     '/creerCompte' => ['UtilisateurController', 'creerCompte'],
     '/creerMDP' => ['UtilisateurController', 'creerMDP'],
-    '/editProfil/[0-1]' => ['UtilisateurController', 'editProfil)']
+    '/editProfil/([0-1])' => ['UtilisateurController', 'editProfil)']
 ];
 ?>
