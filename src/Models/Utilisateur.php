@@ -222,31 +222,31 @@ Class  Utilisateur
     }
 
     public static function insertMembreEmail($conn, $nom, $mail, $mdp, $dateNaiss, $pseudo){
-        $stmt = $conn->prepare("INSERT into utilisateur(nom, email, mot_de_passe, date_naissance, pseudo) VALUES(?,?,?,?,?);");
+        $stmt = $conn->prepare("INSERT into Utilisateur(nom, email, mot_de_passe, date_naissance, pseudo) VALUES(?,?,?,?,?);");
         $stmt->execute([$nom, $mail, $mdp, $dateNaiss, $pseudo]);
     }
 
     public static function insertMembreTel($conn, $nom, $tel, $mdp, $pseudo, $dateNaiss){
-        $stmt = $conn->prepare("INSERT into utilisateur(nom, telephone, mot_de_passe, date_naissance, pseudo) VALUES(?,?,?,?,?);");
+        $stmt = $conn->prepare("INSERT into Utilisateur(nom, telephone, mot_de_passe, date_naissance, pseudo) VALUES(?,?,?,?,?);");
         $stmt->execute([$nom, $tel, $mdp, $dateNaiss, $pseudo]);
     }
 
     public static function getHashEmail($conn, $email){
-        $stmt = $conn->prepare("Select mdp from utilisateur where email = ?;");
+        $stmt = $conn->prepare("Select mdp from Utilisateur where email = ?;");
         $stmt->execute([$email]);
         $res = $stmt->fetch(PDO::FETCH_ASSOC);
         return $res ? $res['mdp'] : null;
     }
 
     public static function getHashPseudo($conn, $pseudo){
-        $stmt = $conn->prepare("Select mdp from utilisateur where pseudo = ?;");
+        $stmt = $conn->prepare("Select mdp from Utilisateur where pseudo = ?;");
         $stmt->execute([$pseudo]);
         $res = $stmt->fetch(PDO::FETCH_ASSOC);
         return $res ? $res['pseudo'] : null;
     }
 
     public static function getHashTel($conn, $tel){
-        $stmt = $conn->prepare("Select mdp from utilisateur where tel = ?;");
+        $stmt = $conn->prepare("Select mdp from Utilisateur where tel = ?;");
         $stmt->execute([$tel]);
         $res = $stmt->fetch(PDO::FETCH_ASSOC);
         return $res ? $res['tel'] : null;
