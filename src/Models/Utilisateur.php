@@ -226,7 +226,7 @@ Class  Utilisateur
         $stmt->execute([$nom, $mail, $mdp, $dateNaiss, $pseudo]);
     }
 
-    public static function insertMembreTel($conn, $nom, $tel, $mdp, $pseudo, $dateNaiss){
+    public static function insertMembreTel($conn, $nom, $tel, $mdp, $dateNaiss, $pseudo){
         $stmt = $conn->prepare("INSERT into Utilisateur(nom, telephone, mot_de_passe, date_naissance, pseudo) VALUES(?,?,?,?,?);");
         $stmt->execute([$nom, $tel, $mdp, $dateNaiss, $pseudo]);
     }
