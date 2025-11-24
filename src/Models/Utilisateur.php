@@ -221,14 +221,14 @@ Class  Utilisateur
         else return null;
     }
 
-    public static function insertMembreEmail($conn, $nom, $mail, $mdp, $dateNaiss){
-        $stmt = $conn->prepare("INSERT into utilisateur(nom, email, mot_de_passe, date_naissance) VALUES(?,?,?,?,?,?);");
-        $stmt->execute([$nom, $mail, $mdp, $dateNaiss]);
+    public static function insertMembreEmail($conn, $nom, $mail, $mdp, $dateNaiss, $pseudo){
+        $stmt = $conn->prepare("INSERT into utilisateur(nom, email, mot_de_passe, date_naissance, pseudo) VALUES(?,?,?,?,?);");
+        $stmt->execute([$nom, $mail, $mdp, $dateNaiss, $pseudo]);
     }
 
     public static function insertMembreTel($conn, $nom, $tel, $mdp, $pseudo, $dateNaiss){
-        $stmt = $conn->prepare("INSERT into utilisateur(nom, telephone, mot_de_passe, date_naissance) VALUES(?,?,?,?,?,?);");
-        $stmt->execute([$nom, $tel, $mdp, $dateNaiss]);
+        $stmt = $conn->prepare("INSERT into utilisateur(nom, telephone, mot_de_passe, date_naissance, pseudo) VALUES(?,?,?,?,?);");
+        $stmt->execute([$nom, $tel, $mdp, $dateNaiss, $pseudo]);
     }
 
     public static function getHashEmail($conn, $email){
@@ -375,95 +375,95 @@ Class  Utilisateur
 
 
     //----------FONCTIONS UPDATE----------
-    public static function updatePseudo($conn, $email, $nouvPseudo) {
+    public static function updatePseudo($conn, $pseudo, $nouvPseudo) {
         $stmt = $conn->prepare("
-            UPDATE Membre
-            SET pseudo = :pseudo
+            UPDATE Utilisateur
+            SET pseudo = :newPseudo
             WHERE id_utilisateur = (
-                SELECT id_utilisateur FROM Utilisateur WHERE email = :email
+                SELECT id_utilisateur FROM Utilisateur WHERE pseudo = :oldPseudo
             )
         ");
         $stmt->execute([
-            'pseudo' => $nouvPseudo,
-            'email' => $email
+            'newPseudo' => $nouvPseudo,
+            'oldPseudo' => $pseudo
         ]);
     }
 
-    public static function updateNom($conn, $email, $nouvNom) {
+    public static function updateNom($conn, $pseudo, $nouvNom) {
         $stmt = $conn->prepare("
             UPDATE Utilisateur
             SET nom = :nom
-            WHERE email = :email
+            WHERE pseudo = :pseudo
         ");
         $stmt->execute([
             'nom' => $nouvNom,
-            'email' => $email
+            'pseudo' => $pseudo
         ]);
     }
 
-    public static function updatePrenom($conn, $email, $nouvPrenom) {
+    public static function updatePrenom($conn, $pseudo, $nouvPrenom) {
         $stmt = $conn->prepare("
             UPDATE Utilisateur
             SET prenom = :prenom
-            WHERE email = :email
+            WHERE pseudo = :pseudo
         ");
         $stmt->execute([
             'prenom' => $nouvPrenom,
-            'email' => $email
+            'pseudo' => $pseudo
         ]);
         return $stmt->rowCount() > 0;
     }
 
-    public static function updateEmail($conn, $email, $nouvEmail) {
+    public static function updateEmail($conn, $pseudo, $nouvEmail) {
         $stmt = $conn->prepare("
             UPDATE Utilisateur
             SET email = :emailNew
-            WHERE email = :emailOld
+            WHERE pseudo = :pseudo
         ");
         $stmt->execute([
             'emailNew' => $nouvEmail,
-            'emailOld' => $email
+            'pseudo' => $pseudo
         ]);
         return $stmt->rowCount() > 0;
     }
 
 
-    public static function updateTelephone($conn, $email, $nouvTelephone) {
+    public static function updateTelephone($conn, $pseudo, $nouvTelephone) {
         $stmt = $conn->prepare("
             UPDATE Utilisateur
             SET telephone = :telephone
-            WHERE email = :email
+            WHERE pseudo = :pseudo
         ");
         $stmt->execute([
             'telephone' => $nouvTelephone,
-            'email' => $email
+            'pseudo' => $pseudo
         ]);
         return $stmt->rowCount() > 0;
     }
 
-    public static function updateDateNaissance($conn, $email, $nouvDateNaissance) {
+    public static function updateDateNaissance($conn, $pseudo, $nouvDateNaissance) {
         $stmt = $conn->prepare("
             UPDATE Utilisateur
             SET date_naissance = :dateNaissance
-            WHERE email = :email
+            WHERE pseudo = :pseudo
         ");
         $stmt->execute([
             'dateNaissance' => $nouvDateNaissance,
-            'email' => $email
+            'pseudo' => $pseudo
         ]);
         return $stmt->rowCount() > 0;
     }
 
-    public static function updateMdp($conn, $email, $nouvMdp) {
+    public static function updateMdp($conn, $pseudo, $nouvMdp) {
         $mdp_hache = password_hash($nouvMdp, PASSWORD_DEFAULT);
         $stmt = $conn->prepare("
             UPDATE Utilisateur
             SET mot_de_passe = :mdp
-            WHERE email = :email
+            WHERE pseudo = :pseudo
         ");
         $stmt->execute([
             'mdp' => $mdp_hache,
-            'email' => $email
+            'pseudo' => $pseudo
         ]);
         return $stmt->rowCount() > 0;
     }

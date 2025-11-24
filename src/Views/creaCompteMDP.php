@@ -7,15 +7,15 @@
 
 <form method="POST">
     <label>
-        Mot de passe
+        Password
         <input type="password" name="mdp" required>
     </label>
     <label>
-        Confirmer le mot de passe
+        Confirm Password
         <input type="password" name="confMDP" required>
     </label>
     <?php affMessErr($msgMDP);?>
-    <button type="submit">Créer mon compte</button>
+    <button type="submit">Create my account</button>
 </form>
 
 <?php include_once ("./utils/footer.php") ; ?>
