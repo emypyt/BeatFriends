@@ -14,5 +14,6 @@
             <input type="password" name="mdp" required>
             <?php affMessErr($msgChampVide) ?>; ?>
         </label>
+        <button type="submit">Login</button>
     </form>
 <?php require_once('utils/footer.php') ?>
