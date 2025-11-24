@@ -1,7 +1,8 @@
 <?php require_once("./utils/header.php") ;
     require_once("./utils/Routes.php");
     require_once('utils/Router.php');
-    $router = new Routeur($routes);
+    require_once('.conf/config.php') ;
+    $router = new Routeur($routes, $user, $mdp);
     var_dump($_SERVER['REQUEST_URI']) ;
     $router->traiterRequete($_SERVER['REQUEST_URI']);
     ?>
