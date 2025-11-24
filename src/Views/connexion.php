@@ -1,5 +1,5 @@
 
-   <?php require_once '../utils/header.php'; ?>;
+   <?php require_once 'utils/header.php'; ?>;
     <h1>Se connecter</h1>
 
     <form method="post">
@@ -15,4 +15,4 @@
             <?php affMessErr($msgChampVide) ?>; ?>
         </label>
     </form>
-<?php require_once('../utils/footer.php') ?>
+<?php require_once('utils/footer.php') ?>
