@@ -185,7 +185,7 @@ Class  Utilisateur
                 break ;
             default: return "Incorrect username";
         }
-        Utilisateur::enregistrerUtilisateur($id, $typeCoor);
+        Utilisateur::enregistrerUtilisateur($id, $typeCoor, $connexion);
     }
 
     public static function enregistrerUtilisateur($id, $typeCoor, $connexion)
@@ -201,6 +201,7 @@ Class  Utilisateur
                 break ;
             case "pseudo":
                 $email = Utilisateur::getEmailAvecPseudo($connexion, $id);
+                $pseudo = $id ;
                 if(empty($email)){
                     $tel = Utilisateur::getTelephoneAvecPseudo($connexion, $id);
                 }
@@ -241,8 +242,8 @@ Class  Utilisateur
     public static function getHashPseudo($conn, $pseudo){
         $stmt = $conn->prepare("Select mot_de_passe from Utilisateur where pseudo = ?;");
         $stmt->execute([$pseudo]);
-        $res = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $res ? $res['pseudo'] : null;
+        $res = $stmt->fetch(PDO::FETCH_COLUMN);
+        return $res ;
     }
 
     public static function getHashTel($conn, $tel){
@@ -262,24 +263,17 @@ Class  Utilisateur
     //-----------FONCTIONS GET----------
     //AVEC PSEUDO
     public static function getEmailAvecPseudo($conn, $pseudo) {
-        $stmt = $conn->prepare("
-            SELECT u.email 
-            FROM Membre m INNER JOIN Utilisateur u ON m.id_utilisateur = u.id_utilisateur
-            WHERE m.pseudo = :pseudo
-        ");
-        $stmt->execute(['pseudo' => $pseudo]);
+        $stmt = $conn->prepare("SELECT email from Utilisateur where pseudo = ?;");
+        $stmt->execute([$pseudo]);
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
-
         return $result ? $result['email'] : null;
     }
 
     public static function getTelephoneAvecPseudo($conn, $pseudo) {
         $stmt = $conn->prepare("
-            SELECT u.telephone 
-            FROM Membre m INNER JOIN Utilisateur u ON m.id_utilisateur = u.id_utilisateur
-            WHERE m.pseudo = :pseudo
+            SELECT telephone from Utilisateur where pseudo = ?;
         ");
-        $stmt->execute(['pseudo' => $pseudo]);
+        $stmt->execute([$pseudo]);
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
         return $result ? $result['telephone'] : null;
@@ -364,7 +358,7 @@ Class  Utilisateur
         $stmt = $conn->prepare("
             SELECT u.date_naissance 
             FROM Utilisateur u
-            WHERE u.pseudo = :coordonnees;
+            WHERE u.pseudo = :pseudo;
             ") ;
 
         $stmt->execute(['pseudo' => $pseudo]);
