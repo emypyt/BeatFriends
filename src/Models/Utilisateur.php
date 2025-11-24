@@ -253,7 +253,7 @@ Class  Utilisateur
     }
 
     public static function unicitePseudo($conn, $pseudo){
-        $stmt = $conn->prepare("Select id_utilisateur from membre where pseudo = ?;");
+        $stmt = $conn->prepare("Select id_utilisateur from Utilisateur where pseudo = ?;");
         $stmt->execute([$pseudo]);
         $res = $stmt->fetch(PDO::FETCH_ASSOC);
         return $res ? $res['pseudo'] : null;
