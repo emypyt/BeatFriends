@@ -100,7 +100,7 @@ class UtilisateurController{
                 $mdp = password_hash($_POST['mdp'], PASSWORD_DEFAULT);
                 Utilisateur::enregistrerBDD($_SESSION['utilisateur']['nom'],
                         $_SESSION['utilisateur']['coordonnees'], $mdp,
-                         $_SESSION['utilisateur']['dateNaiss'], $_SESSION['utilisateur']['typecoor'], $this->connexion);
+                         $_SESSION['utilisateur']['dateNaiss'], $_SESSION['utilisateur']['typecoor'], $_SESSION['utilisateur']['pseudo'],$this->connexion);
                 header("Location: /home");
                 exit();
             }

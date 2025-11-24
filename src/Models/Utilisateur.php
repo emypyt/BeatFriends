@@ -142,14 +142,14 @@ Class  Utilisateur
         return null;
     }
 
-    public static function enregistrerBDD($nom, $coordonnees, $mdp, $dateNaiss, $typeCoor, $connexion)
+    public static function enregistrerBDD($nom, $coordonnees, $mdp, $dateNaiss, $typeCoor, $pseudo, $connexion)
     {
         if ($typeCoor == "tel") {
             Utilisateur::insertMembreTel($connexion, $nom, $coordonnees, $mdp,
-                 $dateNaiss);
+                 $dateNaiss, $pseudo);
         } else {
             Utilisateur::insertMembreEmail($connexion, $nom, $coordonnees, $mdp,
-                 $dateNaiss);
+                 $dateNaiss, $pseudo);
         }
     }
 
