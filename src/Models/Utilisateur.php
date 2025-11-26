@@ -462,6 +462,33 @@ Class  Utilisateur
         return $stmt->rowCount() > 0;
     }
 
+    public static function getNbPost($pseudo, $connexion){
+        $stmt = $connexion->prepare("
+                Select COUNT(id_publication) from Publication where id_utilisateur = (
+                    Select id_utilisateur from Utilisateur where pseudo = ?);") ;
+        $stmt->execute([$pseudo]) ;
+        $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
+        return $res ? $res : 0 ;
+    }
+
+    public static function getNbFollowers($pseudo, $connexion){
+        $stmt = $connexion->prepare("
+        Select COUNT(distinct id_utilisateur2) from suivre where id_utilisateur1 = (
+                    select id_utilisateur from Utilisateur where pseudo = ?);") ;
+        $stmt->execute([$pseudo]) ;
+        $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
+        return $res ? $res : 0 ;
+    }
+
+    public static function getNbFollowing($pseudo, $connexion){
+        $stmt = $connexion->prepare("
+        Select COUNT(distinct id_utilisateur1) from Suivre where id_utilisateur2 = (
+                    select id_utilisateur from Utilisateur where pseudo = ?);") ;
+        $stmt->execute([$pseudo]) ;
+        $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
+        return $res ? $res : 0 ;
+    }
+
 
 
 }

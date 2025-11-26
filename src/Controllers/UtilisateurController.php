@@ -101,7 +101,7 @@ class UtilisateurController{
                 Utilisateur::enregistrerBDD($_SESSION['utilisateur']['nom'],
                         $_SESSION['utilisateur']['coordonnees'], $mdp,
                          $_SESSION['utilisateur']['dateNaiss'], $_SESSION['utilisateur']['typecoor'], $_SESSION['utilisateur']['pseudo'],$this->connexion);
-                header("Location: /home");
+                header("Location: /editProfil/0");
                 exit();
             }
         }
@@ -145,7 +145,7 @@ class UtilisateurController{
         $msgMdp = null;
 
 
-        if (!empty($_POST)) {
+        if (!empty($_POST['pseudo'])) {
                 $nouvPseudo = $_POST['pseudo'] ;
                 $msgPseudo = Utilisateur::verifierPseudo($_POST['pseudo'], $this->connexion) ;
                 if ($msgPseudo == null){
@@ -213,6 +213,20 @@ class UtilisateurController{
 
         require './Views/editProfil.php';
         exit();
+    }
+
+    public function profil($pseudo){
+        if(empty($_SESSION['utilisateur'])){
+            header("Location: /login") ;
+        }
+
+
+        $nbPost = Utilisateur::getNbPost($_SESSION['utilisateur']['pseudo'], $this->connexion) ;
+        $nbFollowers = Utilisateur::getNbFollowers($_SESSION['utilisateur']['pseudo'], $this->connexion) ;
+        $nbFollowing = Utilisateur::getNbFollowing($_SESSION['utilisateur']['pseudo'], $this->connexion) ;
+
+
+        require './Views/profil.php' ;
     }
 }
 

@@ -25,11 +25,18 @@
                         <h1>BeatFriends</h1>
                     </a>
                 </div>
-                <div class="droite">
-                    <a href="/home" class="bouton">HOME</a>
-                    <a href="/#" class="bouton">DISCOVER</a>
-                    <a href="/profil" class="bouton">PROFILE</a>
-                </div>
-                
+                <?php if(!empty($_SESSION['utilisateur'])) :?>
+                    <div class="droite">
+                        <a href="/home" class="bouton">HOME</a>
+                        <a href="/#" class="bouton">DISCOVER</a>
+                        <a href="/profil/<?= $_SESSION['utilisateur']['profil']?>" class="bouton">PROFILE</a>
+                    </div>
+                <?php else : ?>
+                    <div class="droite">
+                        <a href="/home" class="bouton">HOME</a>
+                        <a href="/login" class="bouton">Login</a>
+                        <a href="/creaCompte" class="bouton">Create account</a>
+                    </div>
+                <?php endif ;?>
             </header>
             <main>

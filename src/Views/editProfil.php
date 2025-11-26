@@ -40,6 +40,6 @@
     <button type="submit">Update</button>
 </form>
 
-<button onclick="window.location.href='/home'">Go back</button>
+<button onclick="window.location.href='/profil/<?= $_SESSION['utilisateur']['pseudo']?>'">Go back</button>
 
 <?php require_once('utils/footer.php'); ?>
