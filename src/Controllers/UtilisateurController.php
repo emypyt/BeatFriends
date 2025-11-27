@@ -35,7 +35,8 @@ class UtilisateurController{
                         'pseudo' => $utilisateur->getPseudo() ,
                         'coordonnees' => $utilisateur->getCoordonnees() ,
                         'dateNaissance' => $utilisateur->getDateNaiss() ,
-                        'typeCoor' => $utilisateur->getTypeCoor()
+                        'typeCoor' => $utilisateur->getTypeCoor(),
+                        'prenom' => $utilisateur->getPrenom()
                     ];
                     header('Location: /home');
                     exit();
@@ -61,7 +62,7 @@ class UtilisateurController{
             $msgPseudo = Utilisateur::verifierPseudo($_POST['pseudo'], $this->connexion) ;
 
             //Vérification du contact
-            $msgCoor = Utilisateur::verifierCoor($_POST['coordonnees']) ;
+            $msgCoor = Utilisateur::verifierCoor($_POST['coordonnees'], $this->connexion) ;
 
 
             //Vérification de la date de naissance
@@ -74,7 +75,7 @@ class UtilisateurController{
                     'pseudo' => $_POST['pseudo'],
                     'coordonnees' => $_POST['coordonnees'],
                     'dateNaiss' => $_POST['dateNaiss'],
-                    'typecoor' => filter_var($_POST['coordonnees'], FILTER_VALIDATE_EMAIL) ? 'email' : 'tel'
+                    'typeCoor' => filter_var($_POST['coordonnees'], FILTER_VALIDATE_EMAIL) ? 'email' : 'tel'
                 ];
                 header("Location: /creerMDP") ;
                 exit() ;
@@ -100,7 +101,7 @@ class UtilisateurController{
                 $mdp = password_hash($_POST['mdp'], PASSWORD_DEFAULT);
                 Utilisateur::enregistrerBDD($_SESSION['utilisateur']['nom'],
                         $_SESSION['utilisateur']['coordonnees'], $mdp,
-                         $_SESSION['utilisateur']['dateNaiss'], $_SESSION['utilisateur']['typecoor'], $_SESSION['utilisateur']['pseudo'],$this->connexion);
+                         $_SESSION['utilisateur']['dateNaiss'], $_SESSION['utilisateur']['typeCoor'], $_SESSION['utilisateur']['pseudo'],$this->connexion);
                 header("Location: /editProfil/0");
                 exit();
             }
@@ -110,106 +111,128 @@ class UtilisateurController{
     }
 
     public function editProfil($updated){
+        var_dump($_SESSION['utilisateur']);
         if (empty($_SESSION['utilisateur'])) {
             header('Location: /login');
             exit();
         }
 
 
-        if ($updated!=null){
+        if ($updated==true){
             echo '<p style="color: green;">Your profile has been updated successfully!</p>' ;
         }
-
+        $erreur = false ;
         $pseudo = $_SESSION['utilisateur']['pseudo'] ?? null;
         $msgPseudo = null;
 
-        if($_SESSION['utilisateur']['typecoor'] == "email"){
-            $email = $_SESSION['utilisateur']['email'] ?? null;
-
+        if($_SESSION['utilisateur']['typeCoor'] == "email"){
+            $email = $_SESSION['utilisateur']['coordonnees'] ?? null;
+            $telephone = Utilisateur::getTelephoneAvecPseudo( $this->connexion, $_SESSION['utilisateur']['pseudo']);
         }
         else{
-            $telephone = $_SESSION['utilisateur']['telephone'] ?? null;
+            $telephone = $_SESSION['utilisateur']['coordonnees'] ?? null;
+            $email = Utilisateur::getEmailAvecPseudo( $this->connexion, $_SESSION['utilisateur']['pseudo']);
         }
 
         $msgEmail = null;
 
 
         $msgTelephone = null;
-
         $nom = $_SESSION['utilisateur']['nom'] ?? null;
-        $msgNom = null;
-
+        $prenom = $_SESSION['utilisateur']['prenom'] ?? null ;
         $dateNaissance = $_SESSION['utilisateur']['dateNaiss'] ?? null;
         $msgDateNaissance = null;
 
-        $msgMdp = null;
+        $msgMDP = null;
 
-
+    if(!empty($_POST)){
         if (!empty($_POST['pseudo'])) {
-                $nouvPseudo = $_POST['pseudo'] ;
-                $msgPseudo = Utilisateur::verifierPseudo($_POST['pseudo'], $this->connexion) ;
-                if ($msgPseudo == null){
-                    Utilisateur::updatePseudo($this->connexion, $pseudo, $nouvPseudo);
-                    $_SESSION['utilisateur']['pseudo'] = $nouvPseudo;
+            $nouvPseudo = $_POST['pseudo'] ;
+            $msgPseudo = Utilisateur::verifierPseudo($_POST['pseudo'], $this->connexion) ;
+            if ($msgPseudo == null) {
+                Utilisateur::updatePseudo($this->connexion, $pseudo, $nouvPseudo);
+                $_SESSION['utilisateur']['pseudo'] = $nouvPseudo;
+            }
+            else if ($_SESSION['utilisateur']['pseudo'] != $nouvPseudo) {
+                $erreur = true ;
+            }
+        }
+        if (!empty($_POST['prenom']) && $_POST['prenom'] != $prenom) {
+            $nouvPrenom = $_POST['prenom'];
+            Utilisateur::updatePrenom($this->connexion, $pseudo, $nouvPrenom);
+            $_SESSION['utilisateur']['prenom'] = $nouvPrenom;
+        }
+        if (!empty($_POST['nom']) && $_POST['nom'] != $nom) {
+            $nouvNom = $_POST['nom'];
+            if ($nouvNom != $nom){
+                Utilisateur::updateNom($this->connexion, $pseudo, $nouvNom);
+                $_SESSION['utilisateur']['nom'] = $nouvNom;
+            }
+        }
+
+        if(!empty($_POST['email'])){
+            if($_SESSION['utilisateur']['coordonnees'] != $_POST['email']){
+                $nouvEmail = $_POST['email'] ;
+                $msgEmail = Utilisateur::verifierCoor($_POST['email'], $this->connexion) ;
+                if ($msgEmail == null) {
+                    Utilisateur::updateEmail($this->connexion, $pseudo, $nouvEmail);
+                    $_SESSION['utilisateur']['coordonnees'] = $nouvEmail ;
+                    $_SESSION['utilisateur']['typeCoor'] = "email";
+                }
+                else {
+                    $erreur = true ;
                 }
             }
+        }
 
-            if (!empty($_POST['nom'])) {
-                $nouvNom = $_POST['nom'];
-                if ($nouvNom != $nom){
-                   Utilisateur::updateNom($this->connexion, $pseudo, $nouvNom);
-                    $_SESSION['utilisateur']['nom'] = $nouvNom;
+        if(!empty($_POST['telephone'])){
+            if($_SESSION['utilisateur']['coordonnees'] != $_POST['telephone']){
+                $nouvTelephone = $_POST['telephone'] ;
+                $msgTelephone = Utilisateur::verifierCoor($_POST['telephone'], $this->connexion) ;
+                if($msgTelephone == null){
+                    Utilisateur::updateTelephone($this->connexion, $pseudo, $nouvTelephone);
+                    $_SESSION['utilisateur']['coordonnees'] = $nouvTelephone;
+                    $_SESSION['utilisateur']['typeCoor'] = "tel";
+                }
+                else {
+                    $erreur = true ;
                 }
             }
+        }
 
-            if(!empty($_POST['email'])){
-                if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
-                    $msgEmail = "Please enter a valid email";
-                } else {
-                    $nouvEmail = $_POST['email'];
-                    if ($nouvEmail != $email){
-                        Utilisateur::updateEmail($this->connexion, $pseudo, $nouvEmail);
-                        $_SESSION['utilisateur']['email'] = $nouvEmail ;
-                    }
-                }
+
+        if (!empty($_POST['mdp1']) && !empty($_POST['mdp2'])) {
+            $msgMDP = Utilisateur::verifierMDP($_POST['mdp1'], $_POST['mdp2']);
+            if(empty($msgMDP)){
+                Utilisateur::updateMdp($this->connexion, $pseudo, $_POST['mdp1']);
+            }
+        } else if (!empty($_POST['mdp1']) || !empty($_POST['mdp2'])){ //1 des 2 est vide
+            $msgMDP = "Please enter the password again";
+            $erreur = true ;
+        }
+
+        if (!empty($_POST['dateNaissance'])) {
+            $nouvDateNaissance = $_POST['dateNaissance'];
+            $msgDateNaissance = Utilisateur::verifierDateNaiss($_POST['dateNaissance']);
+            if ($nouvDateNaissance != $dateNaissance && $msgDateNaissance == null){
+                Utilisateur::updateDateNaissance($this->connexion, $pseudo, $nouvDateNaissance);
+                $_SESSION['utilisateur']['dateNaiss'] = $nouvDateNaissance;
+            }
+            elseif($_SESSION['utilisateur']['dateNaiss'] != $_POST['dateNaissance']){
+                $erreur = true ;
             }
 
-            if(!empty($_POST['telephone'])){
-                if(!preg_match("/^0[0-9]{9}$/", $_POST['telephone'])) {
-                    $msgTelephone = "Please enter your phone number";
-                } else {
-                    $nouvTelephone = $_POST['telephone'];
-                    if ($nouvTelephone != $telephone){
-                        Utilisateur::updateTelephone($this->connexion, $pseudo, $nouvTelephone);
-                        $_SESSION['utilisateur']['telephone'] = $nouvTelephone;
-                    }
-                }
-            }
 
-
-            if (!empty($_POST['mdp1']) && !empty($_POST['mdp2'])) {
-                $msgMDP = Utilisateur::verifierMDP($_POST['mdp1'], $_POST['mdp2']);
-                if(empty($msgMDP)){
-                    Utilisateur::updateMdp($this->connexion, $pseudo, $msgMDP);
-                    $_SESSION['utilisateur']['mdp'] = $msgMDP;
-                }
-            } else if (!empty($_POST['mdp1']) || !empty($_POST['mdp2'])){ //1 des 2 est vide
-                $msgMdp = "Please enter the password again";
-            }
-
-            if (!empty($_POST['dateNaissance'])) {
-                $nouvDateNaissance = $_POST['dateNaissance'];
-                $msgDateNaissance = Utilisateur::verifierDateNaiss($_POST['dateNaissance']);
-                if ($nouvDateNaissance != $dateNaissance && $msgDateNaissance == null){
-                    Utilisateur::updateDateNaissance($this->connexion, $pseudo, $nouvDateNaissance);
-                    $_SESSION['utilisateur']['dateNaissance'] = $nouvDateNaissance;
-            }
-
-            header('Location: /editProfil/1');
-            exit();
 
 
         }
+        if($erreur == false){
+            header('Location: /editProfil/1');
+            exit();
+        }
+
+    }
+
 
         require './Views/editProfil.php';
         exit();
@@ -219,14 +242,14 @@ class UtilisateurController{
         if(empty($_SESSION['utilisateur'])){
             header("Location: /login") ;
         }
+        $utilisateur = Utilisateur::enregistrerUtilisateur($pseudo, "pseudo", $this->connexion);
+        $nbPost = Utilisateur::getNbPost($pseudo, $this->connexion) ;
+        $nbFollowers = Utilisateur::getNbFollowers($pseudo, $this->connexion) ;
+        $nbFollowing = Utilisateur::getNbFollowing($pseudo, $this->connexion) ;
 
 
-        $nbPost = Utilisateur::getNbPost($_SESSION['utilisateur']['pseudo'], $this->connexion) ;
-        $nbFollowers = Utilisateur::getNbFollowers($_SESSION['utilisateur']['pseudo'], $this->connexion) ;
-        $nbFollowing = Utilisateur::getNbFollowing($_SESSION['utilisateur']['pseudo'], $this->connexion) ;
-
-
-        require './Views/profil.php' ;
+        require './Views/profil.php';
+        exit();
     }
 }
 

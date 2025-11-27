@@ -5,19 +5,20 @@ Class  Utilisateur
     private $dateNaiss;
     private $coordonnees;
     private $nom;
-
+    private $prenom;
     private $typecoor;
 
     /**
      * @param $dateNaiss
      */
-    public function __construct($nom, $pseudo, $dateNaiss, $coordonnees, $typecoor)
+    public function __construct($nom, $pseudo, $dateNaiss, $coordonnees, $typecoor, $prenom)
     {
         $this->nom = $nom;
         $this->coordonnees = $coordonnees;
         $this->pseudo = $pseudo;
         $this->dateNaiss = $dateNaiss;
         $this->typecoor = $typecoor;
+        $this->prenom = $prenom;
     }
 
     public function getNom()
@@ -70,6 +71,12 @@ Class  Utilisateur
         $this->typecoor = $typecoor;
     }
 
+    public function getPrenom(){
+        return $this->prenom;
+    }
+    public function setPrenom($prenom){
+        $this->prenom = $prenom;
+    }
     public static function verifierNom($nom)
     {
         if (empty($nom)) {
@@ -91,18 +98,19 @@ Class  Utilisateur
         }
     }
 
-    public static function verifierCoor($coordonnees)
+    public static function verifierCoor($coordonnees, $connexion)
     {
         if (empty($coordonnees)) {
             return "Please enter an email or a phone number";
         } else {
-            $verifMail = filter_var($coordonnees, FILTER_VALIDATE_EMAIL);
-            $verifNum = preg_match("/^0[0-9]{9}$/", $coordonnees);
-            if (!$verifMail && !$verifNum) {
-                return "Please enter a correct email or phone number";
+            if (filter_var($coordonnees, FILTER_VALIDATE_EMAIL)) {
+                return Utilisateur::uniciteMail($connexion, $coordonnees) ? "Your email is already linked to another account" : null;
+            } elseif (preg_match("/^0[0-9]{9}$/", $coordonnees)) {
+                return Utilisateur::uniciteTel($connexion, $coordonnees) ? "Your phone number is already linked to another account" : null;
+            } else {
+                return "Please enter a valid email or phone number";
             }
         }
-        return null;
     }
 
     public static function verifierDateNaiss($dateNaiss)
@@ -210,14 +218,15 @@ Class  Utilisateur
         }
         $nom = Utilisateur::getNomBD($connexion, $pseudo);
         $dateNaissance = Utilisateur::getDateNaissance($connexion, $pseudo);
+        $prenom = Utilisateur::getPrenomBD($connexion, $pseudo);
         if(empty($email)&&empty($tel)){
-            return new Utilisateur($nom, $pseudo, $dateNaissance, $id, $typeCoor);
+            return new Utilisateur($nom, $pseudo, $dateNaissance, $id, $typeCoor, $prenom);
         }
         else if(!empty($email)){
-            return new Utilisateur($nom, $pseudo, $dateNaissance, $email, "email");
+            return new Utilisateur($nom, $pseudo, $dateNaissance, $email, "email", $prenom);
         }
         else if(!empty($tel)){
-            return new Utilisateur($nom, $pseudo, $dateNaissance, $tel, "tel");
+            return new Utilisateur($nom, $pseudo, $dateNaissance, $tel, "tel", $prenom);
         }
         else return null;
     }
@@ -256,9 +265,25 @@ Class  Utilisateur
     public static function unicitePseudo($conn, $pseudo){
         $stmt = $conn->prepare("Select id_utilisateur from Utilisateur where pseudo = ?;");
         $stmt->execute([$pseudo]);
-        $res = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $res ? $res['pseudo'] : null;
+        $res = $stmt->fetch(PDO::FETCH_COLUMN);
+        return $res ? $res : null;
     }
+
+    public static function uniciteMail($conn, $mail){
+        $stmt = $conn->prepare("Select id_utilisateur from Utilisateur where email = ?;");
+        $stmt->execute([$mail]);
+        $res = $stmt->fetch(PDO::FETCH_COLUMN);
+        return $res ? $res : null;
+    }
+
+    public static function uniciteTel($conn, $tel){
+        $stmt = $conn->prepare("Select id_utilisateur from Utilisateur where telephone = ?;");
+        $stmt->execute([$tel]);
+        $res = $stmt->fetch(PDO::FETCH_COLUMN);
+        return $res ? $res : null;
+    }
+
+
 
     //-----------FONCTIONS GET----------
     //AVEC PSEUDO
@@ -342,13 +367,13 @@ Class  Utilisateur
         return $result ? $result['nom'] : null;
     }
 
-    public static function getPrenom($conn, $email) {
+    public static function getPrenomBD($conn, $pseudo) {
         $stmt = $conn->prepare("
-            SELECT u.prenom 
-            FROM Utilisateur u
-            WHERE u.email = :email
+            SELECT prenom 
+            FROM Utilisateur 
+            WHERE pseudo = :pseudo ;
         ");
-        $stmt->execute(['email' => $email]);
+        $stmt->execute(['pseudo' => $pseudo]);
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
         return $result ? $result['prenom'] : null;
@@ -373,9 +398,7 @@ Class  Utilisateur
         $stmt = $conn->prepare("
             UPDATE Utilisateur
             SET pseudo = :newPseudo
-            WHERE id_utilisateur = (
-                SELECT id_utilisateur FROM Utilisateur WHERE pseudo = :oldPseudo
-            )
+            WHERE $pseudo = :oldPseudo ;
         ");
         $stmt->execute([
             'newPseudo' => $nouvPseudo,
@@ -473,7 +496,7 @@ Class  Utilisateur
 
     public static function getNbFollowers($pseudo, $connexion){
         $stmt = $connexion->prepare("
-        Select COUNT(distinct id_utilisateur2) from suivre where id_utilisateur1 = (
+        Select COUNT(distinct id_utilisateur2) from Suivre where id_utilisateur1 = (
                     select id_utilisateur from Utilisateur where pseudo = ?);") ;
         $stmt->execute([$pseudo]) ;
         $res = $stmt->fetch(PDO::FETCH_COLUMN) ;

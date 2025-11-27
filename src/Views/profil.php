@@ -1,7 +1,22 @@
 <?php require_once('utils/header.php') ?>
 
 <div class="profil">
-    <h2><?= $_SESSION['utilisateur']['prenom']+" "+$_SESSION['utilisateur']['nom']?></h2>
+    <h2><?= $utilisateur->getPrenom() . " " . $utilisateur->getNom() ?></h2>
+
+    <div class="stat">
+        <div>
+            <p>Nombre de followers</p>
+            <span><?=$nbFollowers?></span>
+        </div>
+        <div>
+            <p>Nombre de comptes suivis</p>
+            <span><?=$nbFollowing?></span>
+        </div>
+        <div>
+            <p>Nombre de posts</p>
+            <span><?=$nbPost?></span>
+        </div>
+    </div>
 </div>
 
 <?php require_once('utils/footer.php') ?>

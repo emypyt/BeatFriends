@@ -10,9 +10,12 @@
         <input type="text" id="pseudo" name="pseudo" value="<?= htmlspecialchars($pseudo ?? '') ?>"><br><br>
     </label>
 
-    <?php affMessErr($msgNom); ?>
     <label for="nom">Last Name:<br>
         <input type="text" id="nom" name="nom" value="<?= htmlspecialchars($nom ?? '') ?>"><br><br>
+    </label>
+
+    <label for="prenom">First Name:<br>
+        <input type="text" id="prenom" name="prenom" value="<?= htmlspecialchars(isset($prenom) ? $prenom : '') ?>"><br><br>
     </label>
 
     <?php affMessErr($msgEmail); ?>
@@ -25,6 +28,7 @@
         <input type="tel" name="telephone" value="<?= htmlspecialchars($telephone ?? '') ?>"><br><br>
     </label>
 
+    <?php affMessErr($msgMDP); ?>
     <label for="mdp1">New password:<br>
         <input type="password" id="mdp1" name="mdp1"><br><br>
     </label>

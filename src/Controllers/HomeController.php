@@ -8,11 +8,6 @@ class HomeController{
     }
 
     public function index(){
-        if(empty($_SESSION['utilisateur'])){
-            require './index.php' ;
-        }
-        else{
-            require './Views/home.php';
-        }
+       require'./Views/vueIndex.php';
     }
 }

@@ -1,4 +1,4 @@
-<?php session_start() ?>
+
 
 <?php 
 	ini_set('display_errors', 1);
@@ -29,7 +29,7 @@
                     <div class="droite">
                         <a href="/home" class="bouton">HOME</a>
                         <a href="/#" class="bouton">DISCOVER</a>
-                        <a href="/profil/<?= $_SESSION['utilisateur']['profil']?>" class="bouton">PROFILE</a>
+                        <a href="/profil/<?= $_SESSION['utilisateur']['pseudo']?>" class="bouton">PROFILE</a>
                     </div>
                 <?php else : ?>
                     <div class="droite">
