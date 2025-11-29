@@ -3,6 +3,8 @@
 <div class="profil">
     <h2><?= $utilisateur->getPrenom() . " " . $utilisateur->getNom() ?></h2>
 
+    <?= $button ?>
+
     <div class="stat">
         <div>
             <p>Nombre de followers</p>

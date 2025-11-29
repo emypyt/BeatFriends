@@ -248,6 +248,19 @@ class UtilisateurController{
         $nbFollowing = Utilisateur::getNbFollowing($pseudo, $this->connexion) ;
 
 
+        if ($pseudo == $_SESSION['utilisateur']['pseudo']) {
+            $button = "<a href='/editProfil/0'>Edit profil</a>";
+        } elseif (empty(Utilisateur::seSuivent($pseudo, $_SESSION['utilisateur']['pseudo'], $this->connexion))) {
+            $button = "<a href='/suivre'>Follow</a>";
+        } elseif (Utilisateur::getStatut(pseudo1, $_SESSION['utilisateur']['pseudo'], $this->connexion) == "en_attente") {
+            $button = "<a href='/profil/$pseudo'>En attente</a>";
+        } elseif(Utilisateur::getStatut(pseudo1, $_SESSION['utilisateur']['pseudo'], $this->connexion) == "ami") {
+            $button = "<a href='/desabonner'>Unfollow</a>";
+        }else{
+            header("Location: /index") ;
+        }
+
+
         require './Views/profil.php';
         exit();
     }

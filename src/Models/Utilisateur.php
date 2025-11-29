@@ -512,6 +512,36 @@ Class  Utilisateur
         return $res ? $res : 0 ;
     }
 
+    public static function seSuivent($pseudo1, $pseudo2, $connexion){
+        $stmt = $connexion->prepare("Select id_utilisateur from Utilisateur where pseudo = ?") ;
+        $stmt->execute([$pseudo1]) ;
+        $id1 = $stmt->fetch(PDO::FETCH_COLUMN) ;
+
+        $stmt = $connexion->prepare("Select id_utilisateur2 from Suivre where id_utilisateur1 = ?") ;
+        $stmt->execute([$pseudo2]) ;
+        $id2 = $stmt->fetch(PDO::FETCH_COLUMN) ;
+
+        $stmt = $connexion->prepare("Select * from Suivre where id_utilisateur1 = ? and id_utilisateur2 = ?") ;
+        $stmt->execute([$id1, $id2]) ;
+        $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
+        return $res ? $res : null ;
+    }
+
+    public static function getStatut($pseudo1, $pseudo2, $connexion)
+    {
+        $stmt = $connexion->prepare("Select id_utilisateur from Utilisateur where pseudo = ?") ;
+        $stmt->execute([$pseudo1]) ;
+        $id1 = $stmt->fetch(PDO::FETCH_COLUMN) ;
+
+        $stmt = $connexion->prepare("Select id_utilisateur2 from Suivre where id_utilisateur1 = ?") ;
+        $stmt->execute([$pseudo2]) ;
+        $id2 = $stmt->fetch(PDO::FETCH_COLUMN) ;
+
+        $stmt = $connexion->prepare("Select statut from EtreAmis where id_utilisateur1 = ? and id_utilisateur2 = ?") ;
+        $stmt->execute([$id1, $id2]) ;
+        $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
+        return $res ? $res : null ;
+    }
 
 
 }
