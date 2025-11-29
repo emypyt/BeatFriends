@@ -1,49 +1,51 @@
 <?php require_once('utils/header.php'); ?>
 
+<div class="profil">
+    <h1>My profile</h1>
+
+    <form method="POST">
+        <?php affMessErr($msgPseudo); ?>
+        <label for="pseudo">Username:<br>
+            <input type="text" id="pseudo" name="pseudo" value="<?= htmlspecialchars($pseudo ?? '') ?>"><br><br>
+        </label>
+
+        <label for="nom">Last Name:<br>
+            <input type="text" id="nom" name="nom" value="<?= htmlspecialchars($nom ?? '') ?>"><br><br>
+        </label>
+
+        <label for="prenom">First Name:<br>
+            <input type="text" id="prenom" name="prenom" value="<?= htmlspecialchars(isset($prenom) ? $prenom : '') ?>"><br><br>
+        </label>
+
+        <?php affMessErr($msgEmail); ?>
+        <label for="email">Email:<br>
+            <input type="email" name="email" value="<?= htmlspecialchars($email ?? '') ?>"><br><br>
+        </label>
+
+        <?php affMessErr($msgTelephone); ?>
+        <label for="telephone">Phone:<br>
+            <input type="tel" name="telephone" value="<?= htmlspecialchars($telephone ?? '') ?>"><br><br>
+        </label>
+
+        <?php affMessErr($msgMDP); ?>
+        <label for="mdp1">New password:<br>
+            <input type="password" id="mdp1" name="mdp1"><br><br>
+        </label>
+        <label for="mdp2">New password: (again)<br>
+            <input type="password" id="mdp2" name="mdp2"><br><br>
+        </label>
+
+        <?php affMessErr($msgDateNaissance); ?>
+        <label for="dateNaissance">Birthday (YYYY-MM-DD):<br>
+            <input type="date" name="dateNaissance" value="<?= htmlspecialchars($dateNaissance ?? '') ?>"><br><br>
+        </label>
+
+        <button type="submit">Update</button>
+    </form>
+
+    <button onclick="window.location.href='/profil/<?= $_SESSION['utilisateur']['pseudo']?>'">Go back</button>
+</div>
 
 
-<h2>My profile</h2>
-
-<form method="POST">
-    <?php affMessErr($msgPseudo); ?>
-    <label for="pseudo">Username:<br>
-        <input type="text" id="pseudo" name="pseudo" value="<?= htmlspecialchars($pseudo ?? '') ?>"><br><br>
-    </label>
-
-    <label for="nom">Last Name:<br>
-        <input type="text" id="nom" name="nom" value="<?= htmlspecialchars($nom ?? '') ?>"><br><br>
-    </label>
-
-    <label for="prenom">First Name:<br>
-        <input type="text" id="prenom" name="prenom" value="<?= htmlspecialchars(isset($prenom) ? $prenom : '') ?>"><br><br>
-    </label>
-
-    <?php affMessErr($msgEmail); ?>
-    <label for="email">Email:<br>
-        <input type="email" name="email" value="<?= htmlspecialchars($email ?? '') ?>"><br><br>
-    </label>
-
-    <?php affMessErr($msgTelephone); ?>
-    <label for="telephone">Phone:<br>
-        <input type="tel" name="telephone" value="<?= htmlspecialchars($telephone ?? '') ?>"><br><br>
-    </label>
-
-    <?php affMessErr($msgMDP); ?>
-    <label for="mdp1">New password:<br>
-        <input type="password" id="mdp1" name="mdp1"><br><br>
-    </label>
-    <label for="mdp2">New password: (again)<br>
-        <input type="password" id="mdp2" name="mdp2"><br><br>
-    </label>
-
-    <?php affMessErr($msgDateNaissance); ?>
-    <label for="dateNaissance">Birthday (YYYY-MM-DD):<br>
-        <input type="date" name="dateNaissance" value="<?= htmlspecialchars($dateNaissance ?? '') ?>"><br><br>
-    </label>
-
-    <button type="submit">Update</button>
-</form>
-
-<button onclick="window.location.href='/profil/<?= $_SESSION['utilisateur']['pseudo']?>'">Go back</button>
 
 <?php require_once('utils/footer.php'); ?>

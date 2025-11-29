@@ -24,7 +24,7 @@
         <label>
             Date of birth
             <input type="date" name="dateNaiss" required value ="<?= htmlspecialchars($_POST['dateNaiss'] ?? "") ?>">
-            <span>format MM/DD/YYYY</span>
+            <span>format DD/MM/YYYY</span>
             <?php affMessErr($msgNaiss);?>
         </label>
         <button type="submit">Continue -></button>

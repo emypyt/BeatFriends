@@ -1,5 +1,4 @@
 <?php require_once('utils/header.php') ?>
-<?php $posts = getPublications($connexion); ?>
 
 <div class="home">
     <div class="menuBoutons">

@@ -1,16 +1,15 @@
-<?php require_once('utils/header.php') ?>
 <?php
 Class Like
 {
     private $date;
     private $utilisateur;
-    private $typeLike;
+    private $typeLike; //like de commentaire ou de publication
 
     public function __construct($date, $utilisateur, $typeLike)
     {
         $this->date = $date;
         $this->utilisateur = $utilisateur;
-        $this->TypeLike = $typeLike;
+        $this->typeLike = $typeLike;
     }
 
     public function getDate()
@@ -23,18 +22,13 @@ Class Like
         return $this->utilisateur;
     }
 
-    public function getPublication()
+    public function getTypeLike()
     {
-        return $this->publication;
+        return $this->typeLike;
     }
 
-    public static function liker($connexion, $idUtilisateur, $idPublication, $idCommentaire, $typeLike){
-        if ($typeLike == "publication") {
-            Utilisateur::likerPublication($connexion, $idUtilisateur,$idPublication);
-        } else if($typeLike == "commentaire"){
-            Utilisateur::likerCommentaire($connexion, $idUtilisateur,$idCommentaire);
-        }
-    }
+
+    
 
     public static function getNbLikes($connexion, $idPublication, $idCommentaire, $typeLike){
         if ($typeLike == "publication") {
@@ -75,9 +69,9 @@ Class Like
     
     public static function likerCommentaire($connexion, $idUtilisateur, $idCommentaire){
         try{
-            $sql = "INSERT INTO LikeCommentaire VALUES(:idUtilisateur, :idPublication, CURDATE())";
+            $sql = "INSERT INTO LikeCommentaire VALUES(:idUtilisateur, :idCommentaire, CURDATE())";
             $stmt = $connexion->prepare($sql);
-            $stmt->execute(['idUtilisateur' => $idUtilisateur, 'idPublication' => $idPublication]);
+            $stmt->execute(['idUtilisateur' => $idUtilisateur, 'idCommentaire' => $idCommentaire]);
         } catch (PDOException $e) {
             echo "<p>Error  : " . $e->getMessage() . "</p>";
         }
@@ -99,4 +93,3 @@ Class Like
     }
 }
 ?>
-<?php require_once('utils/footer.php') ?>

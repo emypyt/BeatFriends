@@ -264,6 +264,16 @@ class UtilisateurController{
         require './Views/profil.php';
         exit();
     }
+
+    public function liker($connexion, $idUtilisateur, $idPublication, $idCommentaire, $typeLike){
+        if ($typeLike == "publication") {
+            Utilisateur::likerPublication($connexion, $idUtilisateur,$idPublication);
+        } else if($typeLike == "commentaire"){
+            Utilisateur::likerCommentaire($connexion, $idUtilisateur,$idCommentaire);
+        }
+    }
+
+    
 }
 
 ?>

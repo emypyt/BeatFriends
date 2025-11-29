@@ -7,17 +7,16 @@
 
     <div class="stat">
         <div>
-            <p>Nombre de followers</p>
-            <span><?=$nbFollowers?></span>
+            <h3><?=$nbPost?> posts</h3>
         </div>
         <div>
-            <p>Nombre de comptes suivis</p>
-            <span><?=$nbFollowing?></span>
+            <h3><?=$nbFollowers?> followers</h3>
+            
         </div>
         <div>
-            <p>Nombre de posts</p>
-            <span><?=$nbPost?></span>
+            <h3><?=$nbFollowing?> following</h3>
         </div>
+
     </div>
 </div>
 

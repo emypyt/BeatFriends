@@ -1,7 +1,7 @@
 <?php
 $routes = [
     '/' => ['HomeController', 'index'],
-    '/home' => ['HomeController', 'index'],
+    '/home' => ['HomeController', 'home'],
     '/login' => ['UtilisateurController', 'login'],
     '/creerCompte' => ['UtilisateurController', 'creerCompte'],
     '/creerMDP' => ['UtilisateurController', 'creerMDP'],
