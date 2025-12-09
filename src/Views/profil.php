@@ -1,5 +1,5 @@
 <?php require_once('utils/header.php') ?>
-
+<?= $script ?>
 <div class="profil">
     <h2><?= $utilisateur->getPrenom() . " " . $utilisateur->getNom() ?></h2>
 

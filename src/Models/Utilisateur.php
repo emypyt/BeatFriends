@@ -496,7 +496,7 @@ Class  Utilisateur
 
     public static function getNbFollowers($pseudo, $connexion){
         $stmt = $connexion->prepare("
-        Select COUNT(distinct id_utilisateur2) from Suivre where id_utilisateur1 = (
+        Select COUNT(distinct id_utilisateur1) from EtreAmis where id_utilisateur2 = (
                     select id_utilisateur from Utilisateur where pseudo = ?);") ;
         $stmt->execute([$pseudo]) ;
         $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
@@ -505,7 +505,7 @@ Class  Utilisateur
 
     public static function getNbFollowing($pseudo, $connexion){
         $stmt = $connexion->prepare("
-        Select COUNT(distinct id_utilisateur1) from Suivre where id_utilisateur2 = (
+        Select COUNT(distinct id_utilisateur2) from EtreAmis where id_utilisateur1 = (
                     select id_utilisateur from Utilisateur where pseudo = ?);") ;
         $stmt->execute([$pseudo]) ;
         $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
@@ -533,16 +533,48 @@ Class  Utilisateur
         $stmt->execute([$pseudo1]) ;
         $id1 = $stmt->fetch(PDO::FETCH_COLUMN) ;
 
-        $stmt = $connexion->prepare("Select id_utilisateur2 from Suivre where id_utilisateur1 = ?") ;
+        $stmt = $connexion->prepare("Select id_utilisateur from Utilisateur where pseudo = ?") ;
         $stmt->execute([$pseudo2]) ;
         $id2 = $stmt->fetch(PDO::FETCH_COLUMN) ;
 
-        $stmt = $connexion->prepare("Select statut from EtreAmis where id_utilisateur1 = ? and id_utilisateur2 = ?") ;
+        $stmt = $connexion->prepare("Select statut from EtreAmis where id_utilisateur1 = ? AND id_utilisateur2 = ?") ;
         $stmt->execute([$id1, $id2]) ;
+
+
         $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
         return $res ? $res : null ;
     }
 
+    public static function getId($pseudo, $connexion){
+        $stmt = $connexion->prepare("Select id_utilisateur from Utilisateur where pseudo = ?");
+        $stmt->execute([$pseudo]) ;
+        $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
+        return $res ? $res : null ;
+    }
+    public static function isPrivee($pseudo, $connexion){
+        $stmt = $connexion->prepare("Select public from Utilisateur where pseudo = ?");
+        $stmt->execute([$pseudo]) ;
+        $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
+        return $res ? !$res : null ;
+    }
+    public static function sabonner($connexion, $idExpe, $idDest){
+        $isPrivee = Utilisateur::isPrivee($idDest, $connexion);
+        $stmt = $connexion->prepare("Insert into EtreAmis(id_utilisateur1, id_utilisateur2, statut, date_relation) values (?, ?, ?, NOW()) ;");
+        if($isPrivee){
+            $stmt->execute([$idExpe, $idDest, "en_attente"]) ;
+            return "en_attente" ;
+        }
+        else{
+            $stmt->execute([$idExpe, $idDest, "ami"]) ;
+            return "ami" ;
+        }
+    }
+
+    public static function desabonner($connexion, $idExpe, $idDest){
+        $stmt = $connexion->prepare("Delete from EtreAmis where id_utilisateur1 = ? AND id_utilisateur2 = ? ;") ;
+        $stmt->execute([$idExpe, $idDest]) ;
+        return "ok" ;
+    }
 
 }
 

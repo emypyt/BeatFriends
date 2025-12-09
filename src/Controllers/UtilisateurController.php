@@ -246,16 +246,18 @@ class UtilisateurController{
         $nbPost = Utilisateur::getNbPost($pseudo, $this->connexion) ;
         $nbFollowers = Utilisateur::getNbFollowers($pseudo, $this->connexion) ;
         $nbFollowing = Utilisateur::getNbFollowing($pseudo, $this->connexion) ;
-
-
+        $script = "" ;
+        $statut = utilisateur::getStatut($_SESSION['utilisateur']['pseudo'],$pseudo, $this->connexion) ;
         if ($pseudo == $_SESSION['utilisateur']['pseudo']) {
             $button = "<a href='/editProfil/0'>Edit profil</a>";
-        } elseif (empty(Utilisateur::seSuivent($pseudo, $_SESSION['utilisateur']['pseudo'], $this->connexion))) {
-            $button = "<a href='/suivre'>Follow</a>";
-        } elseif (Utilisateur::getStatut(pseudo1, $_SESSION['utilisateur']['pseudo'], $this->connexion) == "en_attente") {
-            $button = "<a href='/profil/$pseudo'>En attente</a>";
-        } elseif(Utilisateur::getStatut(pseudo1, $_SESSION['utilisateur']['pseudo'], $this->connexion) == "ami") {
-            $button = "<a href='/desabonner'>Unfollow</a>";
+        } elseif (empty($statut)) {
+            $button = "<button id='sabonner'>Follow</button>";
+            $script =  "<script src='/utils/sabonner.js' defer></script>" ;
+        } elseif ($statut == "en_attente") {
+            $button = "<button>En attente</button>";
+        } elseif($statut == "ami") {
+            $button = "<button id='desabonner'>Unfollow</button>";
+            $script =  "<script src='/utils/sabonner.js' defer></script>" ;
         }else{
             header("Location: /index") ;
         }
@@ -273,7 +275,34 @@ class UtilisateurController{
         }
     }
 
-    
+    public function sabonner($pseudo){
+        $idExpe = Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion);
+        $idDest = Utilisateur::getId($pseudo, $this->connexion);
+        $statut = Utilisateur::getStatut($_SESSION['utilisateur']['pseudo'], $pseudo, $this->connexion);
+
+        if (empty($statut)){
+            $res = Utilisateur::sabonner($this->connexion, $idExpe, $idDest);
+        }
+
+        $res = isset($res) ? $res : "deja_abonner";
+
+        // Important : on affiche la réponse pour que le fetch la récupère
+        echo $res;
+    }
+
+    public function desabonner($pseudo){
+        $idExpe = Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion);
+        $idDest = Utilisateur::getId($pseudo, $this->connexion);
+        $statut = Utilisateur::getStatut($_SESSION['utilisateur']['pseudo'], $pseudo, $this->connexion);
+        if (!empty($statut)){
+            Utilisateur::desabonner($this->connexion, $idExpe, $idDest);
+        }
+        echo  "ok" ;
+
+    }
+
+
+
 }
 
 ?>

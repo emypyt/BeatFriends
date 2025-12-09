@@ -22,8 +22,6 @@
                 $pattern = "#^".$pattern."$#" ;
                 if(preg_match($pattern, $path, $matches)){
                     array_shift($matches) ;
-                    var_dump($route) ;
-                    var_dump($matches);
                     return $this->appelerController($route[0], $route[1], $matches) ;
                 }
             }
@@ -34,7 +32,6 @@
 
         public function appelerController($name, $action, $param = []){
             $controller = "./Controllers/".$name.".php" ;
-            var_dump($controller) ;
             if(!file_exists($controller)){
                 die("Fichier introuvable") ;
             }

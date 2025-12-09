@@ -6,6 +6,8 @@ $routes = [
     '/creerCompte' => ['UtilisateurController', 'creerCompte'],
     '/creerMDP' => ['UtilisateurController', 'creerMDP'],
     '/editProfil/([0-1])' => ['UtilisateurController', 'editProfil'],
-    '/profil/([a-zA-Z0-9_-]+)' => ['UtilisateurController', 'profil']
+    '/profil/([a-zA-Z0-9_-]+)' => ['UtilisateurController', 'profil'],
+    '/sabonner/(.*)' => ['UtilisateurController', 'sabonner'],
+    '/desabonner/(.*)' => ['UtilisateurController', 'desabonner']
 ];
 ?>
