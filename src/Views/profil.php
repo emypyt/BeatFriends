@@ -10,7 +10,7 @@
             <h3><?=$nbPost?> posts</h3>
         </div>
         <div>
-            <h3><?=$nbFollowers?> followers</h3>
+            <h3 id="nbFollowers"><?=$nbFollowers?> followers</h3>
             
         </div>
         <div>

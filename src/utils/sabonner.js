@@ -1,4 +1,4 @@
-const nbFollowers = document.querySelector("")
+let nbFollowers = document.querySelector("#nbFollowers").textContent.split(" ")[0] ;
 const sabonner = async (e) => {
     const bouton = e.currentTarget; // le bouton qui a été cliqué
     const id = document.documentURI.split("/")[4];
@@ -21,6 +21,8 @@ const sabonner = async (e) => {
     switch (text) {
         case "ami":
             bouton.textContent = "Se désabonner";
+            document.querySelector("#nbFollowers").textContent = `${nbFollowers+1} Followers` ;
+            nbFollowers++;
             bouton.removeEventListener("click", sabonner);
             bouton.addEventListener("click", desabonner);
             break;
@@ -50,6 +52,8 @@ const desabonner = async (e) => {
     if (!response.ok) return;
 
     bouton.textContent = "S’abonner";
+    document.querySelector("#nbFollowers").textContent = `${nbFollowers-1} Followers` ;
+    nbFollowers--;
     bouton.removeEventListener("click", desabonner);
     bouton.addEventListener("click", sabonner);
 };
