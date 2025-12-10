@@ -17,10 +17,10 @@ const sabonner = async (e) => {
     }
 
     const text = (await response.text()).trim();
-
+    
     switch (text) {
         case "ami":
-            bouton.textContent = "Se désabonner";
+            bouton.textContent = "Unfollow";
             document.querySelector("#nbFollowers").textContent = `${nbFollowers+1} Followers` ;
             nbFollowers++;
             bouton.removeEventListener("click", sabonner);
@@ -51,7 +51,7 @@ const desabonner = async (e) => {
 
     if (!response.ok) return;
 
-    bouton.textContent = "S’abonner";
+    bouton.textContent = "Follow";
     document.querySelector("#nbFollowers").textContent = `${nbFollowers-1} Followers` ;
     nbFollowers--;
     bouton.removeEventListener("click", desabonner);

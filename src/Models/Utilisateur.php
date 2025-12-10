@@ -552,15 +552,15 @@ Class  Utilisateur
         return $res ? $res : null ;
     }
     public static function isPrivee($pseudo, $connexion){
-        $stmt = $connexion->prepare("Select public from Utilisateur where pseudo = ?");
+        $stmt = $connexion->prepare("Select privee from Utilisateur where pseudo = ?");
         $stmt->execute([$pseudo]) ;
         $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
-        return $res ? !$res : null ;
+        return $res ? $res : null ; 
     }
     public static function sabonner($connexion, $idExpe, $idDest){
         $isPrivee = Utilisateur::isPrivee($idDest, $connexion);
         $stmt = $connexion->prepare("Insert into EtreAmis(id_utilisateur1, id_utilisateur2, statut, date_relation) values (?, ?, ?, NOW()) ;");
-        if($isPrivee){
+        if($isPrivee==1){
             $stmt->execute([$idExpe, $idDest, "en_attente"]) ;
             return "en_attente" ;
         }

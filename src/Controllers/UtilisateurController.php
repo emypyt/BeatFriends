@@ -285,8 +285,6 @@ class UtilisateurController{
         }
 
         $res = isset($res) ? $res : "deja_abonner";
-
-        // Important : on affiche la réponse pour que le fetch la récupère
         echo $res;
     }
 
