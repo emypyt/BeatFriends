@@ -16,4 +16,8 @@ class HomeController{
         $publications = Publication::getPublications($this->connexion);
         require'./Views/home.php';
     }
+
+    public function choixConnexion(){
+        require'./Views/choisirConnexion.php';
+    }
 }

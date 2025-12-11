@@ -1,7 +1,7 @@
 <?php require_once('utils/header.php'); ?>
 
-<div class="profil">
-    <h1>My profile</h1>
+<div class="editProfil">
+    <h1>Edit my profile</h1>
 
     <form method="POST">
         <fieldset>

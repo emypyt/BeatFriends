@@ -2,12 +2,12 @@
 
 <div class="home">
     <div class="menuBoutons">
-        <a href="" class="boutonCote">Home</a>
+        <a href="/home" class="boutonCote">Home</a>
         <a href="" class="boutonCote">Discover</a>
         <a href="" class="boutonCote">Messages</a>
         <a href="" class="boutonCote">Notifications</a>
         <a href="" class="boutonCote">Create content</a>
-        <a href="" class="boutonCote">Profile</a>
+        <a href="/profil/<?= $_SESSION['utilisateur']['pseudo']?>" class="boutonCote">Profile</a>
     </div>
     
     <div class="feed">

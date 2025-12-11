@@ -122,7 +122,7 @@ Class  Utilisateur
             $dateActu = new DateTime();
             $age = $birthDate->diff($dateActu)->y;;
             if ($age < 12) {
-                return "L'age requis pour se connecter est de 12 ans minimum";
+                return "You must be at least 12 years old";
             }
         }
         return null;
@@ -145,7 +145,7 @@ Class  Utilisateur
         } else if (!preg_match("/[@#$%^&+=!]/", $mdp)) {
             return "Please at least one special character";
         } else if (strlen($mdp) < 8) {
-            return "Le mot de passe doit contenir 8 caractere minimum";
+            return "At least 8 characters";
         }
         return null;
     }

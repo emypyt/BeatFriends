@@ -14,7 +14,7 @@
         </div>
     </div>
 
-    <a href="creerCompte" class="bouton">Sign up for free</a>
+    <a href="/choixConnexion" class="bouton">Sign up for free</a>
 </div>
 
 <?php require_once("./utils/footer.php") ?>

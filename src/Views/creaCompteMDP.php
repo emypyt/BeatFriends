@@ -14,6 +14,15 @@
         </label>
         <?php affMessErr($msgMDP);?>
         <button type="submit">Create my account</button>
+        <div id="reglesMDP">
+            <p>At least 8 characters including at least:</p>
+            <ul>
+                <li>1 number</li>
+                <li>1 uppercase letter</li>
+                <li>1 lowercase letter</li>
+                <li>1 special character</li>
+            </ul>
+        </div>
     </form>
 </div>
 <?php include_once ("./utils/footer.php") ; ?>
