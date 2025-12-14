@@ -1,7 +1,6 @@
 <?php
 Class  Utilisateur
 {
-    private $id;
     private $pseudo;
     private $dateNaiss;
     private $coordonnees;
@@ -12,9 +11,8 @@ Class  Utilisateur
     /**
      * @param $dateNaiss
      */
-    public function __construct($id, $nom, $pseudo, $dateNaiss, $coordonnees, $typecoor, $prenom)
+    public function __construct($nom, $pseudo, $dateNaiss, $coordonnees, $typecoor, $prenom)
     {
-        $this->id = $id;
         $this->nom = $nom;
         $this->coordonnees = $coordonnees;
         $this->pseudo = $pseudo;
