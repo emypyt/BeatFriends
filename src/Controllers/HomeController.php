@@ -1,23 +1,24 @@
 <?php
-require_once("./Models/Publication.php");
-class HomeController{
+    require_once("./Models/Publication.php");
+    class HomeController{
 
-    private $connexion;
+        private $connexion;
 
-    public function __construct($connexion){
-        $this->connexion = $connexion;
+        public function __construct($connexion){
+            $this->connexion = $connexion;
+        }
+
+        public function index(){
+            require'./Views/vueIndex.php';
+        }
+
+        public function home(){
+            $publications = Publication::getPublications($this->connexion);
+            require'./Views/home.php';
+        }
+
+        public function choixConnexion(){
+            require'./Views/choisirConnexion.php';
+        }
     }
-
-    public function index(){
-        require'./Views/vueIndex.php';
-    }
-
-    public function home(){
-        $publications = Publication::getPublications($this->connexion);
-        require'./Views/home.php';
-    }
-
-    public function choixConnexion(){
-        require'./Views/choisirConnexion.php';
-    }
-}
+?>

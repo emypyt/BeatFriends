@@ -9,6 +9,7 @@ $routes = [
     '/editProfil/([0-1])' => ['UtilisateurController', 'editProfil'],
     '/profil/([a-zA-Z0-9_-]+)' => ['UtilisateurController', 'profil'],
     '/sabonner/(.*)' => ['UtilisateurController', 'sabonner'],
-    '/desabonner/(.*)' => ['UtilisateurController', 'desabonner']
+    '/desabonner/(.*)' => ['UtilisateurController', 'desabonner'],
+    '/liker' => ['LikeController', 'toggleLike']
 ];
 ?>

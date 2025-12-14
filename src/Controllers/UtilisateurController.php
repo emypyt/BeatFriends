@@ -275,14 +275,6 @@ class UtilisateurController{
         exit();
     }
 
-    public function liker($connexion, $idUtilisateur, $idPublication, $idCommentaire, $typeLike){
-        if ($typeLike == "publication") {
-            Utilisateur::likerPublication($connexion, $idUtilisateur,$idPublication);
-        } else if($typeLike == "commentaire"){
-            Utilisateur::likerCommentaire($connexion, $idUtilisateur,$idCommentaire);
-        }
-    }
-
     public function sabonner($pseudo){
         $idExpe = Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion);
         $idDest = Utilisateur::getId($pseudo, $this->connexion);
