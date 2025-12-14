@@ -23,10 +23,7 @@ Class  Utilisateur
         $this->prenom = $prenom;
     }
 
-    public function getId()
-    {
-        return $this->id;
-    }
+
 
     public function getNom()
     {
