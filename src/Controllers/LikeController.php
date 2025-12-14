@@ -8,13 +8,13 @@ class LikeController{
     }
 
     public function toggleLike(){
-
-        if (!isset($_SESSION['idUtilisateur'])) {
-            header('HTTP/1.1 403 Forbidden');
+        error_log("debut");
+        if (!isset($_SESSION['utilisateur'])) {
+            http_response_code(403);
             exit;
         }
 
-        $idUtilisateur  = $_SESSION['idUtilisateur'];
+        $idUtilisateur  = $_SESSION['utilisateur']['id']; //jsp comment recuperer l'id de l'utilisateur
         $typeLike       = $_POST['typeLike'] ?? null;
         $idPublication  = $_POST['idPublication'] ?? null;
         $idCommentaire  = $_POST['idCommentaire'] ?? null;
@@ -24,6 +24,7 @@ class LikeController{
                 Like::supprimerLikePublication($this->connexion, $idUtilisateur, $idPublication);
             }
             else{
+                error_log("likay");
                 Like::likerPublication($this->connexion, $idUtilisateur, $idPublication);
             }
         } else if($typeLike == "commentaire"){
@@ -34,6 +35,6 @@ class LikeController{
                 Like::likerCommentaire($this->connexion, $idUtilisateur, $idCommentaire);
             }
         }
-        require './Views/home.php';
+        require ('./Views/home.php');
     }
 }

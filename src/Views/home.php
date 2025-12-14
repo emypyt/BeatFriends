@@ -9,6 +9,8 @@
         <a href="" class="boutonCote">Create content</a>
         <a href="/profil/<?= $_SESSION['utilisateur']['pseudo']?>" class="boutonCote">Profile</a>
     </div>
+
+    <?=var_dump($_SESSION)?>
     
     <div class="feed">
         <h1>FEED</h1>
@@ -20,6 +22,7 @@
                         <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
                         <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
                     </a>
+                    
                     <form action="/liker" method="POST" class="like">
                         <input type="hidden" name="type-like" value="publication">
                         <input type="hidden" name="publication" value="<?= $publication['id_publication'] ?>">

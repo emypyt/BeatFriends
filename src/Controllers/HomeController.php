@@ -9,16 +9,16 @@
         }
 
         public function index(){
-            require'./Views/vueIndex.php';
+            require('./Views/vueIndex.php');
         }
 
         public function home(){
             $publications = Publication::getPublications($this->connexion);
-            require'./Views/home.php';
+            require('./Views/home.php');
         }
 
         public function choixConnexion(){
-            require'./Views/choisirConnexion.php';
+            require('./Views/choisirConnexion.php');
         }
     }
 ?>
