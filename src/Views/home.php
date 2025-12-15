@@ -1,5 +1,6 @@
 <?php require_once('utils/header.php') ?>
 <script src="/utils/liker.js" defer></script>
+<script src="/utils/commenter.js" defer></script>
 <div class="home">
     <div class="menuBoutons">
         <a href="/home" class="boutonCote">Home</a>
@@ -23,12 +24,13 @@
                     </a>
                     
                     <?php if($publication['like']){
-                        echo "<button class='like'><i class='fa-regular fa-heart'></i></button>" ;
+                        echo "<button class='like'><i class='fa-solid fa-heart'></i></button>" ;
                         }
                         else{
                             echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
                         }
                     ?>
+                    
                     <button class="commenter"><i class="fa-regular fa-comment"></i></button>
                 </article>
             <?php endforeach; ?>

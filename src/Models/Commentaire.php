@@ -36,8 +36,8 @@ Class Commentaire
 
     public static function getCommentairesAvecArticle($connexion, $idPublication){
         try {
-            $sql = "SELECT c.id, c.contenu, c.id_publication, m.pseudo
-                        FROM commentaire c JOIN membre m ON (c.id_utilisateur = m.id_utilisateur)
+            $sql = "SELECT c.id_commentaire, c.contenu, c.id_publication, u.pseudo
+                        FROM commentaire c JOIN utilisateur ON (c.id_utilisateur = u.id_utilisateur)
                         WHERE c.id_publication = :idPublication
                         ORDER BY c.date_commentaire ASC";
             $stmt = $connexion->prepare($sql);
@@ -52,7 +52,7 @@ Class Commentaire
 
     public static function commenterPublication($connexion, $idPublication, $idUtilisateur, $contenuCommentaire){
         try{
-            $sql = "INSERT INTO Commentaire VALUES(:idPublication, :idUtilisateur, :contenuCommentaire, CURDATE())";
+            $sql = "INSERT INTO Commentaire(id_publication, id_utilisateur, contenu) VALUES(:idPublication, :idUtilisateur, :contenuCommentaire)";
             $stmt = $connexion->prepare($sql);
             $stmt->execute(['idPublication' => $idPublication, 'idUtilisateur' => $idUtilisateur, 'contenuCommentaire' => $contenuCommentaire]);
         } catch (PDOException $e) {
