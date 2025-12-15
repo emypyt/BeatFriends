@@ -73,10 +73,13 @@ Class Publication
             $stmt = $connexion->prepare($sql);
             $stmt->execute();
             $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);
-            foreach($publications as $publication ){
-                $aLike = Like::aLikePublication($connexion, $publication['id_publication'], Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $connexion));
-                $publication['like'] = $aLike ;
-            }
+            foreach ($publications as $key => $publication) {
+                $publications[$key]['like'] = Like::aLikePublication(
+                    $connexion,
+                    $publication['id_publication'],
+                    Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $connexion)
+                );
+            }            
             
         } catch (PDOException $e) {
             echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";

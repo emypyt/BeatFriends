@@ -1,5 +1,4 @@
 const likesPosts = document.querySelectorAll(".like"); //prend tous les posts du feed
-
 const like = async (evt) => {
     evt.preventDefault();
         console.log("liker")
@@ -8,7 +7,7 @@ const like = async (evt) => {
         fetch(`/liker/${id}`, {method:'POST'}) 
         .then(reponse => { 
             if(reponse.ok){
-                if((await response.text()).trim()=="like"){
+                if((response.text()).trim()=="like"){
                     boutonLike.querySelector("li").className = "fa-solid fa-hearth" ;
                 }
                 else{
