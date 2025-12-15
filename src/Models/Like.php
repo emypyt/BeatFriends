@@ -48,7 +48,7 @@ Class Like
 
     public static function likerPublication($connexion, $idUtilisateur, $idPublication){
         try{
-            $sql = "INSERT INTO LikePublication VALUES(:idUtilisateur, :idPublication, CURDATE())";
+            $sql = "INSERT INTO LikePublication VALUES(:idUtilisateur, :idPublication, NOW())";
             $stmt = $connexion->prepare($sql);
             $stmt->execute(['idUtilisateur' => $idUtilisateur, 'idPublication' => $idPublication]);
         } catch (PDOException $e) {
