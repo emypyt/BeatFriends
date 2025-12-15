@@ -1,4 +1,6 @@
 <?php
+require_once("./Models/Like.php");
+require_once("./Models/Utilisateur.php");
 Class Publication
 {
     private $id;
@@ -72,7 +74,7 @@ Class Publication
             $stmt->execute();
             $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);
             foreach($publications as $publication ){
-                $aLike = Like::aLikePublication($this->connexion, $publication['id_publication'], Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion));
+                $aLike = Like::aLikePublication($connexion, $publication['id_publication'], Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $connexion));
                 $publication['like'] = $aLike ;
             }
             
