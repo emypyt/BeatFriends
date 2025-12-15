@@ -1,20 +1,26 @@
 const likesPosts = document.querySelectorAll(".like"); //prend tous les posts du feed
 
-//pour chaque post du feed
-likesPosts.forEach(form => {
-    form.addEventListener('submit', function(evt){ //quand le formulaire est soumis=equivalent au click
-        evt.preventDefault();
-        console.log("form soumis")
-        const boutonLike = form.querySelector(".boutonLike");
-        const formulaire = new FormData(form); //recupere contenu du form
-        fetch('/liker', {method:'POST', body: formulaire}) //envoie le formulaire au controleur
-        .then(reponse => { //ensuite on agi en fonction de la reponse (succes ou pas)
+const like = async (evt) => {
+    evt.preventDefault();
+        console.log("liker")
+        const boutonLike = evt.target;
+        const id =  boutonLike.parentElement.id;
+        fetch(`/liker/${id}`, {method:'POST'}) 
+        .then(reponse => { 
             if(reponse.ok){
-                console.log("like")
+                if((await response.text()).trim()=="like"){
+                    boutonLike.querySelector("li").className = "fa-solid fa-hearth" ;
+                }
+                else{
+                    boutonLike.querySelector("li").className = "fa-regular fa-hearth" ;
+                }
             }
             else{
                 console.log("error")
             }
-        })
-    })
-})
+        }) 
+};
+//pour chaque post du feed
+likesPosts.forEach(post => {
+    post.addEventListener('click', like);
+}) ;

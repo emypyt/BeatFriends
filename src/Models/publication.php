@@ -66,17 +66,23 @@ Class Publication
     public static function getPublications($connexion){
         try {
             $sql = "SELECT p.contenu, p.id_publication, p.date_publication, p.lien, COALESCE(u.pseudo, 'unknown') AS pseudo
-                    FROM Publication p join Utilisateur u on (p.id_utilisateur = u.id_utilisateur)
+                    FROM Publication p join Utilisateur u on (p.id_utilisateur = u.id_utilisateur) 
                     ORDER BY p.date_publication ASC";
             $stmt = $connexion->prepare($sql);
             $stmt->execute();
             $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            foreach($publications as $publication ){
+                $aLike = Like::aLikePublication($this->connexion, $publication['id_publication'], Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion));
+                $publication['like'] = $aLike ;
+            }
+            
         } catch (PDOException $e) {
             echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
             $publications = [];
         }
         return $publications;
     }
+
 
 
 }

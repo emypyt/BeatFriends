@@ -335,7 +335,7 @@ button{
     line-height: 1;
 }
 
-.boutonLike, .boutonCommenter{
+.like, .commenter{
     background: none;
     border: none;
     color: white;

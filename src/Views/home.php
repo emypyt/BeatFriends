@@ -16,20 +16,21 @@
         <h1>FEED</h1>
         <?php if (!empty($publications)): ?>
             <?php foreach ($publications as $publication): ?>
-                <article class="posts">
+                <article class="posts" id=<?= $publication['id_publication']?>>
                     <a href="">
                         <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
                         <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
                         <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
                     </a>
                     
-                    <form action="/liker" method="POST" class="like">
-                        <input type="hidden" name="type-like" value="publication">
-                        <input type="hidden" name="publication" value="<?= $publication['id_publication'] ?>">
-                        <button type="submit" class="boutonLike"><i class="fa-regular fa-heart"></i></button>
-                        <button type="submit" class="boutonCommenter"><i class="fa-regular fa-comment"></i></button>
-                    </form>
-                    
+                    <?php if($publication['like']){
+                        echo "<button class='like'><i class='fa-regular fa-heart'></i></button>" ;
+                        }
+                        else{
+                            echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
+                        }
+                    ?>
+                    <button class="commenter"><i class="fa-regular fa-comment"></i></button>
                 </article>
             <?php endforeach; ?>
         <?php else: ?>

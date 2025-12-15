@@ -1,5 +1,6 @@
 <?php
 require_once("./Models/Like.php");
+require_once("./Models/Utilisateur.php")
 class LikeController{
     private $connexion ;
 
@@ -7,34 +8,23 @@ class LikeController{
         $this->connexion = $connexion ;
     }
 
-    public function toggleLike(){
-        error_log("debut");
+    public function toggleLike($id){
         if (!isset($_SESSION['utilisateur'])) {
             http_response_code(403);
             exit;
         }
 
-        $idUtilisateur  = $_SESSION['utilisateur']['id']; //jsp comment recuperer l'id de l'utilisateur
-        $typeLike       = $_POST['typeLike'] ?? null;
-        $idPublication  = $_POST['idPublication'] ?? null;
-        $idCommentaire  = $_POST['idCommentaire'] ?? null;
+        $idUtilisateur  = Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion)
+        $idPublication  = $id ?? null ;
 
-        if ($typeLike == "publication") {
-            if(Like::aLikePublication($this->connexion, $idUtilisateur, $idPublication)){
-                Like::supprimerLikePublication($this->connexion, $idUtilisateur, $idPublication);
-            }
-            else{
-                error_log("likay");
-                Like::likerPublication($this->connexion, $idUtilisateur, $idPublication);
-            }
-        } else if($typeLike == "commentaire"){
-            if(Like::aLikeCommentaire($this->connexion, $idUtilisateur, $idCommentaire)){
-                Like::supprimerLikeCommentaire($this->connexion, $idUtilisateur, $idCommentaire);
-            }
-            else{
-                Like::likerCommentaire($this->connexion, $idUtilisateur, $idCommentaire);
-            }
+        if(Like::aLikePublication($this->connexion, $idUtilisateur, $idPublication)){
+            Like::supprimerLikePublication($this->connexion, $idUtilisateur, $idPublication);
+            echo "dislike" ;
         }
-        require ('./Views/home.php');
+         else{
+            Like::likerPublication($this->connexion, $idUtilisateur, $idPublication);
+            echo "like" ;
+        }
+        
     }
 }
