@@ -8,7 +8,7 @@ const like = async (evt) => {
     console.log(boutonLike) ;
     console.log(id) ;
     try {
-        const reponse = await fetch(`/liker/${id}`, { method: 'POST' });
+        const reponse = await fetch(`/liker/${parseInt(id)}`, { method: 'POST' });
 
         if (!reponse.ok) {
             console.error("Erreur serveur");
