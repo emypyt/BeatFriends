@@ -5,5 +5,4 @@
             <a href="/src/legal/contact.php">Contact</a>
         </footer>
     </body>
-    <script src="/utils/liker.js"></script>
 </html>

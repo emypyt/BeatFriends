@@ -1,5 +1,5 @@
 <?php require_once('utils/header.php') ?>
-
+<script src="/utils/liker.js" defer></script>
 <div class="home">
     <div class="menuBoutons">
         <a href="/home" class="boutonCote">Home</a>
@@ -10,7 +10,6 @@
         <a href="/profil/<?= $_SESSION['utilisateur']['pseudo']?>" class="boutonCote">Profile</a>
     </div>
 
-    <?=var_dump($_SESSION)?>
     
     <div class="feed">
         <h1>FEED</h1>
