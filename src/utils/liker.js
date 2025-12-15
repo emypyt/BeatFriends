@@ -1,25 +1,34 @@
-const likesPosts = document.querySelectorAll(".like"); //prend tous les posts du feed
+const likesPosts = document.querySelectorAll(".like");
+
 const like = async (evt) => {
     evt.preventDefault();
-        console.log("liker")
-        const boutonLike = evt.target;
-        const id =  boutonLike.parentElement.id;
-        fetch(`/liker/${id}`, {method:'POST'}) 
-        .then(reponse => { 
-            if(reponse.ok){
-                if((response.text()).trim()=="like"){
-                    boutonLike.querySelector("li").className = "fa-solid fa-hearth" ;
-                }
-                else{
-                    boutonLike.querySelector("li").className = "fa-regular fa-hearth" ;
-                }
-            }
-            else{
-                console.log("error")
-            }
-        }) 
+
+    const boutonLike = evt.currentTarget;
+    const id = boutonLike.parentElement.id;
+
+    try {
+        const reponse = await fetch(`/liker/${id}`, { method: 'POST' });
+
+        if (!reponse.ok) {
+            console.error("Erreur serveur");
+            return;
+        }
+
+        const resultat = (await reponse.text()).trim();
+
+        const icon = boutonLike.querySelector("i");
+
+        if (resultat === "like") {
+            icon.className = "fa-solid fa-heart";
+        } else {
+            icon.className = "fa-regular fa-heart";
+        }
+
+    } catch (e) {
+        console.error("Erreur réseau", e);
+    }
 };
-//pour chaque post du feed
+
 likesPosts.forEach(post => {
     post.addEventListener('click', like);
-}) ;
+});
