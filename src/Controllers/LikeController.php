@@ -1,6 +1,6 @@
 <?php
 require_once("./Models/Like.php");
-require_once("./Models/Utilisateur.php")
+require_once("./Models/Utilisateur.php") ;
 class LikeController{
     private $connexion ;
 
@@ -14,10 +14,10 @@ class LikeController{
             exit;
         }
 
-        $idUtilisateur  = Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion)
+        $idUtilisateur  = Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion) ;
         $idPublication  = $id ?? null ;
 
-        if(Like::aLikePublication($this->connexion, $idUtilisateur, $idPublication)){
+        if(Like::aLikePublication($this->connexion, $idPublication, $idUtilisateur)){
             Like::supprimerLikePublication($this->connexion, $idUtilisateur, $idPublication);
             echo "dislike" ;
         }
