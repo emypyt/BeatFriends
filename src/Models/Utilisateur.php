@@ -573,21 +573,29 @@ Class  Utilisateur
     public static function sabonner($connexion, $idExpe, $idDest){
         $isPrivee = Utilisateur::isPrivee($idDest, $connexion);
         $statutInverse = Utilisateur::getStatutByID($idDest, $idExpe, $connexion);
+        $contenuNotif ="" ;
+        $res = null;
 
         if($isPrivee==1 && empty($statutInverse)){
             $stmt = $connexion->prepare("Insert into EtreAmis(id_utilisateur1, id_utilisateur2, statut, date_relation) values (?, ?, ?, NOW()) ;");
             $stmt->execute([$idExpe, $idDest, "en_attente"]) ;
-            return "en_attente" ;
+            $res =  "en_attente" ;
+            $contenuNotif = $_SESSION['utilisateur']['pseudo']+" ask to join your community"; 
         }
         else {
             if($statutInverse=="en_attente"){
                 $stmt = $connexion->prepare("Update EtreAmis set statut = 'ami' where id_utilisateur1 = ? and id_utilisateur2 = ?") ;
                 $stmt->execute([$idDest, $idExpe]) ;
+                $contenuNotif = $_SESSION['utilisateur']['pseudo']+" accept your invitation"; 
             }
             $stmt = $connexion->prepare("Insert into EtreAmis(id_utilisateur1, id_utilisateur2, statut, date_relation) values (?, ?, ?, NOW()) ;");
             $stmt->execute([$idExpe, $idDest, "ami"]) ;
-            return "ami" ;
+            $res =  "ami" ;
+            $contenuNotif = $_SESSION['utilisateur']['pseudo']+" follow you"; 
         }
+        $stmt = $connexion->prepare("Insert into Notification(id_utilisateur, contenu, vue) values (?, ?, false)") ;
+        $stmt->execute([$idDest, $contenuNotif]);
+        return $res ;
 
     }
 

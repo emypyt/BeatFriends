@@ -1,8 +1,8 @@
         </main>
         <footer>
-            <a href="/src/legal/copyrights.php">Copyrights</a>
-            <a href="/src/legal/privacy.php">Privacy policy</a>
-            <a href="/src/legal/contact.php">Contact</a>
+            <a href="/copyrights">Copyrights</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="/contact">Contact</a>
         </footer>
     </body>
 </html>

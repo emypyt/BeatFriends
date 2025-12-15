@@ -36,14 +36,6 @@ Class Like
         }
     }
 
-    /* public static function aLike($connexion, $idPublication, $idCommentaire, $idUtilisateur, $typeLike){
-        if ($typeLike == "publication") {
-            self::aLikePublication($connexion, $idPublication, $idUtilisateur);
-        } else if($typeLike == "commentaire"){
-            self::aLikeCommentaire($connexion, $idCommentaire, $idUtilisateur);
-        }
-    }   */ 
-
     //PUBLICATIONS
 
     public static function likerPublication($connexion, $idUtilisateur, $idPublication){
@@ -51,6 +43,9 @@ Class Like
             $sql = "INSERT INTO LikePublication(id_utilisateur, id_publication) VALUES(:idUtilisateur, :idPublication)";
             $stmt = $connexion->prepare($sql);
             $stmt->execute(['idUtilisateur' => $idUtilisateur, 'idPublication' => $idPublication]);
+
+            $stmt->$connexion->prepare("Insert into Notification(id_utilisateur, contenu, vue) values(?,?,false)") ;
+            $stmt->execute([$idUtilisateur, ($idUtilisateur+" liked your post")]) ;
         } catch (PDOException $e) {
             echo "<p>Error  : " . $e->getMessage() . "</p>";
         }
