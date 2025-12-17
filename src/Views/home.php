@@ -39,6 +39,9 @@
         <?php endif; ?>
     
     </div>
+    <div class="notifs">
+        <script src="/utils/checkNotif.js"></script>
+    </div>
     
     <div class="suggestions">
 

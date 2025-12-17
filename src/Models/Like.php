@@ -44,8 +44,7 @@ Class Like
             $stmt = $connexion->prepare($sql);
             $stmt->execute(['idUtilisateur' => $idUtilisateur, 'idPublication' => $idPublication]);
 
-            $stmt->$connexion->prepare("Insert into Notification(id_utilisateur, contenu, vue) values(?,?,false)") ;
-            $stmt->execute([$idUtilisateur, ($idUtilisateur+" liked your post")]) ;
+
         } catch (PDOException $e) {
             echo "<p>Error  : " . $e->getMessage() . "</p>";
         }

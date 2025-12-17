@@ -17,7 +17,11 @@ const like = async (evt) => {
         const icon = boutonLike.querySelector("i");
 
         if (resultat === "like") {
-            icon.className = "fa-solid fa-heart";    
+            icon.className = "fa-solid fa-heart";
+            let notif = await fetch(`/creerNotif/like/${id}`, {method : "POST"}) ;
+            if(!notif.ok){
+                console.log("Erreur notif") ;
+            }
 } else {
             icon.className = "fa-regular fa-heart";
   }

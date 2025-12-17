@@ -10,6 +10,9 @@ $routes = [
     '/profil/([a-zA-Z0-9_-]+)' => ['UtilisateurController', 'profil'],
     '/sabonner/(.*)' => ['UtilisateurController', 'sabonner'],
     '/desabonner/(.*)' => ['UtilisateurController', 'desabonner'],
-    '/liker/([0-9]+)' => ['LikeController', 'toggleLike']
+    '/liker/([0-9]+)' => ['LikeController', 'toggleLike'],
+    '/creerNotif/([a-z]+)/(.+)' => ['NotificationController', 'creerNotification'],
+    '/getNotif/(.*)' => ['NotificationController', 'getNotifications']
+
 ];
 ?>
