@@ -1,5 +1,6 @@
 <?php
     require_once('./Models/Commentaire.php');
+    require_once('./Models/Utilisateur.php');
 
     class CommentaireController{
         private $connexion;
@@ -8,16 +9,26 @@
             $this->connexion = $connexion ;
         }
 
-        public function commenterPublication($id, $contenu){
+        public function commenterPublication($id){
             if(!isset($_SESSION['utilisateur'])){
                 http_response_code(403);
                 exit;
             }
 
+            $data = json_decode(file_get_contents("php://input"), true); // Récupère les données JSON envoyées dans un tableau associatif
+            $contenuCommentaire = $data['contenu'] ?? null;
+
+            if(!$contenuCommentaire){
+                http_response_code(400);
+                exit;
+            }
+            
+
             $idUtilisateur  = Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion) ;
             $idPublication  = $id ?? null ;
-            $contenuCommentaire = $contenu ?? null;
+            
             Commentaire::commenterPublication($this->connexion, $idPublication, $idUtilisateur, $contenuCommentaire);
+            echo "success" ;
         }
     }
 ?>

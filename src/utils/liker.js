@@ -22,9 +22,9 @@ const like = async (evt) => {
             if(!notif.ok){
                 console.log("Erreur notif") ;
             }
-} else {
+        } else {
             icon.className = "fa-regular fa-heart";
-  }
+        }
 
     } catch (e) {
         console.error("Erreur réseau", e);

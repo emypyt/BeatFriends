@@ -29,9 +29,11 @@
                         else{
                             echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
                         }
+                        
                     ?>
+                    <?php echo"<button class='commenter'><i class='fa-regular fa-comment'></i></button>"; ?>
                     
-                    <button class="commenter"><i class="fa-regular fa-comment"></i></button>
+                    
                 </article>
             <?php endforeach; ?>
         <?php else: ?>

@@ -37,7 +37,7 @@ Class Commentaire
     public static function getCommentairesAvecArticle($connexion, $idPublication){
         try {
             $sql = "SELECT c.id_commentaire, c.contenu, c.id_publication, u.pseudo
-                        FROM commentaire c JOIN utilisateur ON (c.id_utilisateur = u.id_utilisateur)
+                        FROM commentaire c JOIN utilisateur u ON (c.id_utilisateur = u.id_utilisateur)
                         WHERE c.id_publication = :idPublication
                         ORDER BY c.date_commentaire ASC";
             $stmt = $connexion->prepare($sql);

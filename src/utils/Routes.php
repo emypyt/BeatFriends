@@ -12,7 +12,8 @@ $routes = [
     '/desabonner/(.*)' => ['UtilisateurController', 'desabonner'],
     '/liker/([0-9]+)' => ['LikeController', 'toggleLike'],
     '/creerNotif/([a-z]+)/(.+)' => ['NotificationController', 'creerNotification'],
-    '/getNotif/(.*)' => ['NotificationController', 'getNotifications']
+    '/getNotif/(.*)' => ['NotificationController', 'getNotifications'],
+    '/commenter/([0-9]+)' => ['CommentaireController', 'commenterPublication']
 
 ];
 ?>
