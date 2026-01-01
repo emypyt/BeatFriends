@@ -13,7 +13,7 @@ $routes = [
     '/liker/([0-9]+)' => ['LikeController', 'toggleLike'],
     '/creerNotif/([a-z]+)/(.+)' => ['NotificationController', 'creerNotification'],
     '/getNotif/(.*)' => ['NotificationController', 'getNotifications'],
-    '/commenter/([0-9]+)' => ['CommentaireController', 'commenterPublication']
-
+    '/commenter/([0-9]+)' => ['CommentaireController', 'commenterPublication'],
+    'getCommentaires/([0-9]+)' => ['CommentaireController', 'recupererCommentairesPublication']
 ];
 ?>

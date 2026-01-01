@@ -30,5 +30,17 @@
             Commentaire::commenterPublication($this->connexion, $idPublication, $idUtilisateur, $contenuCommentaire);
             echo "success" ;
         }
+        public function recupererCommentairesPublication($id){
+            if(!isset($_SESSION['utilisateur'])){
+                    http_response_code(403);
+                    exit;
+            }
+            $idPublication  = $id ?? null ;
+            $commentaires = Commentaire::getCommentairesAvecArticle($this->connexion, $idPublication);
+            /*
+            header('Content-Type: application/json');
+            echo json_encode($commentaires);
+            */
+        }
     }
 ?>

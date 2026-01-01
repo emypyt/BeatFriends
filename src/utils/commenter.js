@@ -1,16 +1,12 @@
 const commentairePosts = document.querySelectorAll(".commenter");
-console.log("test")
 
 const commenter = (evt) => { //pas besoin de async car on manipule juste le dom, pas de await
-    console.log("btclique")
     evt.preventDefault();
 
     //creation des elements du formulaire de commentaire
     const btCommenter = evt.currentTarget;
     const publication = btCommenter.parentElement;
-    console.log(publication)
     const id = publication.id;
-    console.log(id)
 
     if (publication.querySelector('input')) return; //evite de creer plusieurs formulaires
 
@@ -31,8 +27,6 @@ const commenter = (evt) => { //pas besoin de async car on manipule juste le dom,
     //quand le bouton envoyer est cliqué
     btPublier.addEventListener('click', async() => {
         const contenu = zoneCommentaire.value.trim();
-        console.log(contenu)
-        console.log(JSON.stringify({ contenu }));
         if(!contenu) return ; //ne rien faire si le commentaire est vide
         try{
             //appel du fetch pour envoyer le commentaire
