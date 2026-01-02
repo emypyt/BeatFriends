@@ -31,7 +31,7 @@
                         }
                         
                     ?>
-                    <button class='commenter'><i class='fa-regular fa-comment'></i></button>
+                    <button class='btCommenter'><i class='fa-regular fa-comment'></i></button>
                     
                     
                 </article>

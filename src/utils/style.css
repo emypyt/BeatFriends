@@ -244,7 +244,7 @@ header .bouton{ /*boutons du header*/
     color: white;
 }
 
-.btVoirTout{ /*bouton see all comments*/
+.btAffichageCommentaires{ /*bouton see all comments*/
     font-family: Afacad;
     background-color: #063970;
     color : white;
@@ -357,7 +357,7 @@ button{
     align-self: center; 
 }
 
-.like, .commenter{
+.like, .btCommenter, .btEnvoyer{
     background: none;
     border: none;
     color: white;
