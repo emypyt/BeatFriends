@@ -31,7 +31,7 @@
                         }
                         
                     ?>
-                    <?php echo"<button class='commenter'><i class='fa-regular fa-comment'></i></button>"; ?>
+                    <button class='commenter'><i class='fa-regular fa-comment'></i></button>
                     
                     
                 </article>

@@ -37,10 +37,10 @@
             }
             $idPublication  = $id ?? null ;
             $commentaires = Commentaire::getCommentairesAvecArticle($this->connexion, $idPublication);
-            /*
-            header('Content-Type: application/json');
-            echo json_encode($commentaires);
-            */
+            
+            header('Content-Type: application/json'); //dit que ça renvoie du json
+            echo json_encode($commentaires); //renvoie les commentaires en json
+            
         }
     }
 ?>

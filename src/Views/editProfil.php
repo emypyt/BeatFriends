@@ -54,10 +54,10 @@
             <input type="date" name="dateNaissance" value="<?= htmlspecialchars($dateNaissance ?? '') ?>"><br><br>
         </label>
 
-        <button type="submit">Update</button>
+        <button type="submit" class="bouton">Update</button>
     </form>
 
-    <button onclick="window.location.href='/profil/<?= $_SESSION['utilisateur']['pseudo']?>'">Go back</button>
+    <button class="bouton" onclick="window.location.href='/profil/<?= $_SESSION['utilisateur']['pseudo']?>'">Go back</button>
 </div>
 
 

@@ -15,7 +15,7 @@
                 <input type="password" name="mdp" required>
                 <?php affMessErr($msgChampVide) ?>
             </label>
-            <button type="submit">Log in</button>
+            <button type="submit" class="bouton">Log in</button>
         </form>
    </div>
     

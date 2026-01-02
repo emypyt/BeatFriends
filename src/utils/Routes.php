@@ -14,6 +14,6 @@ $routes = [
     '/creerNotif/([a-z]+)/(.+)' => ['NotificationController', 'creerNotification'],
     '/getNotif/(.*)' => ['NotificationController', 'getNotifications'],
     '/commenter/([0-9]+)' => ['CommentaireController', 'commenterPublication'],
-    'getCommentaires/([0-9]+)' => ['CommentaireController', 'recupererCommentairesPublication']
+    '/getCommentaires/([0-9]+)' => ['CommentaireController', 'recupererCommentairesPublication']
 ];
 ?>
