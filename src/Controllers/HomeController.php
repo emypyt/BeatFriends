@@ -32,5 +32,9 @@
         public function privacy(){
             require("./legal/privacy.php") ;
         }
+
+        public function discover(){
+            require("./Views/discover.php") ;
+        }
     }
 ?>

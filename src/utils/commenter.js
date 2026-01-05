@@ -85,9 +85,16 @@ async function chargerCommentaires(id, zoneAffichageCommentaires) {
         const commentaires = await reponse.json();
         const NB_MAX = 4 ;
 
+        
         commentaires.slice(0, NB_MAX).forEach(commentaire => {
             afficherCommentaire(commentaire, zoneAffichageCommentaires);
         });
+        
+        /*
+        for(let i = 4; i > 0; i--){
+            afficherCommentaire(commentaires[i], zoneAffichageCommentaires);
+        }
+        */
 
         if(commentaires.length > NB_MAX){ //si plus de 4 commentaires, on ajoute le bouton voir tout
 
