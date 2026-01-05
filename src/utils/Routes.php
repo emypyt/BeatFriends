@@ -11,6 +11,8 @@ $routes = [
     '/sabonner/(.*)' => ['UtilisateurController', 'sabonner'],
     '/desabonner/(.*)' => ['UtilisateurController', 'desabonner'],
     '/creerPublication' => ['PublicationController', 'creerPublication'],
-    '/liker/([0-9]+)' => ['LikeController', 'toggleLike']
+    '/liker/([0-9]+)' => ['LikeController', 'toggleLike'],
+    '/recherche' => ['RechercheController', 'rechercher'],
+
 ];
 ?>

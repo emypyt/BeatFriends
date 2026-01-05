@@ -1,33 +1,35 @@
 <?php require_once('utils/header.php') ?>
 <script src="/utils/liker.js" defer></script>
 <div class="home">
+
+    <?php include('recherche.php'); ?>
+
     <div class="menuBoutons">
         <a href="/home" class="boutonCote">Home</a>
         <a href="" class="boutonCote">Discover</a>
         <a href="" class="boutonCote">Messages</a>
         <a href="" class="boutonCote">Notifications</a>
         <a href="" class="boutonCote">Create content</a>
-        <a href="/profil/<?= $_SESSION['utilisateur']['pseudo']?>" class="boutonCote">Profile</a>
+        <a href="/profil/<?= $_SESSION['utilisateur']['pseudo'] ?>" class="boutonCote">Profile</a>
     </div>
 
-    
+
     <div class="feed">
         <h1>FEED</h1>
         <?php if (!empty($publications)): ?>
             <?php foreach ($publications as $publication): ?>
-                <article class="posts" id=<?= $publication['id_publication']?>>
+                <article class="posts" id=<?= $publication['id_publication'] ?>>
                     <a href="">
                         <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
                         <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
                         <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
                     </a>
-                    
-                    <?php if($publication['like']){
-                        echo "<button class='like'><i class='fa-regular fa-heart'></i></button>" ;
-                        }
-                        else{
-                            echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
-                        }
+
+                    <?php if ($publication['like']) {
+                        echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
+                    } else {
+                        echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
+                    }
                     ?>
                     <button class="commenter"><i class="fa-regular fa-comment"></i></button>
                 </article>
@@ -35,9 +37,9 @@
         <?php else: ?>
             <p>No posts available.</p>
         <?php endif; ?>
-    
+
     </div>
-    
+
     <div class="suggestions">
 
     </div>
