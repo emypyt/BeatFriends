@@ -1,6 +1,6 @@
-const nbFollowers = document.querySelector("")
+let nbFollowers = document.querySelector("#nbFollowers").textContent.split(" ")[0] ;
 const sabonner = async (e) => {
-    const bouton = e.currentTarget; // le bouton qui a été cliqué
+    const bouton = e.currentTarget;
     const id = document.documentURI.split("/")[4];
 
     let response;
@@ -17,10 +17,11 @@ const sabonner = async (e) => {
     }
 
     const text = (await response.text()).trim();
-
     switch (text) {
         case "ami":
-            bouton.textContent = "Se désabonner";
+            bouton.textContent = "Unfollow";
+            document.querySelector("#nbFollowers").textContent = `${nbFollowers+1} Followers` ;
+            nbFollowers++;
             bouton.removeEventListener("click", sabonner);
             bouton.addEventListener("click", desabonner);
             break;
@@ -48,16 +49,29 @@ const desabonner = async (e) => {
     }
 
     if (!response.ok) return;
+    if((await response.text()).trim()!=="ok"){
+        bouton.textContent = "Accept the invitation" ;
+    }
+    else{
+        bouton.textContent = "Follow";
+    }
 
-    bouton.textContent = "S’abonner";
+    document.querySelector("#nbFollowers").textContent = `${nbFollowers-1} Followers` ;
+    nbFollowers--;
     bouton.removeEventListener("click", desabonner);
     bouton.addEventListener("click", sabonner);
 };
 
-document.querySelectorAll("button#sabonner").forEach(btn => {
-    btn.addEventListener("click", sabonner);
-});
-document.querySelectorAll("button#desabonner").forEach(btn => {
-    btn.addEventListener("click", desabonner);
-});
+try{
+    document.querySelector("button#sabonner").addEventListener("click", sabonner);
+}
+catch (e){
+    console.log(e.textContent) ;
+}
 
+try{
+    document.querySelector("button#desabonner").addEventListener("click", desabonner);
+}
+catch (e) {
+    console.log(e.textContent) ;
+}

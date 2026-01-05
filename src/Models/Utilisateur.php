@@ -21,6 +21,8 @@ Class  Utilisateur
         $this->prenom = $prenom;
     }
 
+
+
     public function getNom()
     {
         return $this->nom;
@@ -122,7 +124,7 @@ Class  Utilisateur
             $dateActu = new DateTime();
             $age = $birthDate->diff($dateActu)->y;;
             if ($age < 12) {
-                return "L'age requis pour se connecter est de 12 ans minimum";
+                return "You must be at least 12 years old";
             }
         }
         return null;
@@ -145,7 +147,7 @@ Class  Utilisateur
         } else if (!preg_match("/[@#$%^&+=!]/", $mdp)) {
             return "Please at least one special character";
         } else if (strlen($mdp) < 8) {
-            return "Le mot de passe doit contenir 8 caractere minimum";
+            return "At least 8 characters";
         }
         return null;
     }
@@ -545,6 +547,17 @@ Class  Utilisateur
         return $res ? $res : null ;
     }
 
+    public static function getStatutByID($idExpe, $idDest, $connexion)
+    {
+
+        $stmt = $connexion->prepare("Select statut from EtreAmis where id_utilisateur1 = ? AND id_utilisateur2 = ?") ;
+        $stmt->execute([$idExpe, $idDest]) ;
+
+
+        $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
+        return $res ? $res : null ;
+    }
+
     public static function getId($pseudo, $connexion){
         $stmt = $connexion->prepare("Select id_utilisateur from Utilisateur where pseudo = ?");
         $stmt->execute([$pseudo]) ;
@@ -552,28 +565,46 @@ Class  Utilisateur
         return $res ? $res : null ;
     }
     public static function isPrivee($pseudo, $connexion){
-        $stmt = $connexion->prepare("Select public from Utilisateur where pseudo = ?");
+        $stmt = $connexion->prepare("Select privee from Utilisateur where id_utilisateur = ?");
         $stmt->execute([$pseudo]) ;
         $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
-        return $res ? !$res : null ;
+        return $res ? $res : null ; 
     }
     public static function sabonner($connexion, $idExpe, $idDest){
         $isPrivee = Utilisateur::isPrivee($idDest, $connexion);
-        $stmt = $connexion->prepare("Insert into EtreAmis(id_utilisateur1, id_utilisateur2, statut, date_relation) values (?, ?, ?, NOW()) ;");
-        if($isPrivee){
+        $statutInverse = Utilisateur::getStatutByID($idDest, $idExpe, $connexion);
+
+        if($isPrivee==1 && empty($statutInverse)){
+            $stmt = $connexion->prepare("Insert into EtreAmis(id_utilisateur1, id_utilisateur2, statut, date_relation) values (?, ?, ?, NOW()) ;");
             $stmt->execute([$idExpe, $idDest, "en_attente"]) ;
             return "en_attente" ;
         }
-        else{
+        else {
+            if($statutInverse=="en_attente"){
+                $stmt = $connexion->prepare("Update EtreAmis set statut = 'ami' where id_utilisateur1 = ? and id_utilisateur2 = ?") ;
+                $stmt->execute([$idDest, $idExpe]) ;
+            }
+            $stmt = $connexion->prepare("Insert into EtreAmis(id_utilisateur1, id_utilisateur2, statut, date_relation) values (?, ?, ?, NOW()) ;");
             $stmt->execute([$idExpe, $idDest, "ami"]) ;
             return "ami" ;
         }
+
     }
 
     public static function desabonner($connexion, $idExpe, $idDest){
+        $isPrivee = Utilisateur::isPrivee($idExpe, $connexion);
+        $statutInverse = Utilisateur::getStatutByID($idDest, $idExpe, $connexion);
+        if($isPrivee==1 && $statutInverse=="ami"){
+            $stmt = $connexion->prepare("Update EtreAmis set statut = 'en_attente' where id_utilisateur1 = ? and id_utilisateur2 = ?") ;
+            $stmt->execute([$idDest, $idExpe]) ;
+            $res = "en_attente" ;
+        }
         $stmt = $connexion->prepare("Delete from EtreAmis where id_utilisateur1 = ? AND id_utilisateur2 = ? ;") ;
         $stmt->execute([$idExpe, $idDest]) ;
-        return "ok" ;
+        if(!isset($res)){
+            $res = "ok" ;
+        }
+        return $res ;
     }
 
 }

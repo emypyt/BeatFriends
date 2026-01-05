@@ -1,9 +1,23 @@
 <?php require_once('utils/header.php'); ?>
 
-<div class="profil">
-    <h1>My profile</h1>
+<div class="editProfil">
+    <h1>Edit my profile</h1>
 
     <form method="POST">
+        <fieldset>
+            <legend>
+                Security and privacy
+            </legend>
+            <label for="public">
+                Public
+                <input type="radio" name = "privacy" id="public" value="public">
+            </label>
+            <label for="privee">
+                Private
+                <input type="radio" name="privacy" id="privee" value="privee">
+            </label>
+        </fieldset>
+        
         <?php affMessErr($msgPseudo); ?>
         <label for="pseudo">Username:<br>
             <input type="text" id="pseudo" name="pseudo" value="<?= htmlspecialchars($pseudo ?? '') ?>"><br><br>

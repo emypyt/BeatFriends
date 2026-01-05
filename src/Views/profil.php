@@ -1,16 +1,22 @@
 <?php require_once('utils/header.php') ?>
 <?= $script ?>
 <div class="profil">
-    <h2><?= $utilisateur->getPrenom() . " " . $utilisateur->getNom() ?></h2>
+    <div class="utilisateur">
+        <h2><?= $utilisateur->getPrenom() . " " . $utilisateur->getNom() ?></h2>
+        <h3><?= "@" . $utilisateur->getPseudo()?></h3>
+        <!-- <button class="bouton"><?= $button ?></button> -->
+        <?= $button ?>
+    </div>
+    
 
-    <?= $button ?>
+    
 
     <div class="stat">
         <div>
             <h3><?=$nbPost?> posts</h3>
         </div>
         <div>
-            <h3><?=$nbFollowers?> followers</h3>
+            <h3 id="nbFollowers"><?=$nbFollowers?> followers</h3>
             
         </div>
         <div>

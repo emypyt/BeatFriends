@@ -246,18 +246,26 @@ class UtilisateurController{
         $nbPost = Utilisateur::getNbPost($pseudo, $this->connexion) ;
         $nbFollowers = Utilisateur::getNbFollowers($pseudo, $this->connexion) ;
         $nbFollowing = Utilisateur::getNbFollowing($pseudo, $this->connexion) ;
-        $script = "" ;
+        $script = " <script src='/utils/sabonner.js' defer></script>" ;
         $statut = utilisateur::getStatut($_SESSION['utilisateur']['pseudo'],$pseudo, $this->connexion) ;
         if ($pseudo == $_SESSION['utilisateur']['pseudo']) {
             $button = "<a href='/editProfil/0'>Edit profil</a>";
         } elseif (empty($statut)) {
-            $button = "<button id='sabonner'>Follow</button>";
-            $script =  "<script src='/utils/sabonner.js' defer></script>" ;
+            $statutInverse = Utilisateur::getStatut($pseudo, $_SESSION['utilisateur']['pseudo'],$this->connexion) ;
+            if($statutInverse=="ami"){
+                $button = "<button id='sabonner'>Follow back</button>";
+            }
+            else if($statutInverse=="en_attente"){
+                $button = "<button id='sabonner'>Accept the invitation</button>";
+            }
+            else if(empty($statutInverse)){
+                $button = "<button id='sabonner'>Follow</button>";
+            }
+
         } elseif ($statut == "en_attente") {
             $button = "<button>En attente</button>";
         } elseif($statut == "ami") {
             $button = "<button id='desabonner'>Unfollow</button>";
-            $script =  "<script src='/utils/sabonner.js' defer></script>" ;
         }else{
             header("Location: /index") ;
         }
@@ -265,14 +273,6 @@ class UtilisateurController{
 
         require './Views/profil.php';
         exit();
-    }
-
-    public function liker($connexion, $idUtilisateur, $idPublication, $idCommentaire, $typeLike){
-        if ($typeLike == "publication") {
-            Utilisateur::likerPublication($connexion, $idUtilisateur,$idPublication);
-        } else if($typeLike == "commentaire"){
-            Utilisateur::likerCommentaire($connexion, $idUtilisateur,$idCommentaire);
-        }
     }
 
     public function sabonner($pseudo){
@@ -285,8 +285,6 @@ class UtilisateurController{
         }
 
         $res = isset($res) ? $res : "deja_abonner";
-
-        // Important : on affiche la réponse pour que le fetch la récupère
         echo $res;
     }
 
@@ -295,9 +293,9 @@ class UtilisateurController{
         $idDest = Utilisateur::getId($pseudo, $this->connexion);
         $statut = Utilisateur::getStatut($_SESSION['utilisateur']['pseudo'], $pseudo, $this->connexion);
         if (!empty($statut)){
-            Utilisateur::desabonner($this->connexion, $idExpe, $idDest);
+            $res = Utilisateur::desabonner($this->connexion, $idExpe, $idDest);
         }
-        echo  "ok" ;
+        echo  $res ;
 
     }
 
