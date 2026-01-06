@@ -3,9 +3,7 @@
 <script src="/utils/commenter.js" defer></script>
 <?php include('recherche.php'); ?>
 <div class="home">
-
-
-
+    
     <div class="menuBoutons">
         <a href="/home" class="boutonCote">Home</a>
         <a href="" class="boutonCote">Discover</a>

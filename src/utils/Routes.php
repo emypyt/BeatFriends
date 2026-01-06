@@ -2,6 +2,11 @@
 $routes = [
     '/' => ['HomeController', 'index'],
     '/home' => ['HomeController', 'home'],
+    '/copyrights' => ['HomeController', 'copyrights'],
+    '/privacy' => ['HomeController', 'privacy'],
+    '/contact' => ['HomeController', 'contact'],
+    '/terms' => ['HomeController', 'terms'],
+    '/thankyou' => ['HomeController', 'thankyou'],
     '/choixConnexion' => ['HomeController', 'choixConnexion'],
     '/login' => ['UtilisateurController', 'login'],
     '/creerCompte' => ['UtilisateurController', 'creerCompte'],
