@@ -162,6 +162,38 @@ Class Publication
         }
         return $publications;
     }
+
+    public static function getUserPublications($id, $connexion){
+        try {
+            $sql = "   
+        SELECT 
+        p.contenu,
+        p.id_publication,
+        p.date_publication,
+        p.lien,
+        COALESCE(u.pseudo, 'unknown') AS pseudo
+    FROM Publication p
+    JOIN Utilisateur u 
+        ON p.id_utilisateur = u.id_utilisateur
+    WHERE u.pseudo = ?
+    ORDER BY p.date_publication ASC";
+            $stmt = $connexion->prepare($sql);
+            $stmt->execute([$id]);
+            $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($publications as $key => $publication) {
+                $publications[$key]['like'] = Like::aLikePublication(
+                    $connexion,
+                    $publication['id_publication'],
+                    Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $connexion)
+                );
+            }
+
+        } catch (PDOException $e) {
+            echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
+            $publications = [];
+        }
+        return $publications;
+    }
     public static function getProprietaire($connexion, $idPublication){
         $stmt = $connexion->prepare("SELECT id_utilisateur from Publication where id_publication = :idPublication");
         $stmt->execute(['idPublication' => $idPublication]);

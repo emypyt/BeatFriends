@@ -1,5 +1,6 @@
 <?php
 require_once("./Models/Utilisateur.php");
+require_once("./Models/Publication.php");
 class UtilisateurController{
 
     private $connexion ;
@@ -242,6 +243,7 @@ class UtilisateurController{
         if(empty($_SESSION['utilisateur'])){
             header("Location: /login") ;
         }
+        $publications = Publication::getUserPublications($pseudo, $this->connexion);
         $utilisateur = Utilisateur::enregistrerUtilisateur($pseudo, "pseudo", $this->connexion);
         $nbPost = Utilisateur::getNbPost($pseudo, $this->connexion) ;
         $nbFollowers = Utilisateur::getNbFollowers($pseudo, $this->connexion) ;

@@ -34,7 +34,7 @@
                     </div>
                 <?php else : ?>
                     <div class="droite">
-                        <a href="/home" class="bouton">HOME</a>
+                        <a href="/" class="bouton">HOME</a>
                         <a href="/login" class="bouton">Login</a>
                         <a href="/creaCompte" class="bouton">Create account</a>
                     </div>
