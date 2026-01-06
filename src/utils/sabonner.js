@@ -19,6 +19,18 @@ const sabonner = async (e) => {
     const text = (await response.text()).trim();
     switch (text) {
         case "ami":
+            if(bouton.textContent==="Accept the invitation"){
+                let response = await fetch(`/creerNotif/accept/${id}`, {method : "POST"}) ;
+                if(!response.ok){
+                    console.log("Erreur notif") ;
+                }
+            }
+            else if(bouton.textContent==="Follow"){
+                let response = await fetch(`/creerNotif/ami/${id}`, {method : "POST"}) ;
+                if(!response.ok){
+                    console.log("Erreur notif") ;
+                }
+            }
             bouton.textContent = "Unfollow";
             document.querySelector("#nbFollowers").textContent = `${nbFollowers+1} Followers` ;
             nbFollowers++;
@@ -27,6 +39,10 @@ const sabonner = async (e) => {
             break;
 
         case "en_attente":
+            let response = await fetch(`/creerNotif/attente/${id}`, {method : "POST"}) ;
+            if(!response.ok){
+                console.log("Erreur notif") ;
+            }
             bouton.textContent = "En attente…";
             bouton.disabled = true;
             break;

@@ -162,4 +162,11 @@ Class Publication
         }
         return $publications;
     }
+    public static function getProprietaire($connexion, $idPublication){
+        $stmt = $connexion->prepare("SELECT id_utilisateur from Publication where id_publication = :idPublication");
+        $stmt->execute(['idPublication' => $idPublication]);
+        $utilisateur = $stmt->fetch(PDO::FETCH_COLUMN);
+        return $utilisateur;
+    }
+
 }

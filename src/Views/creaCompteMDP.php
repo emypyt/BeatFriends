@@ -13,7 +13,7 @@
             <input type="password" name="confMDP" required>
         </label>
         <?php affMessErr($msgMDP);?>
-        <button type="submit">Create my account</button>
+        <button type="submit" class="bouton">Create my account</button>
         <div id="reglesMDP">
             <p>At least 8 characters including at least:</p>
             <ul>

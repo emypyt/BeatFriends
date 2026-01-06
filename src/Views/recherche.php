@@ -1,4 +1,4 @@
-<?php require_once('utils/header.php'); ?>
+
 
 <form method="POST" class="search-bar">
     <input name="recherche" type="text" placeholder="Search"
@@ -42,4 +42,3 @@
 
 </div>
 
-<?php require_once('utils/footer.php'); ?>

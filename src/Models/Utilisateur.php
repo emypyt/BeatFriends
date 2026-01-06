@@ -573,11 +573,13 @@ Class  Utilisateur
     public static function sabonner($connexion, $idExpe, $idDest){
         $isPrivee = Utilisateur::isPrivee($idDest, $connexion);
         $statutInverse = Utilisateur::getStatutByID($idDest, $idExpe, $connexion);
+        $contenuNotif ="" ;
+        $res = null;
 
         if($isPrivee==1 && empty($statutInverse)){
             $stmt = $connexion->prepare("Insert into EtreAmis(id_utilisateur1, id_utilisateur2, statut, date_relation) values (?, ?, ?, NOW()) ;");
             $stmt->execute([$idExpe, $idDest, "en_attente"]) ;
-            return "en_attente" ;
+            $res =  "en_attente" ;
         }
         else {
             if($statutInverse=="en_attente"){
@@ -586,8 +588,9 @@ Class  Utilisateur
             }
             $stmt = $connexion->prepare("Insert into EtreAmis(id_utilisateur1, id_utilisateur2, statut, date_relation) values (?, ?, ?, NOW()) ;");
             $stmt->execute([$idExpe, $idDest, "ami"]) ;
-            return "ami" ;
+            $res =  "ami" ;
         }
+        return $res ;
 
     }
 

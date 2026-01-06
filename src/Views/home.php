@@ -1,8 +1,10 @@
 <?php require_once('utils/header.php') ?>
 <script src="/utils/liker.js" defer></script>
+<script src="/utils/commenter.js" defer></script>
+<?php include('recherche.php'); ?>
 <div class="home">
 
-    <?php include('recherche.php'); ?>
+
 
     <div class="menuBoutons">
         <a href="/home" class="boutonCote">Home</a>
@@ -24,20 +26,28 @@
                         <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
                         <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
                     </a>
+                    
+                    <?php if($publication['like']){
+                        echo "<button class='like'><i class='fa-solid fa-heart'></i></button>" ;
+                        }
+                        else{
+                            echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
+                        }
 
-                    <?php if ($publication['like']) {
-                        echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
-                    } else {
-                        echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
-                    }
                     ?>
-                    <button class="commenter"><i class="fa-regular fa-comment"></i></button>
+                    <button class='btCommenter'><i class='fa-regular fa-comment'></i></button>
+                    
+                    
                 </article>
             <?php endforeach; ?>
         <?php else: ?>
             <p>No posts available.</p>
         <?php endif; ?>
 
+    </div>
+
+    <div class="notifs">
+        <script src="/utils/checkNotif.js"></script>
     </div>
 
     <div class="suggestions">
