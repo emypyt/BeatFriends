@@ -26,9 +26,11 @@ const sabonner = async (e) => {
                 }
                 else{
                     let data = {
-                        "type" : "accept",
-                        "to" : id,
-                        "contenu" : `${pseudoUtilisateur} accept your invitation`
+                        "id_notif" : (await response.text()).trim(),
+                        "type" : "notif",
+                        "to" : id ,
+                        "date_notification" : new Date().toLocaleString(),
+                        "content" : `${pseudoUtilisateur} accept your invitation`
                     } ;
                     window.socket.send(JSON.stringify(data)) ;
                 }
@@ -40,9 +42,11 @@ const sabonner = async (e) => {
                 }
                 else{
                     let data = {
-                        "type" : "ami",
-                        "to" : id,
-                        "contenu" : `${pseudoUtilisateur} is now your friend`
+                        "id_notif" : (await response.text()).trim(),
+                        "type" : "notif",
+                        "to" : id ,
+                        "date_notification" : new Date().toLocaleString(),
+                        "content" : `${pseudoUtilisateur} is now your friend`
                     } ;
                     window.socket.send(JSON.stringify(data)) ;
                 }
@@ -61,9 +65,11 @@ const sabonner = async (e) => {
             }
             else{
                 let data = {
-                    "type" : "attente",
-                    "to" : id,
-                    "contenu" : `${pseudoUtilisateur} wants to be your friend`
+                    "id_notif" : (await response.text()).trim(),
+                    "type" : "notif",
+                    "to" : id ,
+                    "date_notification" : new Date().toLocaleString(),
+                    "content" : `${pseudoUtilisateur} wants to become your friend`
                 } ;
                 window.socket.send(JSON.stringify(data)) ;
                 bouton.textContent = "En attente…";

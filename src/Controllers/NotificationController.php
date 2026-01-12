@@ -37,7 +37,8 @@ Class NotificationController{
                         break;
         }
         if($contenu != ""){
-            Notification::insert($idDest, Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion),$contenu,$this->connexion);
+            $notifId = Notification::insert($idDest, Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion),$contenu,$this->connexion);
+            echo $notifId;
         }
     }
 }

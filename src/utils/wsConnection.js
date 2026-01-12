@@ -8,6 +8,10 @@ window.socket.addEventListener('open', (event)=>{
 }) ;
 
 window.socket.addEventListener('message', (event)=>{
-    let data = event.data ;
+    let data = JSON.parse(event.data) ;
     console.log(data) ;
+    if(data.type==="notif"){
+        paintNotif(data) ;
+    }
+
 }) ;

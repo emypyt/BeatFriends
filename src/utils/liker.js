@@ -24,10 +24,13 @@ const like = async (evt) => {
             }
             else{
                 let data = {
-                    "type" : "like",
+                    "id_notif" : (await notif.text()).trim(),
+                    "type" : "notif",
                     "to" : document.getElementById("10").querySelector("h3").textContent ,
-                    "contenu" : `${pseudoUtilisateur} liked your publication`
+                    "date_notification" : new Date().toLocaleString(),
+                    "content" : `${pseudoUtilisateur} liked your publication`
                 } ;
+                console.log(data) ;
                 window.socket.send(JSON.stringify(data)) ;
             }
         } else {
