@@ -22,6 +22,14 @@ const like = async (evt) => {
             if(!notif.ok){
                 console.log("Erreur notif") ;
             }
+            else{
+                let data = {
+                    "type" : "like",
+                    "to" : document.getElementById("10").querySelector("h3").textContent ,
+                    "contenu" : `${pseudoUtilisateur} liked your publication`
+                } ;
+                window.socket.send(JSON.stringify(data)) ;
+            }
         } else {
             icon.className = "fa-regular fa-heart";
         }

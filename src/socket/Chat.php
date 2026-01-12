@@ -37,17 +37,24 @@ class Chat implements MessageComponentInterface
             $toSend["text"] = $data->contenu;
             $this->pseudoVersConnexion[$data->to]->send(json_encode($toSend)) ;
         }
-        else if($data->type=='accept'){
-            $toSend["text"] = $data->contenu;
-            $toSend["type"] = $data->type;
-            $this->pseudoVersConnexion[$data->to]->send(json_encode($toSend)) ;
-        }
-        else if($data->type=='attente'){
-            var_dump($data->to);
-            var_dump(array_keys($this->pseudoVersConnexion));
-            $toSend["text"] = $data->contenu;
-            $toSend["type"] = $data->type;
-            $this->pseudoVersConnexion[$data->to]->send(json_encode($toSend)) ;
+        else if(isset($this->pseudoVersConnexion[$data->to])){
+            if($data->type=='accept'){
+                $toSend["text"] = $data->contenu;
+                $toSend["type"] = $data->type;
+                $this->pseudoVersConnexion[$data->to]->send(json_encode($toSend)) ;
+            }
+            else if($data->type=='attente'){
+                var_dump($data->to);
+                var_dump(array_keys($this->pseudoVersConnexion));
+                $toSend["text"] = $data->contenu;
+                $toSend["type"] = $data->type;
+                $this->pseudoVersConnexion[$data->to]->send(json_encode($toSend)) ;
+            }
+            else if($data->type=='like'){
+                $toSend["text"] = $data->contenu;
+                $toSend["type"] = $data->type;
+                $this->pseudoVersConnexion[$data->to]->send(json_encode($toSend)) ;
+            }
         }
 
     }
