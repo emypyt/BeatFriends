@@ -1,4 +1,6 @@
 <?php require_once('utils/header.php') ?>
+    <script>const pseudoUtilisateur = <?= json_encode($_SESSION['utilisateur']['pseudo']) ?></script>
+<script src="/utils/wsConnection.js"></script>
 <?= $script ?>
 <div class="profil">
     <div class="utilisateur">

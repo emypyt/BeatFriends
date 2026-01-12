@@ -24,11 +24,27 @@ const sabonner = async (e) => {
                 if(!response.ok){
                     console.log("Erreur notif") ;
                 }
+                else{
+                    let data = {
+                        "type" : "accept",
+                        "to" : id,
+                        "contenu" : `${pseudoUtilisateur} accept your invitation`
+                    } ;
+                    window.socket.send(JSON.stringify(data)) ;
+                }
             }
             else if(bouton.textContent==="Follow"){
                 let response = await fetch(`/creerNotif/ami/${id}`, {method : "POST"}) ;
                 if(!response.ok){
                     console.log("Erreur notif") ;
+                }
+                else{
+                    let data = {
+                        "type" : "ami",
+                        "to" : id,
+                        "contenu" : `${pseudoUtilisateur} is now your friend`
+                    } ;
+                    window.socket.send(JSON.stringify(data)) ;
                 }
             }
             bouton.textContent = "Unfollow";
@@ -43,8 +59,17 @@ const sabonner = async (e) => {
             if(!response.ok){
                 console.log("Erreur notif") ;
             }
-            bouton.textContent = "En attente…";
-            bouton.disabled = true;
+            else{
+                let data = {
+                    "type" : "attente",
+                    "to" : id,
+                    "contenu" : `${pseudoUtilisateur} wants to be your friend`
+                } ;
+                window.socket.send(JSON.stringify(data)) ;
+                bouton.textContent = "En attente…";
+                bouton.disabled = true;
+            }
+
             break;
 
         default:

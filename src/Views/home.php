@@ -1,6 +1,9 @@
 <?php require_once('utils/header.php') ?>
+    <script>const pseudoUtilisateur = <?= json_encode($_SESSION['utilisateur']['pseudo']) ?></script>
+<script src="../utils/wsConnection.js"></script>
 <script src="/utils/liker.js" defer></script>
 <script src="/utils/commenter.js" defer></script>
+
 <?php include('recherche.php'); ?>
 <div class="home">
 

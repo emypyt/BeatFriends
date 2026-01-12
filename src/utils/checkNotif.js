@@ -32,5 +32,5 @@ async function checkNotifs(){
     }
 }
 checkNotifs() ;
-setInterval(checkNotifs, 10000);
+
 
