@@ -137,7 +137,7 @@ a{ /*liens vers autres pages*/
 
 }
 
-.feed p, footer p{
+.feed p, footer p, .resultatsRecherche p{
     font-family: Afacad;
     color: white;
 }
@@ -268,8 +268,21 @@ main .home, main .profil{
     background-color: #063970;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
+    /* grid-template-rows: 1fr 1fr 1fr 1fr; */
     gap: 20px;
     flex:1;
+}
+
+
+.menuBoutons{ /*menu boutons gauche page home*/
+    position: static; /* plus fixé */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    padding-left: 10px;
+    
 }
 
 
@@ -317,17 +330,6 @@ main .index{
     background-color: #063970;
     color: white;
     font-family: Afacad;
-}
-
-.menuBoutons{ /*menu boutons gauche page home*/
-    position: static; /* plus fixé */
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 10px;
-    padding-left: 10px;
-    
 }
 
 .atouts{ /*liste atouts page index*/

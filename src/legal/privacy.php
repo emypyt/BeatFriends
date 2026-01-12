@@ -1,4 +1,4 @@
-<?php require_once('../utils/header.php'); ?>
+<?php require_once('./utils/header.php'); ?>
 
 <main>
     <section class="privacy">
@@ -61,4 +61,4 @@
     </section>
 </main>
 
-<?php require_once('../utils/footer.php'); ?>
+<?php require_once('./utils/footer.php'); ?>

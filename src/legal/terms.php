@@ -1,4 +1,4 @@
-<?php require_once('../utils/header.php'); ?>
+<?php require_once('./utils/header.php'); ?>
 
 <main>
     <section class="terms">
@@ -23,7 +23,7 @@
 
         <h2>4. Privacy</h2>
         <p>
-            By using BeatFriends, you agree to our <a href="privacy.php">Privacy Policy</a>, which explains how we collect, use, and protect your personal data.
+            By using BeatFriends, you agree to our <a href="/privacy">Privacy Policy</a>, which explains how we collect, use, and protect your personal data.
         </p>
 
         <h2>5. Termination</h2>
@@ -49,4 +49,4 @@
     </section>
 </main>
 
-<?php require_once('../utils/footer.php'); ?>
+<?php require_once('./utils/footer.php'); ?>

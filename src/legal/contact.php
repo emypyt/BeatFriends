@@ -1,4 +1,4 @@
-<?php require_once('../utils/header.php'); ?>
+<?php require_once('./utils/header.php'); ?>
 
 <main>
         <section class="contact-form">
@@ -12,7 +12,7 @@
                     <textarea id="message" name="message" rows="4" required></textarea>
                 </label>
 
-                <button type="submit">Send</button>
+                <button type="submit" class="bouton">Send</button>
 
                 <input type="hidden" name="subject" value="New message from your website">
                 <input type="hidden" name="_captcha" value="false">
@@ -22,4 +22,4 @@
         </section>
             </main>
 
-<?php require_once('../utils/footer.php'); ?>
+<?php require_once('./utils/footer.php'); ?>
