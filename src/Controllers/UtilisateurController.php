@@ -1,6 +1,6 @@
 <?php
 require_once("./Models/Utilisateur.php");
-require_once("./Models/Publication.php");
+require_once("./Models/publication.php");
 class UtilisateurController{
 
     private $connexion ;

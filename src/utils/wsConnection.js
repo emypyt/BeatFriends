@@ -1,4 +1,4 @@
-window.socket = new WebSocket("ws://localhost:8080") ;
+window.socket = new WebSocket("wss://beatfriends.sachapitalot.dev/ws") ;
 window.socket.addEventListener('open', (event)=>{
     let data ={
         "pseudo" : pseudoUtilisateur,
