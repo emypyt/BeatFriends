@@ -1,0 +1,151 @@
+const commentairePosts = document.querySelectorAll(".btCommenter");
+
+const commenter = (evt) => { //pas besoin de async car on manipule juste le dom, pas de await
+    evt.preventDefault();
+
+    //récupération des éléments 
+    const btCommenter = evt.currentTarget;
+    const publication = btCommenter.parentElement;
+    const id = publication.id;
+
+    //toggle de la partie commentaires
+    const commentairesExiste = publication.querySelector('.partieCommentaires');
+    if (commentairesExiste) {
+        commentairesExiste.remove();
+        return;
+    }
+
+
+
+    //DOM
+    const divCommentaires = document.createElement("div"); //div pour toute la partie commentaires
+    divCommentaires.setAttribute("class", "partieCommentaires");
+
+    const texteCommentaires = document.createElement("p"); //titre
+    texteCommentaires.textContent = "Comments";
+
+    const zoneAffichageCommentaires = document.createElement("div"); //affichage des commentaires existants
+
+    const zoneCommentaire = document.createElement("input"); //input pour ecrire un commentaire
+    zoneCommentaire.setAttribute("type", "text");
+    zoneCommentaire.setAttribute("placeholder", "comment here");
+    zoneCommentaire.setAttribute("class", "inputCommentaires");
+
+    const btPublier = document.createElement("button"); //bouton envoyer
+    btPublier.setAttribute("class", "btEnvoyer");
+    btPublier.setAttribute("type", "button");
+    btPublier.innerHTML = "<i class='fa-regular fa-paper-plane'></i>";
+
+    divCommentaires.appendChild(texteCommentaires); //on ajoute tout dans la grande div des commentaires
+    divCommentaires.appendChild(zoneCommentaire);
+    divCommentaires.appendChild(btPublier);
+
+    texteCommentaires.appendChild(zoneAffichageCommentaires); //on ajoute les commentaires existants sous le titre
+
+    publication.appendChild(divCommentaires); //on ajoute tout sous la publication
+
+
+
+    chargerCommentaires(id, zoneAffichageCommentaires);
+
+    //quand le bouton envoyer est cliqué
+    btPublier.addEventListener('click', async() => {
+        const contenu = zoneCommentaire.value.trim();
+        if(!contenu) return ; //ne rien faire si le commentaire est vide
+
+        try{
+            //appel du fetch pour envoyer le commentaire
+            const reponse = await fetch(`/commenter/${parseInt(id)}`, { method: 'POST', headers: { 'Content-Type' : 'application/json' }, body: JSON.stringify({ contenu }) });
+            if (!reponse.ok) {
+                console.error("Erreur serveur");
+                return;
+            }
+            const resultat = (await reponse.text()).trim();
+
+            //vide le input et recharge les commentaires
+            zoneCommentaire.value = "" ; 
+            zoneAffichageCommentaires.innerHTML = "";
+            chargerCommentaires(id, zoneAffichageCommentaires);
+
+        } catch (e) {
+            console.error("Erreur réseau", e);
+        }
+    });
+    
+}
+
+async function chargerCommentaires(id, zoneAffichageCommentaires) {
+    try{
+        const reponse = await fetch(`/getCommentaires/${parseInt(id)}`);
+        if (!reponse.ok) {
+            console.error("Erreur serveur");
+            return;
+        }
+
+        const commentaires = await reponse.json();
+        const NB_MAX = 4 ;
+
+        
+        commentaires.slice(0, NB_MAX).forEach(commentaire => {
+            afficherCommentaire(commentaire, zoneAffichageCommentaires);
+        });
+        
+        /*
+        for(let i = 4; i > 0; i--){
+            afficherCommentaire(commentaires[i], zoneAffichageCommentaires);
+        }
+        */
+
+        if(commentaires.length > NB_MAX){ //si plus de 4 commentaires, on ajoute le bouton voir tout
+
+            const btVoirtout = document.createElement("button");
+            btVoirtout.setAttribute("class", "btAffichageCommentaires");
+            btVoirtout.textContent = "show all comments";
+            zoneAffichageCommentaires.appendChild(btVoirtout); //on ajoute le bouton voir tout au dom
+
+            btVoirtout.addEventListener("click", () => { //quand on clique dessus, on voit tous les autres commentaires
+                zoneAffichageCommentaires.innerHTML = "";
+
+                commentaires.forEach(commentaire => {
+                    afficherCommentaire(commentaire, zoneAffichageCommentaires);//appel de la fonction qui affiche le commentaire
+                });
+
+                /*
+                const btCacher = document.createElement("button"); //on rajoute un bouton pour cacher les commentaires
+                btCacher.setAttribute("class", "btAffichageCommentaires");
+                btCacher.textContent = "hide comments";
+                zoneAffichageCommentaires.appendChild(btCacher);
+                */
+            });
+        }        
+    }
+    catch (e) {
+        console.error("Erreur réseau", e);
+    }
+
+}
+
+function afficherCommentaire(commentaire, zoneAffichageCommentaires){
+
+    const divComm = document.createElement("div");
+    divComm.setAttribute("class", "commentaires");
+
+    const pseudo = document.createElement("p");
+    pseudo.textContent = commentaire.pseudo;
+
+    const date = document.createElement("p");
+    date.textContent = commentaire.date_commentaire;
+
+    const contenu = document.createElement("p");
+    contenu.textContent = commentaire.contenu;
+
+    divComm.appendChild(pseudo);
+    divComm.appendChild(date);
+    divComm.appendChild(contenu);
+
+    zoneAffichageCommentaires.appendChild(divComm);
+}
+
+commentairePosts.forEach(post => {
+    post.addEventListener('click', commenter);
+});

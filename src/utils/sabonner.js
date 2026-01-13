@@ -19,6 +19,38 @@ const sabonner = async (e) => {
     const text = (await response.text()).trim();
     switch (text) {
         case "ami":
+            if(bouton.textContent==="Accept the invitation"){
+                let response = await fetch(`/creerNotif/accept/${id}`, {method : "POST"}) ;
+                if(!response.ok){
+                    console.log("Erreur notif") ;
+                }
+                else{
+                    let data = {
+                        "id_notif" : (await response.text()).trim(),
+                        "type" : "notif",
+                        "to" : id ,
+                        "date_notification" : new Date().toLocaleString(),
+                        "content" : `${pseudoUtilisateur} accept your invitation`
+                    } ;
+                    window.socket.send(JSON.stringify(data)) ;
+                }
+            }
+            else if(bouton.textContent==="Follow"){
+                let response = await fetch(`/creerNotif/ami/${id}`, {method : "POST"}) ;
+                if(!response.ok){
+                    console.log("Erreur notif") ;
+                }
+                else{
+                    let data = {
+                        "id_notif" : (await response.text()).trim(),
+                        "type" : "notif",
+                        "to" : id ,
+                        "date_notification" : new Date().toLocaleString(),
+                        "content" : `${pseudoUtilisateur} is now your friend`
+                    } ;
+                    window.socket.send(JSON.stringify(data)) ;
+                }
+            }
             bouton.textContent = "Unfollow";
             document.querySelector("#nbFollowers").textContent = `${nbFollowers+1} Followers` ;
             nbFollowers++;
@@ -27,8 +59,23 @@ const sabonner = async (e) => {
             break;
 
         case "en_attente":
-            bouton.textContent = "En attente…";
-            bouton.disabled = true;
+            let response = await fetch(`/creerNotif/attente/${id}`, {method : "POST"}) ;
+            if(!response.ok){
+                console.log("Erreur notif") ;
+            }
+            else{
+                let data = {
+                    "id_notif" : (await response.text()).trim(),
+                    "type" : "notif",
+                    "to" : id ,
+                    "date_notification" : new Date().toLocaleString(),
+                    "content" : `${pseudoUtilisateur} wants to become your friend`
+                } ;
+                window.socket.send(JSON.stringify(data)) ;
+                bouton.textContent = "En attente…";
+                bouton.disabled = true;
+            }
+
             break;
 
         default:

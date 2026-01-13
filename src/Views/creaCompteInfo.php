@@ -27,7 +27,7 @@
             <span>format DD/MM/YYYY</span>
             <?php affMessErr($msgNaiss);?>
         </label>
-        <button type="submit">Continue -></button>
+        <button type="submit" class="bouton">Continue -></button>
     </form>
 
 </div>

@@ -1,4 +1,4 @@
-<?php require_once('../utils/header.php'); ?>
+<?php require_once('./utils/header.php'); ?>
 
 <main>
     <section class="copyrights">
@@ -17,7 +17,7 @@
         <p>
             By posting or uploading content to BeatFriends, you grant us a worldwide, 
             non-exclusive, royalty-free license to use, reproduce, modify, distribute, and display 
-            such content on the platform in accordance with our <a href="terms.php">Terms of Service</a>.
+            such content on the platform in accordance with our <a href="/terms">Terms of Service</a>.
             You retain ownership of your content.
         </p>
 
@@ -42,4 +42,4 @@
     </section>
 </main>
 
-<?php require_once('../utils/footer.php'); ?>
+<?php require_once('./utils/footer.php'); ?>

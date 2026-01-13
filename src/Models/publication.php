@@ -1,4 +1,5 @@
 <?php
+
 require_once("./Models/Like.php");
 require_once("./Models/Utilisateur.php");
 Class Publication
@@ -9,6 +10,7 @@ Class Publication
     private $utilisateur;
     private $image;
     private $lien;
+
 
     public function __construct($id, $contenu, $date, $utilisateur, $image, $lien)
     {
@@ -50,8 +52,80 @@ Class Publication
         return $this->lien;
     }
 
-    public static function getNbCommentaires($connexion, $idPublication){
-        try{
+    public function setContenu($contenu)
+    {
+        $this->contenu = $contenu;
+    }
+
+    public function setImage($image)
+    {
+        $this->image = $image;
+    }
+
+    public function setLien($lien)
+    {
+        $this->lien = $lien;
+    }
+
+    public static function verifierContenu($contenu)
+    {
+        if (empty($contenu)) {
+            return "Please enter your content";
+        } else if (strlen($contenu) > 2000) {
+            return "too much content";
+        }
+        return null;
+    }
+
+    public static function verifierLien($lien)
+    {
+        if (empty($lien)) {
+            return "Please enter your link";
+        } else if (strlen($lien) > 150) {
+            return "the link is too long";
+        }
+        return null;
+    }
+
+    public static function verifierImage($image)
+    { 
+        if ($image['error'] === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+        $ext = strtolower(pathinfo($image['name'], PATHINFO_EXTENSION));
+        $allowed = ['jpg', 'jpeg', 'png'];
+
+        if (!in_array($ext, $allowed)) {
+            return "The photo must be jpg, jpeg or png";
+        }
+
+        if ($image['size'] > 25000000) {
+            return "The image must be less than 25MB";
+        }
+
+        if ($image['error'] !== UPLOAD_ERR_OK) {
+            return "Error during upload";
+        }
+
+        return null;
+    }
+
+    public static function enregistrerBDD($contenu, $utilisateur, $image, $lien, $connexion)
+    {
+        Publication::insertPublication($connexion, $utilisateur, $image, $lien, $contenu);
+    }
+
+    public static function insertPublication($conn, $utilisateur, $image, $lien, $contenu)
+    {
+        $stmt = $conn->prepare("INSERT into Publication(id_utilisateur, image, lien, contenu) VALUES(?,?,?,?);");
+        $stmt->execute([$utilisateur, $image, $lien, $contenu]);
+    }
+
+
+
+    public static function getNbCommentaires($connexion, $idPublication)
+    {
+        try {
             $sql = "SELECT COUNT(c.id_commentaire) 
                 FROM Commentaire c 
                 WHERE id_publication = :idPublication";
@@ -65,7 +139,8 @@ Class Publication
         return $nbCommentaires;
     }
 
-    public static function getPublications($connexion){
+    public static function getPublications($connexion)
+    {
         try {
             $sql = "SELECT p.contenu, p.id_publication, p.date_publication, p.lien, COALESCE(u.pseudo, 'unknown') AS pseudo
                     FROM Publication p join Utilisateur u on (p.id_utilisateur = u.id_utilisateur) 
@@ -88,7 +163,42 @@ Class Publication
         return $publications;
     }
 
+    public static function getUserPublications($id, $connexion){
+        try {
+            $sql = "   
+        SELECT 
+        p.contenu,
+        p.id_publication,
+        p.date_publication,
+        p.lien,
+        COALESCE(u.pseudo, 'unknown') AS pseudo
+    FROM Publication p
+    JOIN Utilisateur u 
+        ON p.id_utilisateur = u.id_utilisateur
+    WHERE u.pseudo = ?
+    ORDER BY p.date_publication ASC";
+            $stmt = $connexion->prepare($sql);
+            $stmt->execute([$id]);
+            $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($publications as $key => $publication) {
+                $publications[$key]['like'] = Like::aLikePublication(
+                    $connexion,
+                    $publication['id_publication'],
+                    Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $connexion)
+                );
+            }
 
+        } catch (PDOException $e) {
+            echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
+            $publications = [];
+        }
+        return $publications;
+    }
+    public static function getProprietaire($connexion, $idPublication){
+        $stmt = $connexion->prepare("SELECT id_utilisateur from Publication where id_publication = :idPublication");
+        $stmt->execute(['idPublication' => $idPublication]);
+        $utilisateur = $stmt->fetch(PDO::FETCH_COLUMN);
+        return $utilisateur;
+    }
 
 }
-?>

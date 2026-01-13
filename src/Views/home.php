@@ -1,21 +1,27 @@
 <?php require_once('utils/header.php') ?>
+    <script>const pseudoUtilisateur = <?= json_encode($_SESSION['utilisateur']['pseudo']) ?></script>
+<script src="../utils/wsConnection.js"></script>
 <script src="/utils/liker.js" defer></script>
+<script src="/utils/commenter.js" defer></script>
+
+<?php include('recherche.php'); ?>
 <div class="home">
+    
     <div class="menuBoutons">
         <a href="/home" class="boutonCote">Home</a>
         <a href="" class="boutonCote">Discover</a>
         <a href="" class="boutonCote">Messages</a>
         <a href="" class="boutonCote">Notifications</a>
         <a href="" class="boutonCote">Create content</a>
-        <a href="/profil/<?= $_SESSION['utilisateur']['pseudo']?>" class="boutonCote">Profile</a>
+        <a href="/profil/<?= $_SESSION['utilisateur']['pseudo'] ?>" class="boutonCote">Profile</a>
     </div>
 
-    
+
     <div class="feed">
         <h1>FEED</h1>
         <?php if (!empty($publications)): ?>
             <?php foreach ($publications as $publication): ?>
-                <article class="posts" id=<?= $publication['id_publication']?>>
+                <article class="posts" id=<?= $publication['id_publication'] ?>>
                     <a href="">
                         <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
                         <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
@@ -23,21 +29,28 @@
                     </a>
                     
                     <?php if($publication['like']){
-                        echo "<button class='like'><i class='fa-regular fa-heart'></i></button>" ;
+                        echo "<button class='like'><i class='fa-solid fa-heart'></i></button>" ;
                         }
                         else{
                             echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
                         }
+
                     ?>
-                    <button class="commenter"><i class="fa-regular fa-comment"></i></button>
+                    <button class='btCommenter'><i class='fa-regular fa-comment'></i></button>
+                    
+                    
                 </article>
             <?php endforeach; ?>
         <?php else: ?>
             <p>No posts available.</p>
         <?php endif; ?>
-    
+
     </div>
-    
+
+    <div class="notifs">
+        <script src="/utils/checkNotif.js"></script>
+    </div>
+
     <div class="suggestions">
 
     </div>

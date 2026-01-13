@@ -1,5 +1,6 @@
 <?php
 require_once("./Models/Utilisateur.php");
+require_once("./Models/Publication.php");
 class UtilisateurController{
 
     private $connexion ;
@@ -242,6 +243,7 @@ class UtilisateurController{
         if(empty($_SESSION['utilisateur'])){
             header("Location: /login") ;
         }
+        $publications = Publication::getUserPublications($pseudo, $this->connexion);
         $utilisateur = Utilisateur::enregistrerUtilisateur($pseudo, "pseudo", $this->connexion);
         $nbPost = Utilisateur::getNbPost($pseudo, $this->connexion) ;
         $nbFollowers = Utilisateur::getNbFollowers($pseudo, $this->connexion) ;
@@ -249,23 +251,23 @@ class UtilisateurController{
         $script = " <script src='/utils/sabonner.js' defer></script>" ;
         $statut = utilisateur::getStatut($_SESSION['utilisateur']['pseudo'],$pseudo, $this->connexion) ;
         if ($pseudo == $_SESSION['utilisateur']['pseudo']) {
-            $button = "<a href='/editProfil/0'>Edit profil</a>";
+            $button = "<a href='/editProfil/0' class='bouton'>Edit profil</a>";
         } elseif (empty($statut)) {
             $statutInverse = Utilisateur::getStatut($pseudo, $_SESSION['utilisateur']['pseudo'],$this->connexion) ;
             if($statutInverse=="ami"){
-                $button = "<button id='sabonner'>Follow back</button>";
+                $button = "<button id='sabonner' class='bouton'>Follow back</button>";
             }
             else if($statutInverse=="en_attente"){
-                $button = "<button id='sabonner'>Accept the invitation</button>";
+                $button = "<button id='sabonner' class='bouton'>Accept the invitation</button>";
             }
             else if(empty($statutInverse)){
-                $button = "<button id='sabonner'>Follow</button>";
+                $button = "<button id='sabonner' class='bouton'>Follow</button>";
             }
 
         } elseif ($statut == "en_attente") {
-            $button = "<button>En attente</button>";
+            $button = "<button class='bouton'>En attente</button>";
         } elseif($statut == "ami") {
-            $button = "<button id='desabonner'>Unfollow</button>";
+            $button = "<button id='desabonner' class='bouton'>Unfollow</button>";
         }else{
             header("Location: /index") ;
         }

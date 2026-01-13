@@ -2,6 +2,11 @@
 $routes = [
     '/' => ['HomeController', 'index'],
     '/home' => ['HomeController', 'home'],
+    '/copyrights' => ['HomeController', 'copyrights'],
+    '/privacy' => ['HomeController', 'privacy'],
+    '/contact' => ['HomeController', 'contact'],
+    '/terms' => ['HomeController', 'terms'],
+    '/thankyou' => ['HomeController', 'thankyou'],
     '/choixConnexion' => ['HomeController', 'choixConnexion'],
     '/login' => ['UtilisateurController', 'login'],
     '/creerCompte' => ['UtilisateurController', 'creerCompte'],
@@ -10,6 +15,13 @@ $routes = [
     '/profil/([a-zA-Z0-9_-]+)' => ['UtilisateurController', 'profil'],
     '/sabonner/(.*)' => ['UtilisateurController', 'sabonner'],
     '/desabonner/(.*)' => ['UtilisateurController', 'desabonner'],
-    '/liker/([0-9]+)' => ['LikeController', 'toggleLike']
+    '/creerPublication' => ['PublicationController', 'creerPublication'],
+    '/liker/([0-9]+)' => ['LikeController', 'toggleLike'],
+    '/recherche' => ['RechercheController', 'rechercher'],
+    '/liker/([0-9]+)' => ['LikeController', 'toggleLike'],
+    '/creerNotif/([a-z]+)/(.+)' => ['NotificationController', 'creerNotification'],
+    '/getNotif/(.*)' => ['NotificationController', 'getNotifications'],
+    '/commenter/([0-9]+)' => ['CommentaireController', 'commenterPublication'],
+    '/getCommentaires/([0-9]+)' => ['CommentaireController', 'recupererCommentairesPublication']
 ];
 ?>
