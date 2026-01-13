@@ -11,7 +11,12 @@ window.socket.addEventListener('message', (event)=>{
     let data = JSON.parse(event.data) ;
     console.log(data) ;
     if(data.type==="notif"){
-        paintNotif(data) ;
+        if(document.URL.includes("home")){
+            paintNotif(data) ;
+        }
+        else{
+            //TODO : changer le header pour voir qu'il y a eu des notificaitons dans la page home
+        }
     }
 
 }) ;

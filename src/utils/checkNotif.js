@@ -18,6 +18,9 @@ function paintNotif(notification){
     divNotif.className = notification["vue"] ? "vue" : "new" ;
     divNotif.id = "notif-"+notification["id_notif"] ;
     div.appendChild(divNotif) ;
+    while(div.children.length > 10){
+        div.removeChild(div.firstChild) ;
+    }
 }
 
 async function checkNotifs(){
