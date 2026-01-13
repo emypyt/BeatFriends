@@ -29,9 +29,6 @@ class Chat implements MessageComponentInterface
             $pseudo = $data->pseudo ;
             $this->pseudoVersConnexion[$pseudo] = $from ;
             $this->connexionVersPseudo[$from->resourceId] = $pseudo ;
-            foreach($this->clients as $client){
-                $client->send("Hello server") ;
-            }
         }
         else if($data->type=='message'){
             $toSend["text"] = $data->contenu;
