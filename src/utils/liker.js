@@ -18,21 +18,24 @@ const like = async (evt) => {
 
         if (resultat === "like") {
             icon.className = "fa-solid fa-heart";
-            let notif = await fetch(`/creerNotif/like/${id}`, {method : "POST"}) ;
-            if(!notif.ok){
-                console.log("Erreur notif") ;
+            if(document.getElementById(id).querySelector("h3").textContent !== pseudoUtilisateur){
+                let notif = await fetch(`/creerNotif/like/${id}`, {method : "POST"}) ;
+                if(!notif.ok){
+                    console.log("Erreur notif") ;
+                }
+                else{
+                    let data = {
+                        "id_notif" : (await notif.text()).trim(),
+                        "type" : "notif",
+                        "to" : document.getElementById(id).querySelector("h3").textContent ,
+                        "date_notification" : new Date().toLocaleString(),
+                        "content" : `${pseudoUtilisateur} liked your publication`
+                    } ;
+                    console.log(data) ;
+                    window.socket.send(JSON.stringify(data)) ;
+                }
             }
-            else{
-                let data = {
-                    "id_notif" : (await notif.text()).trim(),
-                    "type" : "notif",
-                    "to" : document.getElementById("10").querySelector("h3").textContent ,
-                    "date_notification" : new Date().toLocaleString(),
-                    "content" : `${pseudoUtilisateur} liked your publication`
-                } ;
-                console.log(data) ;
-                window.socket.send(JSON.stringify(data)) ;
-            }
+
         } else {
             icon.className = "fa-regular fa-heart";
         }

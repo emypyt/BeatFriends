@@ -60,6 +60,23 @@ const commenter = (evt) => { //pas besoin de async car on manipule juste le dom,
                 console.error("Erreur serveur");
                 return;
             }
+            else if(document.getElementById(id).querySelector("h3").textContent !== pseudoUtilisateur){
+                let notif = await fetch(`/creerNotif/commentaire/${id}`, {method : "POST"}) ;
+                if(!notif.ok){
+                    console.log("Erreur lors de l'envoie de la notif") ;
+                }
+                else{
+                    let data = {
+                        "id_notif" : (await notif.text()).trim(),
+                        "type" : "notif",
+                        "to" : document.getElementById(id).querySelector("h3").textContent ,
+                        "date_notification" : new Date().toLocaleString(),
+                        "content" : `${pseudoUtilisateur} commented your post`
+                    } ;
+                    console.log(data) ;
+                    window.socket.send(JSON.stringify(data)) ;
+                }
+            }
             const resultat = (await reponse.text()).trim();
 
             //vide le input et recharge les commentaires

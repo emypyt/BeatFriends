@@ -9,8 +9,8 @@ window.socket.addEventListener('open', (event)=>{
 
 window.socket.addEventListener('message', (event)=>{
     let data = JSON.parse(event.data) ;
-    console.log(data) ;
-    if(data.type==="notif"){
+    console.log(data.content.includes(pseudoUtilisateur)) ;
+    if(data.type==="notif" && !data.content.includes(pseudoUtilisateur)){
         if(document.URL.includes("home")){
             paintNotif(data) ;
         }
