@@ -112,7 +112,6 @@ class UtilisateurController{
     }
 
     public function editProfil($updated){
-        var_dump($_SESSION['utilisateur']);
         if (empty($_SESSION['utilisateur'])) {
             header('Location: /login');
             exit();
@@ -137,7 +136,7 @@ class UtilisateurController{
 
         $msgEmail = null;
 
-
+        $isPrivee = Utilisateur::isPrivee(Utilisateur::getId($pseudo, $this->connexion), $this->connexion);
         $msgTelephone = null;
         $nom = $_SESSION['utilisateur']['nom'] ?? null;
         $prenom = $_SESSION['utilisateur']['prenom'] ?? null ;
@@ -147,6 +146,10 @@ class UtilisateurController{
         $msgMDP = null;
 
     if(!empty($_POST)){
+        if(!empty($_POST['privacy'])){
+            $typeCompte = $_POST['privacy']=="privee" ? 1 : 0 ;
+            Utilisateur::updateTypeCompte($pseudo, $typeCompte, $this->connexion);
+        }
         if (!empty($_POST['pseudo'])) {
             $nouvPseudo = $_POST['pseudo'] ;
             $msgPseudo = Utilisateur::verifierPseudo($_POST['pseudo'], $this->connexion) ;
@@ -172,7 +175,7 @@ class UtilisateurController{
         }
 
         if(!empty($_POST['email'])){
-            if($_SESSION['utilisateur']['coordonnees'] != $_POST['email']){
+            if($email != $_POST['email']){
                 $nouvEmail = $_POST['email'] ;
                 $msgEmail = Utilisateur::verifierCoor($_POST['email'], $this->connexion) ;
                 if ($msgEmail == null) {
@@ -187,7 +190,7 @@ class UtilisateurController{
         }
 
         if(!empty($_POST['telephone'])){
-            if($_SESSION['utilisateur']['coordonnees'] != $_POST['telephone']){
+            if($telephone != $_POST['telephone']){
                 $nouvTelephone = $_POST['telephone'] ;
                 $msgTelephone = Utilisateur::verifierCoor($_POST['telephone'], $this->connexion) ;
                 if($msgTelephone == null){
@@ -227,6 +230,7 @@ class UtilisateurController{
 
 
         }
+        var_dump($erreur);
         if($erreur == false){
             header('Location: /editProfil/1');
             exit();

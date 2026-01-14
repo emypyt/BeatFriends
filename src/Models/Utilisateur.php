@@ -400,7 +400,7 @@ Class  Utilisateur
         $stmt = $conn->prepare("
             UPDATE Utilisateur
             SET pseudo = :newPseudo
-            WHERE $pseudo = :oldPseudo ;
+            WHERE pseudo = :oldPseudo ;
         ");
         $stmt->execute([
             'newPseudo' => $nouvPseudo,
@@ -564,11 +564,17 @@ Class  Utilisateur
         $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
         return $res ? $res : null ;
     }
-    public static function isPrivee($pseudo, $connexion){
+    public static function isPrivee($id, $connexion){
         $stmt = $connexion->prepare("Select privee from Utilisateur where id_utilisateur = ?");
-        $stmt->execute([$pseudo]) ;
+        $stmt->execute([$id]) ;
         $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
-        return $res ? $res : null ; 
+        return $res ? $res : 0 ;
+    }
+
+    public static function updateTypeCompte($pseudo, $typeCompte, $connexion){
+        $stmt = $connexion->prepare("UPDATE Utilisateur SET privee = ? WHERE pseudo = ?");
+        $stmt->execute([$typeCompte, $pseudo]) ;
+        return $stmt->rowCount() > 0  ;
     }
     public static function sabonner($connexion, $idExpe, $idDest){
         $isPrivee = Utilisateur::isPrivee($idDest, $connexion);

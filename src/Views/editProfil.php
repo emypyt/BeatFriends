@@ -10,11 +10,11 @@
             </legend>
             <label for="public">
                 Public
-                <input type="radio" name = "privacy" id="public" value="public">
+                <input type="radio" name = "privacy" id="public" value="public" <?= $isPrivee ? '' : 'checked' ?>>
             </label>
             <label for="privee">
                 Private
-                <input type="radio" name="privacy" id="privee" value="privee">
+                <input type="radio" name="privacy" id="privee" value="privee" <?= $isPrivee ? 'checked' : '' ?>>
             </label>
         </fieldset>
         
