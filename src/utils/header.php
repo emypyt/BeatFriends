@@ -36,7 +36,7 @@
                     <div class="droite">
                         <a href="/" class="bouton">HOME</a>
                         <a href="/login" class="bouton">Login</a>
-                        <a href="/creaCompte" class="bouton">Create account</a>
+                        <a href="/creerCompte" class="bouton">Create account</a>
                     </div>
                 <?php endif ;?>
             </header>
