@@ -3,54 +3,60 @@
 <script src="/utils/wsConnection.js"></script>
 <?= $script ?>
 <div class="profil">
-    <div class="utilisateur">
-        <h2><?= $utilisateur->getPrenom() . " " . $utilisateur->getNom() ?></h2>
-        <h3><?= "@" . $utilisateur->getPseudo()?></h3>
-        <!-- <button class="bouton"><?= $button ?></button> -->
-        <?= $button ?>
-    </div>
-    
-
-    
-
-    <div class="stat">
-        <div>
-            <h3><?=$nbPost?> posts</h3>
-        </div>
-        <div>
-            <h3 id="nbFollowers"><?=$nbFollowers?> followers</h3>
+    <div class="infosUtilisateur">
+        <div class="utilisateur">
+            <img src="" alt="profile picture" id="photoProfil">
+            <div class="texteProfil">
+                <h1 id="prenomUtilisateur"><?= $utilisateur->getPrenom() . " " . $utilisateur->getNom() ?></h1>
+                <h3 id="pseudoUtilisateur"><?= "@" . $utilisateur->getPseudo()?></h3>
+                <?= $button ?>
+            </div>
             
         </div>
-        <div>
-            <h3><?=$nbFollowing?> following</h3>
-        </div>
 
+        <div class="stat">
+            <div>
+                <h3 id="nbPosts"><?=$nbPost?> posts</h3>
+            </div>
+            <div>
+                <h3 id="nbFollowers"><?=$nbFollowers?> followers</h3>
+            </div>
+            <div>
+                <h3 id="nbFollowing"><?=$nbFollowing?> following</h3>
+            </div>
+
+        </div>
+    </div>
+    
+    <div class="publicationsProfil">
+        <h3>Latest posts</h3>
+        <?php if (!empty($publications)): ?>
+            <?php foreach ($publications as $publication): ?>
+                <article class="posts" id=<?= $publication['id_publication'] ?>>
+                    <a href="">
+                        <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
+                        <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
+                        <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
+                    </a>
+
+                    <?php if($publication['like']){
+                        echo "<button class='like'><i class='fa-solid fa-heart'></i></button>" ;
+                    }
+                    else{
+                        echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
+                    }
+
+                    ?>
+                    <button class='btCommenter'><i class='fa-regular fa-comment'></i></button>
+
+
+                </article>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No posts available.</p>
+        <?php endif; ?>
     </div>
 </div>
 
-<?php if (!empty($publications)): ?>
-    <?php foreach ($publications as $publication): ?>
-        <article class="posts" id=<?= $publication['id_publication'] ?>>
-            <a href="">
-                <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
-                <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
-                <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
-            </a>
 
-            <?php if($publication['like']){
-                echo "<button class='like'><i class='fa-solid fa-heart'></i></button>" ;
-            }
-            else{
-                echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
-            }
-
-            ?>
-            <button class='btCommenter'><i class='fa-regular fa-comment'></i></button>
-
-
-        </article>
-    <?php endforeach; ?>
-<?php else: ?>
-    <p>No posts available.</p>
-<?php endif; ?>
 <?php require_once('utils/footer.php') ?>

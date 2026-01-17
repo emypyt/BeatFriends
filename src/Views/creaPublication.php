@@ -14,15 +14,15 @@
 
 
     <form action="" method="POST" enctype="multipart/form-data" class="creaPub-form">
-        <label>
+        <label>Content
             <textarea name="contenu" rows="5"></textarea>
         </label>
 
-        <label>Link:
+        <label>Link
             <input type="text" name="lien" placeholder="https://...">
         </label>
 
-        <label>Picture:
+        <label>Picture
             <input type="file" name="photo">
         </label>
 
@@ -33,3 +33,4 @@
 
 
 <?php require_once('utils/footer.php') ?>
+

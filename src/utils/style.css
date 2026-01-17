@@ -118,13 +118,12 @@ h1{ /*titre des pages*/
     line-height: 1;
 }
 
-.profil .utilisateur h2{ /*nom du profil*/
-    font-family: Minecraftia;
-    font-size: 18px;
-    color: #ffffff80;
-    margin-bottom: 5px;
-    padding-top: 20px;
-    line-height: 1;
+main .profil h1{
+    text-align: left;
+}
+
+main .profil h3{
+    padding-bottom: 10px;
 }
 
 .home .feed h1{ /*titre page home*/
@@ -142,7 +141,7 @@ a{ /*liens vers autres pages*/
 
 }
 
-.feed p, footer p, .resultatsRecherche p, .notifs p, .notifs span{
+.feed p, footer p, .resultatsRecherche p, .notifs p, .notifs span, .profil p{
     font-family: Afacad;
     color: white;
 }
@@ -226,11 +225,10 @@ header .bouton{ /*boutons du header*/
     text-decoration: none;
 }
 
-/*
-.index .bouton{
-    margin-top: 120px;
+.profil .bouton{
+    padding-top: 0px;
 }
-*/
+
 .boutonCote{
     font-family: Minecraftia;
     background-color: #456698;
@@ -269,7 +267,7 @@ main .index, main .choisirConnexion, main .editProfil{ /*page index*/
     flex: 1; /*prend toute la place disponible*/
 }
 
-main .home, main .profil{
+main .home{
     background-color: #063970;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -278,6 +276,38 @@ main .home, main .profil{
     flex:1;
 }
 
+/* debut page profil */
+
+main .profil{
+    background-color: #063970;
+    flex:1;
+}
+
+.infosUtilisateur{
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 20px;
+}
+
+.utilisateur{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 15px;
+}
+
+.utilisateur img{
+    padding: 20px;
+}
+
+.stat{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    align-items: center;
+}
+
+/* fin page profil */
 
 .menuBoutons { /* menu boutons gauche page home */
     grid-column-start: 1;
@@ -320,7 +350,7 @@ main .notifs, main .suggestions{
     padding-right: 10px;
 }
 
-main .createAccount, main .contact-form, main .connexion{ /*page 1 création de compte*/
+main .createAccount, main .contact-form, main .connexion, main .creaPub{ /*page 1 création de compte*/
     display: flex;
     flex-direction: column;
     flex:1;
@@ -341,13 +371,6 @@ main .index, main .choisirConnexion{
     min-height: 300px;             /* donne de la hauteur pour que le fond soit visible */
 }
 
-.profil{
-    background-image: url("../img/musiqueBlancFlou.svg");
-    background-size: cover;
-    background-position: center;
-    width: 100%;
-    min-height: 300px;
-}
 
 .centre{ /*image et atouts page index*/
     display: flex;

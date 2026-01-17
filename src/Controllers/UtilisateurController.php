@@ -254,7 +254,7 @@ class UtilisateurController{
         $script = " <script src='/utils/sabonner.js' defer></script>" ;
         $statut = utilisateur::getStatut($_SESSION['utilisateur']['pseudo'],$pseudo, $this->connexion) ;
         if ($pseudo == $_SESSION['utilisateur']['pseudo']) {
-            $button = "<a href='/editProfil/0' class='bouton'>Edit profil</a>";
+            $button = "<a href='/editProfil/0' class='bouton' id='btEditProfil'>Edit profile</a>";
         } elseif (empty($statut)) {
             $statutInverse = Utilisateur::getStatut($pseudo, $_SESSION['utilisateur']['pseudo'],$this->connexion) ;
             if($statutInverse=="ami"){
