@@ -92,7 +92,6 @@ class UtilisateurController{
 
     public function creerMDP(){
         $msgMDP = null ;
-        var_dump($_SESSION['utilisateur']);
         if(!empty($_POST)){
 
             $msgMDP = Utilisateur::verifierMDP($_POST['mdp'], $_POST['confMDP']);

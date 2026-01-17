@@ -382,6 +382,24 @@ input, textarea{
   border: 1px solid #456698;
 }
 
+fieldset{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+fieldset label{
+    display: flex;
+    flex-direction: row-reverse;
+    width : 100% ;
+    justify-content: space-around;
+}
+
+fieldset label input{
+    height: 15px;
+    margin-right: 20px;
+}
+
 /*
 .inputCommentaires{
     margin-right: 10px;

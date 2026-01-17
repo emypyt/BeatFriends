@@ -9,12 +9,12 @@
                 Security and privacy
             </legend>
             <label for="public">
-                Public
                 <input type="radio" name = "privacy" id="public" value="public" <?= $isPrivee ? '' : 'checked' ?>>
+                Public
             </label>
             <label for="privee">
-                Private
                 <input type="radio" name="privacy" id="privee" value="privee" <?= $isPrivee ? 'checked' : '' ?>>
+                Private
             </label>
         </fieldset>
         
