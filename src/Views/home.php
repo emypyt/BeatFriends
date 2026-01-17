@@ -12,7 +12,7 @@
         <a href="" class="boutonCote">Discover</a>
         <a href="" class="boutonCote">Messages</a>
         <a href="" class="boutonCote">Notifications</a>
-        <a href="" class="boutonCote">Create content</a>
+        <a href="/creerPublication" class="boutonCote">Create content</a>
         <a href="/profil/<?= $_SESSION['utilisateur']['pseudo'] ?>" class="boutonCote">Profile</a>
     </div>
 

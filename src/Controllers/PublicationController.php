@@ -29,7 +29,7 @@ class PublicationController
                 $msgImage = Publication::verifierImage($_FILES['photo']);
             }
 
-            $id = Utilisateur::getId($_SESSION['pseudo'], $this->connexion);
+            $id = Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion);
 
             if (empty($msgContenu) && empty($msgLien) && empty($msgImage)) {
 
@@ -56,7 +56,7 @@ class PublicationController
                     $this->connexion
                 );
                 
-                header("Location: ./Views/vueIndex.php");
+                header("Location: /profil/".$_SESSION['utilisateur']['pseudo']);
                 exit();
             }
         }

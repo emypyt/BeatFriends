@@ -14,7 +14,7 @@ class RechercheController
     {
         $recherche = $_POST['recherche'] ?? null;
         $selected = $_POST['selected'] ?? null;
-
+        var_dump($recherche);
         $resultats = [];
 
         if (!empty($recherche) && !empty($selected)) {
@@ -33,6 +33,7 @@ class RechercheController
                     break;
 
                 case 'People':
+                    
                     $resultats = Recherche::rechercherMembres($recherche, $this->connexion);
                     break;
             }

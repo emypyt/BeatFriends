@@ -23,7 +23,7 @@
             </label>
 
             <label>Picture:
-                <input type="file" name="photo" accept="image/*">
+                <input type="file" name="photo">
             </label>
 
             <button type="submit" class="bouton">Share</button>
