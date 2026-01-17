@@ -4,9 +4,9 @@
 <script src="/utils/liker.js" defer></script>
 <script src="/utils/commenter.js" defer></script>
 
-<?php include('recherche.php'); ?>
+
 <div class="home">
-    
+    <?php include('recherche.php'); ?>
     <div class="menuBoutons">
         <a href="/home" class="boutonCote">Home</a>
         <a href="" class="boutonCote">Discover</a>
@@ -21,7 +21,7 @@
         <h1>FEED</h1>
         <?php if (!empty($publications)): ?>
             <?php foreach ($publications as $publication): ?>
-                <article class="posts" id=<?= $publication['id_publication'] ?>>
+                <article class="posts" id="<?= $publication['id_publication'] ?>">
                     <a href="">
                         <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
                         <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
@@ -48,11 +48,12 @@
     </div>
 
     <div class="notifs">
+        <h1>Notifications</h1>
         <script src="/utils/checkNotif.js"></script>
     </div>
 
     <div class="suggestions">
-
+        <h1>Suggestions</h1>
     </div>
 
 </div>
