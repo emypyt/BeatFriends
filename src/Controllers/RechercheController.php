@@ -10,11 +10,8 @@ class RechercheController
         $this->connexion = $connexion;
     }
 
-    public function rechercher()
+    public function rechercher($recherche, $selected)
     {
-        $recherche = $_POST['recherche'] ?? null;
-        $selected = $_POST['selected'] ?? null;
-        var_dump($recherche);
         $resultats = [];
 
         if (!empty($recherche) && !empty($selected)) {
@@ -39,6 +36,6 @@ class RechercheController
             }
         }
 
-        require './Views/recherche.php';
+        echo $resultats ;
     }
 }

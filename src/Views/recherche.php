@@ -1,4 +1,5 @@
 <div id="recherche">
+    <script src="../utils/recherche.js" defer></script>
     <form method="POST" class="search-bar">
         <input name="recherche" type="text" placeholder="Search"
             value="<?= htmlspecialchars($recherche ?? '') ?>">
