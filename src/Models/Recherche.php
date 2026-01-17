@@ -58,9 +58,8 @@ class Recherche
         $mot = '%' . trim($mot) . '%';
 
         $stmt = $conn->prepare("
-            SELECT m.id_utilisateur, pseudo, prenom, nom, photo
-            FROM Utilisateur u
-            JOIN Membre m ON u.id_utilisateur = m.id_utilisateur
+            SELECT id_utilisateur, pseudo, prenom, nom, photo
+            FROM Utilisateur
             WHERE pseudo LIKE ? OR prenom LIKE ? OR nom LIKE ?
         ");
 

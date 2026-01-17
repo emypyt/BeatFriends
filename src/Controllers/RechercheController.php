@@ -36,6 +36,6 @@ class RechercheController
             }
         }
 
-        echo $resultats ;
+        echo json_encode($resultats) ;
     }
 }

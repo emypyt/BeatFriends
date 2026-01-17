@@ -1,16 +1,16 @@
 <div id="recherche">
     <script src="../utils/recherche.js" defer></script>
-    <form method="POST" class="search-bar">
+    <div class="search-bar">
         <input name="recherche" type="text" placeholder="Search"
             value="<?= htmlspecialchars($recherche ?? '') ?>">
 
         <div class="menu-boutons">
-            <button type="submit" name="selected" value="Artists" class="bouton">Artists</button>
-            <button type="submit" name="selected" value="Songs" class="bouton">Songs</button>
-            <button type="submit" name="selected" value="Albums" class="bouton">Albums</button>
-            <button type="submit" name="selected" value="People" class="bouton">People</button>
+            <button value="Artists" class="bouton">Artists</button>
+            <button value="Songs" class="bouton">Songs</button>
+            <button value="Albums" class="bouton">Albums</button>
+            <button value="People" class="bouton">People</button>
         </div>
-    </form>
+    </div>
 
     <div class="resultatsRecherche">
 
