@@ -26,6 +26,7 @@
                         <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
                         <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
                         <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
+                        <a href=<?= htmlspecialchars($publication['lien'] ?? '')?>>Link</a>
                     </a>
                     
                     <?php if($publication['like']){

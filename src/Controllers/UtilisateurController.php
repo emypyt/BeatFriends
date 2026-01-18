@@ -265,10 +265,14 @@ class UtilisateurController{
             }
             else if(empty($statutInverse)){
                 $button = "<button id='sabonner' class='bouton'>Follow</button>";
+                if(Utilisateur::isPrivee(Utilisateur::getId($pseudo, $this->connexion), $this->connexion)){
+                    $publications = "";
+                }
             }
 
         } elseif ($statut == "en_attente") {
             $button = "<button class='bouton'>En attente</button>";
+            $publications =null ;
         } elseif($statut == "ami") {
             $button = "<button id='desabonner' class='bouton'>Unfollow</button>";
         }else{
