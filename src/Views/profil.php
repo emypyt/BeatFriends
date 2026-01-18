@@ -27,6 +27,9 @@
 
         </div>
     </div>
+
+    <div class="musiqueEpinglee">
+    </div>
     
     <div class="publicationsProfil">
         <h3>Latest posts</h3>
