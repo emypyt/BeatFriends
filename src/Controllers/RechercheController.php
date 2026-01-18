@@ -40,4 +40,9 @@ class RechercheController
         }
         echo json_encode(array_values($resultats)) ;
     }
+
+    public function callDeezerAPI($recherche){
+        $res = Recherche::callAPI($recherche, $this->connexion) ;
+        return json_encode(array_values($res));
+    }
 }

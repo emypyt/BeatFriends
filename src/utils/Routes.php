@@ -17,10 +17,11 @@ $routes = [
     '/desabonner/(.*)' => ['UtilisateurController', 'desabonner'],
     '/creerPublication' => ['PublicationController', 'creerPublication'],
     '/liker/([0-9]+)' => ['LikeController', 'toggleLike'],
-    '/recherche/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)' => ['RechercheController', 'rechercher'],
+    '/recherche/(.+)/([a-zA-Z]+)' => ['RechercheController', 'rechercher'],
     '/creerNotif/([a-z]+)/(.+)' => ['NotificationController', 'creerNotification'],
     '/getNotif/(.*)' => ['NotificationController', 'getNotifications'],
     '/commenter/([0-9]+)' => ['CommentaireController', 'commenterPublication'],
-    '/getCommentaires/([0-9]+)' => ['CommentaireController', 'recupererCommentairesPublication']
+    '/getCommentaires/([0-9]+)' => ['CommentaireController', 'recupererCommentairesPublication'],
+    '/callDeezerAPI/(.+)' => ['RechercheController', 'callDeezerAPI'],
 ];
 ?>
