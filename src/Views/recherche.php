@@ -1,4 +1,4 @@
-<div id="recherche">
+<div class="recherche">
     <script src="../utils/recherche.js" defer></script>
     <div class="search-bar">
         <input name="recherche" type="text" placeholder="Search"
