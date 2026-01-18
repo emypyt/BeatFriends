@@ -35,11 +35,20 @@ function paintAPIRes(resultat){
     const span = document.createElement("span") ;
     const a = document.createElement("a");
     const audio = document.createElement("audio");
-    const divListTrack = document.createElement("div")
-    let divTrack = document.createElement("div") ;
-    let titreTrack = document.createElement("h4") ;
-    let audioTrack = document.createElement("audio") ;
-    audioTrack.controls = true;
+    const divListTrack = document.createElement("div");
+    divListTrack.style.display = "none" ;
+    const buttonListTrack = document.createElement("button") ;
+    buttonListTrack.textContent="See more" ;
+    buttonListTrack.addEventListener('click', ()=>{
+        if(divListTrack.style.display==="none"){
+            divListTrack.style.display="block";
+        }
+        else{
+            divListTrack.style.display="none";
+        }
+
+    })
+
 
     a.href = resultat.link;
     a.textContent = "Link";
@@ -48,6 +57,25 @@ function paintAPIRes(resultat){
             img.src = resultat.picture_small ? resultat.picture_small : "/img/pp1.png";
             img.alt = `Photo of ${resultat.name}`;
             h3.textContent = resultat.name;
+            fetch(`/callDeezerAPI/artist+${resultat.id}+top?limit=1`)
+                .then(res=>res.json())
+                .then(data => {
+                    console.log(data)
+                    data.forEach(track => {
+                        const divTrack = document.createElement("div") ;
+                        const titreTrack = document.createElement("h4") ;
+                        const audioTrack = document.createElement("audio") ;
+                        audioTrack.controls = true;
+                        audioTrack.src = track.preview;
+
+                        titreTrack.textContent = track.title;
+
+                        divTrack.appendChild(titreTrack);
+                        divTrack.appendChild(audioTrack);
+
+                        divListTrack.appendChild(divTrack);
+                    });
+                })
             break ;
         case "track" :
             img.src = resultat.album.cover_small;
@@ -62,16 +90,22 @@ function paintAPIRes(resultat){
             img.alt = `Photo of ${resultat.artist.name}`;
             span.textContent = resultat.artist.name;
             h3.textContent = resultat.title
-            console.log(resultat.tracklist)
-            fetch(`/callDeezerAPI/${resultat.tracklist}`)
+            fetch(`/callDeezerAPI/album+${resultat.id}+tracks`)
                 .then(res=>res.json())
                 .then(data => {
+                    console.log(data)
                     data.forEach(track => {
-                        titreTrack = track.title;
+                        const divTrack = document.createElement("div") ;
+                        const titreTrack = document.createElement("h4") ;
+                        const audioTrack = document.createElement("audio") ;
+                        audioTrack.controls = true;
                         audioTrack.src = track.preview;
-                        divTrack.innerHTML="" ;
+
+                        titreTrack.textContent = track.title;
+
                         divTrack.appendChild(titreTrack);
                         divTrack.appendChild(audioTrack);
+
                         divListTrack.appendChild(divTrack);
                     });
                 })
@@ -85,6 +119,7 @@ function paintAPIRes(resultat){
     article.appendChild(span);
     article.appendChild(a);
     article.appendChild(audio) ;
+    article.appendChild(buttonListTrack);
     article.appendChild(divListTrack);
 
     divRes.appendChild(article);

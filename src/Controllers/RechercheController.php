@@ -42,7 +42,13 @@ class RechercheController
     }
 
     public function callDeezerAPI($recherche){
-        $res = Recherche::callAPI($recherche, $this->connexion) ;
-        return json_encode(array_values($res));
+        header("Content-Type: application/json");
+
+        $param = str_replace(' ', '/', urldecode($recherche));
+        $url = "https://api.deezer.com/" . $param;
+
+        $res = Recherche::callAPI($url);
+        echo json_encode(array_values($res));
+        exit;
     }
 }
