@@ -8,12 +8,12 @@ class Recherche
         $data = self::callAPI("https://api.deezer.com/search/artist?q=" . urlencode($mot));
         $resultats = [];
 
-        foreach ($data as $artiste) {
+        /*foreach ($data as $artiste) {
             $bf = self::rechercherArtisteBF($conn, $artiste['name']);
             $artiste['bf_profil'] = $bf ? $bf['id_utilisateur'] : null;
             $resultats[] = $artiste;
-        }
-        return $resultats;
+        }*/
+        return $data;
     }
 
     public static function rechercherSongsAPI($mot, $conn)
@@ -44,13 +44,20 @@ class Recherche
         return $resultats;
     }
 
-    private static function callAPI($url)
-    {
-        $response = file_get_contents($url);
-        if ($response === false) return [];
-        $json = json_decode($response, true);
-        return $json['data'] ?? [];
+private static function callAPI($url)
+{
+    $response = @file_get_contents($url);
+    if ($response === false) {
+        return [];
     }
+
+    $data = json_decode($response, true);
+    if (!isset($data['data']) || !is_array($data['data'])) {
+        return [];
+    }
+
+    return $data['data'];
+}
 
 
     public static function rechercherMembres($mot, $conn)

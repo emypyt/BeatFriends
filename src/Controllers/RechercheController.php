@@ -35,7 +35,9 @@ class RechercheController
                     break;
             }
         }
-
-        echo json_encode($resultats) ;
+        if (!is_array($resultats)) {
+            $resultats = [];
+        }
+        echo json_encode(array_values($resultats)) ;
     }
 }
