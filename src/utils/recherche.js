@@ -1,4 +1,4 @@
-const divRec = document.querySelector("#recherche");
+const divRec = document.querySelector(".recherche");
 const buttons = divRec.getElementsByTagName("BUTTON") ;
 
 const divRes = document.querySelector(".resultatsRecherche");
