@@ -5,7 +5,7 @@ const divRes = document.querySelector(".resultatsRecherche");
 
 function paintPeopleRes(resultat){
     const article = document.createElement("article");
-    article.classList.add("recherche");
+    article.classList.add("postRecherche");
 
     const img = document.createElement("img");
     img.src = resultat.photo ? resultat.photo : "/img/pp1.png";
@@ -29,7 +29,7 @@ function paintPeopleRes(resultat){
 
 function paintAPIRes(resultat){
     const article = document.createElement("article");
-    article.classList.add("recherche");
+    article.classList.add("postRecherche");
     const img = document.createElement("img");
     const h3 = document.createElement("h3");
     const span = document.createElement("span") ;
@@ -38,6 +38,7 @@ function paintAPIRes(resultat){
     const divListTrack = document.createElement("div");
     divListTrack.style.display = "none" ;
     const buttonListTrack = document.createElement("button") ;
+    buttonListTrack.classList.add("boutonResultat")
     buttonListTrack.textContent="See more" ;
     buttonListTrack.addEventListener('click', ()=>{
         if(divListTrack.style.display==="none"){
