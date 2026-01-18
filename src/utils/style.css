@@ -141,12 +141,12 @@ a{ /*liens vers autres pages*/
 
 }
 
-.feed p, footer p, .resultatsRecherche p, .notifs p, .notifs span, .profil p{
+.feed p, footer p, .resultatsRecherche p, .notifs p, .notifs span, .profil p, .postRecherche a{
     font-family: Afacad;
     color: white;
 }
 
-.commentaires, .notifs div{
+.commentaires, .notifs div, .resultatsRecherche .postRecherche{
     border : solid white;
     border-radius: 10px;
     margin-bottom: 8px;
@@ -213,6 +213,19 @@ label{
 
 }
 
+.boutonResultat{
+    font-family: Afacad;
+    font-size: 14px;
+    background-color: #456698;
+    color: white;
+    padding: 0px 6px;
+    margin-left:5px;
+    box-shadow: 2px 2px 5px #00000040; /*ombre*/
+    align-self: center;
+    line-height: 1;
+    border: solid white 2px;
+}
+
 
 header .bouton{ /*boutons du header*/
     font-family: Daydream;
@@ -220,7 +233,7 @@ header .bouton{ /*boutons du header*/
     margin-right: 8px; /*marge à droite de chaque bouton*/
 }
 
-.bouton:hover{
+.bouton:hover, .boutonResultat:hover{
     background-color: #456698;
     color: #ffffff80;
     text-decoration: none;
@@ -310,20 +323,28 @@ main .profil{
 
 /* fin page profil */
 
-.menuBoutons { /* menu boutons gauche page home */
+.menuBoutons {
     grid-column-start: 1;
     grid-row-start: 2;
 
     position: sticky;
-    top: 50%;
-    transform: translateY(-50%);
-
+    top:20px;
+    
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
     padding-left: 10px;
 }
+
+.resultatsRecherche{
+    max-height: 400px; /* ou la hauteur que tu souhaites */
+    overflow-y: auto;  /* permet le scroll vertical */
+    border: 1px solid #ccc; /* optionnel, pour mieux voir la div */
+    padding: 10px;     /* optionnel, pour l'espacement interne */
+    border: none;
+}
+
 
 .feed{
     grid-row: span 2 / span 2;
@@ -341,6 +362,7 @@ main .profil{
 }
 
 .recherche{
+    padding-left: 10px;
     grid-column-start: 1;
     grid-row-start: 1;
 }
