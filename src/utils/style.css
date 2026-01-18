@@ -376,6 +376,7 @@ main .notifs, main .suggestions{
 main .createAccount, main .contact-form, main .connexion, main .creaPub{ /*page 1 création de compte*/
     display: flex;
     flex-direction: column;
+    justify-content: center;
     flex:1;
 
     /*image de fond*/
