@@ -128,7 +128,7 @@ class UtilisateurController{
             $telephone = $_SESSION['utilisateur']['coordonnees'] ?? null;
             $email = Utilisateur::getEmailAvecPseudo( $this->connexion, $_SESSION['utilisateur']['pseudo']);
         }
-
+        $photoProfil = '/img/' . $pseudo;
         $msgEmail = null;
 
         $isPrivee = Utilisateur::isPrivee(Utilisateur::getId($pseudo, $this->connexion), $this->connexion);
@@ -141,6 +141,41 @@ class UtilisateurController{
         $msgMDP = null;
 
     if(!empty($_POST)){
+        if(!empty($_FILES['photoUpload']) && $_FILES['photoUpload']['error'] == UPLOAD_ERR_OK){
+
+            $tmpName = $_FILES['photoUpload']['tmp_name'];
+
+            $allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            $fileType = mime_content_type($tmpName);
+
+            if (!in_array($fileType, $allowedTypes)) {
+                die("Format d'image non autorisé.");
+            }
+
+            if ($_FILES['photoUpload']['size'] > 5 * 1024 * 1024) {
+                die("Image trop volumineuse.");
+            }
+
+            $extension = pathinfo($_FILES['photoUpload']['name'], PATHINFO_EXTENSION);
+            $safePseudo = preg_replace('/[^a-zA-Z0-9_-]/', '_', $pseudo);
+
+            $destination = $_SERVER['DOCUMENT_ROOT'] . "/img/" . $safePseudo . "." . $extension;
+
+            // Debug: check if directory exists
+            $imgDir = $_SERVER['DOCUMENT_ROOT'] . "/img/";
+            if (!is_dir($imgDir)) {
+                die("Le répertoire img n'existe pas: " . $imgDir);
+            }
+            if (!is_writable($imgDir)) {
+                die("Le répertoire img n'est pas accessible en écriture: " . $imgDir);
+            }
+
+            if (!move_uploaded_file($tmpName, $destination)) {
+                die("Erreur lors de l'upload de " . $tmpName . " vers " . $destination);
+            }
+
+            Utilisateur::updatePhotoProfil($this->connexion, $pseudo, $safePseudo . "." . $extension);
+        }
         if(!empty($_POST['privacy'])){
             $typeCompte = $_POST['privacy']=="privee" ? 1 : 0 ;
             Utilisateur::updateTypeCompte($pseudo, $typeCompte, $this->connexion);
@@ -314,7 +349,40 @@ class UtilisateurController{
         exit();
     }
 
-
+    public function getImage($pseudo){
+        $photo = Utilisateur::getPhotoProfil($pseudo, $this->connexion);
+        if($photo){
+            $filePath = $_SERVER['DOCUMENT_ROOT'] . '/img/' . $photo;
+            if (file_exists($filePath)) {
+                $fileInfo = pathinfo($filePath);
+                $extension = strtolower($fileInfo['extension']);
+                switch ($extension) {
+                    case 'jpg':
+                    case 'jpeg':
+                        header('Content-Type: image/jpeg');
+                        break;
+                    case 'png':
+                        header('Content-Type: image/png');
+                        break;
+                    case 'webp':
+                        header('Content-Type: image/webp');
+                        break;
+                    default:
+                        header('Content-Type: application/octet-stream');
+                }
+                readfile($filePath);
+                exit();
+            } else {
+                http_response_code(404);
+                echo "Image not found.";
+                exit();
+            }
+        } else {
+            http_response_code(404);
+            echo "Image not found.";
+            exit();
+        }   
+    }  
 
 
 }

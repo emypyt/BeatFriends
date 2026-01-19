@@ -394,6 +394,12 @@ Class  Utilisateur
         return $result ? $result['date_naissance'] : null;
     }
 
+    public static function getPhotoProfil($pseudo, $connexion){
+        $stmt = $connexion->prepare("Select photo from Utilisateur where pseudo = ?;") ;
+        $stmt->execute([$pseudo]) ;
+        $res = $stmt->fetch(PDO::FETCH_COLUMN) ;
+        return $res ? $res : null ;
+    }
 
     //----------FONCTIONS UPDATE----------
     public static function updatePseudo($conn, $pseudo, $nouvPseudo) {
@@ -576,6 +582,20 @@ Class  Utilisateur
         $stmt->execute([$typeCompte, $pseudo]) ;
         return $stmt->rowCount() > 0  ;
     }
+
+    public static function updatePhotoProfil($conn, $pseudo, $photoPath) {
+        $stmt = $conn->prepare("
+            UPDATE Utilisateur
+            SET photo = :photo
+            WHERE pseudo = :pseudo
+        ");
+        $stmt->execute([
+            'photo' => $photoPath,
+            'pseudo' => $pseudo
+        ]);
+        return $stmt->rowCount() > 0;
+    }
+
     public static function sabonner($connexion, $idExpe, $idDest){
         $isPrivee = Utilisateur::isPrivee($idDest, $connexion);
         $statutInverse = Utilisateur::getStatutByID($idDest, $idExpe, $connexion);
