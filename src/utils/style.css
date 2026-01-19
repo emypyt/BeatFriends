@@ -1,5 +1,5 @@
 @font-face { /* texte logo */
-    font-family: 'Micro5'; 
+    font-family: 'Micro5';
     src: url("../fonts/Micro_5/Micro5-Regular.ttf") format('truetype');
 }
 
@@ -285,7 +285,7 @@ main .home{
     background-color: #063970;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr; 
+    grid-template-rows: 1fr 1fr;
     gap: 20px;
     flex:1;
 }
@@ -329,7 +329,7 @@ main .profil{
 
     position: sticky;
     top:20px;
-    
+
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -443,12 +443,12 @@ form{
     justify-content: space-evenly;
     padding-left: 80px;
     padding-right: 80px;
-    
+
 }
 
 button{
-    padding-right: 8px; 
-    align-self: center; 
+    padding-right: 8px;
+    align-self: center;
 }
 
 .like, .btCommenter, .btEnvoyer{
@@ -465,13 +465,13 @@ legend{
 }
 
 input, textarea{
-  height: 35px;
-  font-family: Afacad;
-  font-size: 14px;
-  padding: 6px 10px;
-  padding-right: 5px;
-  border-radius: 8px;
-  border: 1px solid #456698;
+    height: 35px;
+    font-family: Afacad;
+    font-size: 14px;
+    padding: 6px 10px;
+    padding-right: 5px;
+    border-radius: 8px;
+    border: 1px solid #456698;
 }
 
 /*
@@ -493,17 +493,17 @@ input, textarea{
         gap: 15px;
         padding: 10px;
     }
-    
+
     .recherche {
         grid-column: 1 / -1;
         grid-row: 1;
     }
-    
+
     .feed {
         grid-column: 1 / -1;
         grid-row: 2;
     }
-    
+
     .menuBoutons {
         grid-column: 1;
         grid-row: 3;
@@ -514,30 +514,30 @@ input, textarea{
         justify-content: center;
         padding: 10px;
     }
-    
+
     .notifications {
         grid-column: 2;
         grid-row: 3;
     }
-    
+
     .suggestions {
         grid-column: 1 / -1;
         grid-row: 4;
     }
-    
+
     /* Page index - réduction de l'écart */
     .centre {
         gap: 100px;
         margin-top: 40px;
         margin-bottom: 60px;
     }
-    
+
     /* Formulaires - réduction du padding */
     form {
         padding-left: 40px;
         padding-right: 40px;
     }
-    
+
     /* Profil - adaptation de la grille */
     .infosUtilisateur {
         grid-template-columns: 1fr 2fr;
@@ -555,24 +555,24 @@ input, textarea{
         flex-wrap: wrap;
         gap: 10px;
     }
-    
+
     header .bouton {
         padding: 4px 8px;
         margin-right: 4px;
         font-size: 12px;
     }
-    
+
     .logo h1 {
         font-size: 24px;
     }
-    
+
     /* Grille home - une seule colonne */
     main .home {
         grid-template-columns: 1fr;
         grid-template-rows: auto;
         padding: 10px;
     }
-    
+
     .recherche,
     .feed,
     .notifications,
@@ -581,58 +581,58 @@ input, textarea{
         grid-column: 1;
         grid-row: auto;
     }
-    
+
     .menuBoutons {
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
         padding: 10px 0;
     }
-    
+
     /* Page index - passage en colonne */
     .centre {
         flex-direction: column;
         gap: 30px;
         margin: 20px 10px;
     }
-    
+
     .atouts {
         font-size: 15px;
         padding: 10px 15px;
     }
-    
+
     /* Formulaires - moins de padding */
     form {
         padding-left: 20px;
         padding-right: 20px;
     }
-    
+
     /* Profil - une colonne */
     .infosUtilisateur {
         grid-template-columns: 1fr;
         gap: 10px;
     }
-    
+
     .utilisateur {
         grid-template-columns: 1fr;
         justify-items: center;
         text-align: center;
     }
-    
+
     .stat {
         grid-template-columns: repeat(3, 1fr);
         gap: 10px;
     }
-    
+
     /* Typographie - ajustements */
     h1 {
         font-size: 22px;
     }
-    
+
     .home h3 {
         font-size: 18px;
     }
-    
+
     .profil h3 {
         font-size: 16px;
     }
@@ -646,27 +646,27 @@ input, textarea{
         align-items: flex-start;
         padding: 8px;
     }
-    
+
     .gauche {
         width: 100%;
         justify-content: center;
         margin-bottom: 8px;
     }
-    
+
     header .bouton {
         font-size: 11px;
         padding: 3px 6px;
     }
-    
+
     .logo h1 {
         font-size: 20px;
     }
-    
+
     img {
         max-width: 40px;
         margin-left: 4px;
     }
-    
+
     /* Footer compact */
     footer {
         flex-direction: column;
@@ -674,56 +674,56 @@ input, textarea{
         gap: 8px;
         font-size: 12px;
     }
-    
+
     /* Formulaires - padding minimal */
     form {
         padding-left: 15px;
         padding-right: 15px;
     }
-    
+
     input, textarea {
         font-size: 16px; /* Évite le zoom automatique sur iOS */
     }
-    
+
     /* Boutons plus tactiles */
     .bouton, .boutonCote {
         min-height: 44px;
         padding: 12px 10px;
     }
-    
+
     /* Stats en 3 colonnes compactes */
     .stat {
         font-size: 14px;
     }
-    
+
     /* Typographie mobile */
     h1 {
         font-size: 20px;
     }
-    
+
     .home h3 {
         font-size: 16px;
     }
-    
-    .createAccount h1, 
-    .contact-form h1, 
-    .connexion h1, 
+
+    .createAccount h1,
+    .contact-form h1,
+    .connexion h1,
     .creaPub h1 {
         font-size: 22px;
     }
-    
+
     /* Grille home - espacement réduit */
     main .home {
         gap: 10px;
         padding: 8px;
     }
-    
+
     /* Posts et commentaires */
     .posts {
         padding: 8px;
         margin-bottom: 8px;
     }
-    
+
     .commentaires, .notifs div {
         padding: 8px;
         margin-bottom: 6px;
@@ -735,20 +735,21 @@ input, textarea{
     .logo h1 {
         font-size: 18px;
     }
-    
+
     h1 {
         font-size: 18px;
     }
-    
+
     form {
         padding-left: 10px;
         padding-right: 10px;
     }
-    
+
     .atouts {
         font-size: 14px;
         padding: 8px 12px;
     }
 }
+
 
 

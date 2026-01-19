@@ -120,7 +120,10 @@ function paintAPIRes(resultat){
     article.appendChild(span);
     article.appendChild(a);
     article.appendChild(audio) ;
-    article.appendChild(buttonListTrack);
+    if(resultat.type!=="track"){
+        article.appendChild(buttonListTrack);
+    }
+
     article.appendChild(divListTrack);
 
     divRes.appendChild(article);

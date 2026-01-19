@@ -14,18 +14,34 @@
 
 
     <form action="" method="POST" enctype="multipart/form-data" class="creaPub-form">
+        <fieldset>
+            <legend>Type of content</legend>
+            <label>
+                Artist
+                <input type="radio">
+            </label>
+            <label>
+                Album
+                <input type="radio">
+            </label>
+            <label>
+                Track
+                <input type="radio">
+            </label>
+        </fieldset>
+        <fieldset>
+            <legend>
+                Search your content
+            </legend>
+            <label>Link
+                <input type="text" name="lien" placeholder="search">
+            </label>
+        </fieldset>
+
+
         <label>Content
             <textarea name="contenu" rows="5"></textarea>
         </label>
-
-        <label>Link
-            <input type="text" name="lien" placeholder="https://...">
-        </label>
-
-        <label>Picture
-            <input type="file" name="photo">
-        </label>
-
         <button type="submit" class="bouton">Share</button>
     </form>
 </div>
