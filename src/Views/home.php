@@ -26,23 +26,6 @@
             <?php foreach ($publications as $publication): ?>
                 <article class="posts" id="<?= $publication['id_publication'] ?>">
                    
-                    <a href="/profil/<?= htmlspecialchars($publication['pseudo']) ?>"> 
-                        <img src="/img/<?= htmlspecialchars($publication['pseudo']) ?>" alt="profile picture" class="photoProfilPublication">
-                        <div>
-                            <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
-                            <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
-                            <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
-                        </div>
-                        
-                        <a href= <?= htmlspecialchars($publication['lien'] ?? '')?>>Link</a>
-                    
-                    <?php if($publication['like']){
-                        echo "<button class='like'><i class='fa-solid fa-heart'></i></button>" ;
-                        }
-                        else{
-                            echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
-                        } ?>
-
                     <div>
                         <a href="/profil/<?= htmlspecialchars($publication['pseudo']) ?>">
                             <img src="/img/<?= htmlspecialchars($publication['pseudo']) ?>" alt="profile picture" class="photoProfilPublication">
