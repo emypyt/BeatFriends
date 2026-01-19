@@ -22,6 +22,7 @@ $routes = [
     '/creerNotif/([a-z]+)/(.+)' => ['NotificationController', 'creerNotification'],
     '/getNotif/(.*)' => ['NotificationController', 'getNotifications'],
     '/commenter/([0-9]+)' => ['CommentaireController', 'commenterPublication'],
+    '/nbCommentaires/([0-9]+)' => ['CommentaireController', 'recupererNbCommentairesPublication'],
     '/getCommentaires/([0-9]+)' => ['CommentaireController', 'recupererCommentairesPublication'],
     '/callDeezerAPI/(.*)' => ['RechercheController', 'callDeezerAPI']
 ];
