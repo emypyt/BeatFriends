@@ -39,11 +39,16 @@ footer {
     align-items: center;
     /* Centre verticalement */
     color: white;
-    /* background-color: red; */
+    background-color: white;
     padding: 8px;
     height: 70px;
 }
 
+header{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 footer {
     padding-left: 20px;
     padding-right: 20px;
@@ -74,6 +79,35 @@ main {
 
 img {
     margin-left: 8px;
+        width: 100px;
+    height: 100px;
+    border-radius: 100px;
+    object-fit: cover;
+}
+
+img.photoProfilPublication {
+    width: 50px;
+    height: 50px;
+    border-radius: 50px;
+    object-fit: cover;
+}
+
+img#photoProfil {
+    width: 200px;
+    height: 200px;
+    border-radius: 200px;
+    object-fit: cover;
+}
+
+.posts a:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.posts a:first-child div {
+    display: flex;
+    flex-direction: column;
 }
 
 .gauche {
@@ -171,6 +205,8 @@ footer p,
     color: white;
 }
 
+
+
 .commentaires,
 .notifs div,
 .resultatsRecherche .postRecherche {
@@ -179,6 +215,10 @@ footer p,
     margin-bottom: 8px;
     padding: 5px;
     background-color: #456698;
+}
+
+.resultatsRecherche{
+    border: solid white;
 }
 
 .posts {
@@ -246,7 +286,7 @@ label {
 
 }
 
-.boutonResultat {
+.boutonResultat, .btSeeMore {
     font-family: Afacad;
     font-size: 14px;
     background-color: #456698;
@@ -269,11 +309,18 @@ header .bouton {
     /*marge à droite de chaque bouton*/
 }
 
-.bouton:hover,
-.boutonResultat:hover {
+.bouton:hover{
     background-color: #456698;
     color: #ffffff80;
     text-decoration: none;
+}
+
+.boutonResultat:hover,
+.btSeeMore:hover {
+    background-color: #456698;
+    color: #ffffff80;
+    text-decoration: none;
+    border: solid;
 }
 
 .profil .bouton {
@@ -284,7 +331,7 @@ header .bouton {
     display: block;
     margin: 20px;
     margin-left: auto;
-    padding : 8px;
+    padding: 8px;
     width: max-content;
 }
 
@@ -334,10 +381,72 @@ main .editProfil {
 main .home {
     background-color: #063970;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 250px 1fr 300px;
+    grid-template-rows: auto 1fr;
     gap: 20px;
     flex: 1;
+    padding: 20px;
+}
+
+.menuBoutons {
+    grid-column: 1;
+    grid-row: 1 / 3;  /* Prend toute la hauteur */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-left: 10px;
+    position: sticky;
+    top: 70px;
+    height: fit-content;
+}
+
+.recherche {
+    grid-column: 2;      /* reste dans sa colonne */
+    grid-row: 1;
+    width: 100%;          /* occupe toute la largeur de la colonne */
+}
+
+/* Si c’est un input à l’intérieur */
+.recherche input[type="text"] {
+    width: 100%;          /* occupe toute la largeur de son parent */
+    box-sizing: border-box; /* pour inclure le padding et border */
+}
+
+.resultatsRecherche {
+    grid-column: 2;
+    grid-row: 1;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 10px;
+    margin-top: 60px; /* Espace sous la barre de recherche */
+}
+
+.resultatsRecherche:hover{
+    border: solid white;
+}
+
+.feed {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+
+.sidebar{
+    position: sticky;
+    top: 70px;
+    height: fit-content;
+    grid-row: 1 / 3;
+    grid-column: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.listeNotifs {
+    max-height: 400px;        /* ajuste selon ton layout */
+    overflow-y: auto;         /* scroll vertical */
+    overflow-x: hidden;       /* évite le scroll horizontal */
 }
 
 /* debut page profil */
@@ -373,59 +482,21 @@ main .profil {
 
 /* fin page profil */
 
-.menuBoutons {
-    grid-column-start: 1;
-    grid-row-start: 2;
-
-    position: sticky;
-    top: 0;
-    /*probleme*/
-
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding-left: 10px;
-}
-
-.resultatsRecherche{
-    max-height: 400px; /* ou la hauteur que tu souhaites */
-    overflow-y: auto;
-    /* permet le scroll vertical */
-    border: 1px solid #ccc;
-    /* optionnel, pour mieux voir la div */
-    padding: 10px;
-    /* optionnel, pour l'espacement interne */
-    border: none;
-}
-
-
-.feed {
-    grid-row: span 2 / span 2;
-    grid-column-start: 2;
-    grid-row-start: 1;
-}
-
-.notifications {
-    grid-column-start: 3;
-    grid-row-start: 1;
-}
-
-.suggestions {
-    grid-column-start: 3;
-}
-
-.recherche {
-    padding-left: 10px;
-    grid-column-start: 1;
-    grid-row-start: 1;
-}
-
 main .notifs,
 main .suggestions {
     border: solid white;
     padding-left: 10px;
     padding-right: 10px;
+}
+
+.suggestions h1 {
+    font-size: 18px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.home .notifications h1 {
+    font-size: 18px;
 }
 
 main .createAccount,
@@ -867,19 +938,19 @@ textarea {
     position: relative;
 }
 
-.posts img {
+.posts img:not(.photoProfilPublication) {
     max-width: 100%;
     height: auto;
     margin-top: 10px;
     border-radius: 8px;
 }
 
-.posts div {
+.posts div:not(.partieCommentaires) {
     margin: 10px;
     display: flex;
 }
 
-.posts div .text {
+.posts div div {
     display: flex;
     flex-direction: column;
     justify-content: center;
