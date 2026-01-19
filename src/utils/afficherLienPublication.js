@@ -6,10 +6,10 @@ function afficherLienPublication(article, resultat) {
     const img = document.createElement('img');
     img.src = resultat.cover_medium || resultat.picture_medium || resultat.album?.cover_medium || '';
     img.alt = `Image for ${resultat.title || resultat.name}`;
-    img.style.width = '25%';
+    img.style.width = '20%';
     img.style.height = '50%';
     img.style.objectFit = 'cover';
-    img.style.borderRadius = '100px';
+    img.style.borderRadius = '90px';
     divResLien.appendChild(img);
 
     const divText = document.createElement('div');
