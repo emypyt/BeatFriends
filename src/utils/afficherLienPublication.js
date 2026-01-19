@@ -9,7 +9,7 @@ function afficherLienPublication(article, resultat) {
     img.style.width = '20%';
     img.style.height = '50%';
     img.style.objectFit = 'cover';
-    img.style.borderRadius = '90px';
+    img.style.borderRadius = '60px';
     divResLien.appendChild(img);
 
     const divText = document.createElement('div');
