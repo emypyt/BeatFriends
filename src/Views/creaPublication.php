@@ -16,15 +16,15 @@
     <form action="" method="POST" enctype="multipart/form-data" class="creaPub-form">
         <fieldset>
             <legend>Type of content</legend>
-            <label>
+            <label class="radioLabel">
                 Artist
                 <input type="radio" name="type" value="Artists">
             </label>
-            <label>
+            <label class="radioLabel">
                 Album
                 <input type="radio" name="type" value="Albums">
             </label>
-            <label>
+            <label class="radioLabel">
                 Track
                 <input type="radio" name="type" value="Songs">
             </label>

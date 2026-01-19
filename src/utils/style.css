@@ -253,6 +253,13 @@ label {
     line-height: 1;
 }
 
+label.radioLabel {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;   
+    text-align: center
+}
+
 .createAccount h1,
 .contact-form h1,
 .connexion h1,
@@ -669,8 +676,7 @@ legend {
     margin-bottom: 10px;
 }
 
-input,
-textarea {
+input:not([type="radio"]), textarea {
     height: 35px;
     font-family: Afacad;
     font-size: 14px;
@@ -678,6 +684,10 @@ textarea {
     padding-right: 5px;
     border-radius: 8px;
     border: 1px solid #456698;
+}
+
+input[type="radio"] {
+    align-self:auto;
 }
 
 /*
@@ -1182,4 +1192,29 @@ button.like, button.btCommenter {
     height: 50%;
     border-radius: 150px;
     object-fit: cover;
+}
+
+legend{
+    color: black;
+}
+
+fieldset{
+    border: solid black 2px;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.editProfil form fieldset{
+    color: #456698;
+    border: solid #456698 2px;
+}
+.editProfil form legend{
+    color: #456698;
+}
+
+.editProfil form label:first-child{
+    flex-direction: row;
+  text-align: center;
+  align-items: center;
 }
