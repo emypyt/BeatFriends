@@ -379,7 +379,7 @@ main .profil {
 
     position: sticky;
     top: 0;
-    /*probleme
+    /*probleme*/
 
     display: flex;
     flex-direction: column;
