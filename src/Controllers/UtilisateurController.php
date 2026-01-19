@@ -80,6 +80,18 @@ class UtilisateurController{
                     'dateNaiss' => $_POST['dateNaiss'],
                     'typeCoor' => filter_var($_POST['coordonnees'], FILTER_VALIDATE_EMAIL) ? 'email' : 'tel'
                 ];
+                if (!empty($_FILES['photoProfil']) && $_FILES['photoProfil']['error'] == UPLOAD_ERR_OK) {
+                    $tempPath = $_SERVER['DOCUMENT_ROOT'] . "/img/temp_" . session_id() . "_" . $_FILES['photoProfil']['name'];
+                    if (move_uploaded_file($_FILES['photoProfil']['tmp_name'], $tempPath)) {
+                        $_SESSION['photoProfilTmp'] = [
+                            'path' => $tempPath,
+                            'original_name' => $_FILES['photoProfil']['name'],
+                            'size' => $_FILES['photoProfil']['size']
+                        ];
+                    }
+                } else {
+                    $_SESSION['photoProfilTmp'] = null;
+                }
                 header("Location: /creerMDP") ;
                 exit() ;
             }
@@ -93,38 +105,56 @@ class UtilisateurController{
     }
 
     private function moveProfilImage(){
-                if(!empty($_FILES['photoProfil']) && $_FILES['photoProfil']['error'] == UPLOAD_ERR_OK){
-                    $tmpName = $_FILES['photoProfil']['tmp_name'];
-                    $allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-                    $fileType = mime_content_type($tmpName);
-                    if (!in_array($fileType, $allowedTypes)) {
-                        die("Format d'image non autorisé.");
-                    }
-
-                    if ($_FILES['photoProfil']['size'] > 5 * 1024 * 1024) {
-                        die("Image trop volumineuse.");
-                    }
-
-                    $extension = pathinfo($_FILES['photoProfil']['name'], PATHINFO_EXTENSION);
-                    $safePseudo = preg_replace('/[^a-zA-Z0-9_-]/', '_', $_SESSION['utilisateur']['pseudo']);
-
-                    $destination = $_SERVER['DOCUMENT_ROOT'] . "/img/" . $safePseudo . "." . $extension;
-
-                    $imgDir = $_SERVER['DOCUMENT_ROOT'] . "/img/";
-                    if (!is_dir($imgDir)) {
-                        die("Le répertoire img n'existe pas: " . $imgDir);
-                    }
-                    if (!is_writable($imgDir)) {
-                        die("Le répertoire img n'est pas accessible en écriture: " . $imgDir);
-                    }
-
-                    if (!move_uploaded_file($tmpName, $destination)) {
-                        die("Erreur lors de l'upload de " . $tmpName . " vers " . $destination);
-                    }
-                    Utilisateur::updatePhotoProfil($this->connexion, $_SESSION['utilisateur']['pseudo'], $safePseudo . "." . $extension );
-
-
-             }
+        if (!empty($_SESSION['photoProfilTmp'])) {
+            $file = $_SESSION['photoProfilTmp'];
+            $tmpName = $file['path'];
+            $fileType = mime_content_type($tmpName);
+            if (!in_array($fileType, ['image/jpeg', 'image/png', 'image/webp'])) {
+                die("Format d'image non autorisé.");
+            }
+            if ($file['size'] > 5 * 1024 * 1024) {
+                die("Image trop volumineuse.");
+            }
+            $extension = pathinfo($file['original_name'], PATHINFO_EXTENSION);
+            $safePseudo = preg_replace('/[^a-zA-Z0-9_-]/', '_', $_SESSION['utilisateur']['pseudo']);
+            $destination = $_SERVER['DOCUMENT_ROOT'] . "/img/" . $safePseudo . "." . $extension;
+            $imgDir = $_SERVER['DOCUMENT_ROOT'] . "/img/";
+            if (!is_dir($imgDir)) {
+                die("Le répertoire img n'existe pas: " . $imgDir);
+            }
+            if (!is_writable($imgDir)) {
+                die("Le répertoire img n'est pas accessible en écriture: " . $imgDir);
+            }
+            if (!rename($tmpName, $destination)) {
+                die("Erreur lors du déplacement de " . $tmpName . " vers " . $destination);
+            }
+            Utilisateur::updatePhotoProfil($this->connexion, $_SESSION['utilisateur']['pseudo'], $safePseudo . "." . $extension);
+            unset($_SESSION['photoProfilTmp']);
+        } elseif (!empty($_FILES['photoProfil']) && $_FILES['photoProfil']['error'] == UPLOAD_ERR_OK) {
+            $file = $_FILES['photoProfil'];
+            $tmpName = $file['tmp_name'];
+            $fileType = mime_content_type($tmpName);
+            if (!in_array($fileType, ['image/jpeg', 'image/png', 'image/webp'])) {
+                die("Format d'image non autorisé.");
+            }
+            if ($file['size'] > 5 * 1024 * 1024) {
+                die("Image trop volumineuse.");
+            }
+            $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+            $safePseudo = preg_replace('/[^a-zA-Z0-9_-]/', '_', $_SESSION['utilisateur']['pseudo']);
+            $destination = $_SERVER['DOCUMENT_ROOT'] . "/img/" . $safePseudo . "." . $extension;
+            $imgDir = $_SERVER['DOCUMENT_ROOT'] . "/img/";
+            if (!is_dir($imgDir)) {
+                die("Le répertoire img n'existe pas: " . $imgDir);
+            }
+            if (!is_writable($imgDir)) {
+                die("Le répertoire img n'est pas accessible en écriture: " . $imgDir);
+            }
+            if (!move_uploaded_file($tmpName, $destination)) {
+                die("Erreur lors de l'upload de " . $tmpName . " vers " . $destination);
+            }
+            Utilisateur::updatePhotoProfil($this->connexion, $_SESSION['utilisateur']['pseudo'], $safePseudo . "." . $extension);
+        }
     }
 
     public function creerMDP(){
@@ -166,7 +196,7 @@ class UtilisateurController{
             $telephone = $_SESSION['utilisateur']['coordonnees'] ?? null;
             $email = Utilisateur::getEmailAvecPseudo( $this->connexion, $_SESSION['utilisateur']['pseudo']);
         }
-        $photoProfil = '/img/' . $pseudo;
+        $photoProfil = '/img/' . Utilisateur::getPhotoProfil($pseudo, $this->connexion);
         $msgEmail = null;
 
         $isPrivee = Utilisateur::isPrivee(Utilisateur::getId($pseudo, $this->connexion), $this->connexion);
@@ -284,6 +314,7 @@ class UtilisateurController{
         }
         $publications = Publication::getUserPublications($pseudo, $this->connexion);
         $utilisateur = Utilisateur::enregistrerUtilisateur($pseudo, "pseudo", $this->connexion);
+        $photo = Utilisateur::getPhotoProfil($pseudo, $this->connexion);
         $nbPost = Utilisateur::getNbPost($pseudo, $this->connexion) ;
         $nbFollowers = Utilisateur::getNbFollowers($pseudo, $this->connexion) ;
         $nbFollowing = Utilisateur::getNbFollowing($pseudo, $this->connexion) ;

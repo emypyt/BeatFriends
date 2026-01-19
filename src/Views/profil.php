@@ -22,7 +22,7 @@
 
         <div class="infosUtilisateur">
             <div class="utilisateur">
-                <img src="/img/<?= $utilisateur->getPseudo() ?>" alt="profile picture" id="photoProfil">
+                <img src="/img/<?= htmlspecialchars($photo) ?>" alt="profile picture" id="photoProfil">
                 <div class="texteProfil">
                     <h1 id="prenomUtilisateur"><?= $utilisateur->getPrenom() . " " . $utilisateur->getNom() ?></h1>
                     <h3 id="pseudoUtilisateur"><?= "@" . $utilisateur->getPseudo() ?></h3>
