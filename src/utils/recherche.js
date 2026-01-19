@@ -62,8 +62,11 @@ function paintAPIRes(resultat){
     if(resultat.type==="track" || resultat.type==="album"){
         span.textContent = `by ${resultat.artist.name}`;
     }
-    audio.controls = true ;
-    audio.src = resultat.preview?resultat.preview : '' ;
+    if(resultat.type==="track"){
+        audio.controls = true ;
+        audio.src = resultat.preview?resultat.preview : '' ;
+    }
+    
 
     article.appendChild(img);
     article.appendChild(h3);
