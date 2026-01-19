@@ -2,6 +2,7 @@
 $routes = [
     '/' => ['HomeController', 'index'],
     '/home' => ['HomeController', 'home'],
+    '/discover' => ['HomeController', 'discover'],
     '/copyrights' => ['HomeController', 'copyrights'],
     '/privacy' => ['HomeController', 'privacy'],
     '/contact' => ['HomeController', 'contact'],

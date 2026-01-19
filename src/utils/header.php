@@ -29,7 +29,7 @@
                 <?php if(!empty($_SESSION['utilisateur'])) :?>
                     <div class="droite">
                         <a href="/home" class="bouton">HOME</a>
-                        <a href="/#" class="bouton">DISCOVER</a>
+                        <a href="/discover" class="bouton">DISCOVER</a>
                         <a href="/profil/<?= $_SESSION['utilisateur']['pseudo']?>" class="bouton">PROFILE</a>
                     </div>
                 <?php else : ?>
