@@ -1,6 +1,7 @@
 <?php require_once('utils/header.php'); ?>
 
 <div class="editProfil">
+
     <h1>Edit my profile</h1>
 
     <form method="POST">
@@ -9,7 +10,7 @@
                 Security and privacy
             </legend>
             <label for="public">
-                <input type="radio" name = "privacy" id="public" value="public" <?= $isPrivee ? '' : 'checked' ?>>
+                <input type="radio" name="privacy" id="public" value="public" <?= $isPrivee ? '' : 'checked' ?>>
                 Public
             </label>
             <label for="privee">
@@ -17,7 +18,7 @@
                 Private
             </label>
         </fieldset>
-        
+
         <?php affMessErr($msgPseudo); ?>
         <label for="pseudo">Username:<br>
             <input type="text" id="pseudo" name="pseudo" value="<?= htmlspecialchars($pseudo ?? '') ?>"><br><br>
@@ -57,7 +58,7 @@
         <button type="submit" class="bouton">Update</button>
     </form>
 
-    <button class="bouton" onclick="window.location.href='/profil/<?= $_SESSION['utilisateur']['pseudo']?>'">Go back</button>
+    <button class="bouton" onclick="window.location.href='/profil/<?= $_SESSION['utilisateur']['pseudo'] ?>'">Go back</button>
 </div>
 
 
