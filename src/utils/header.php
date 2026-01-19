@@ -23,7 +23,7 @@ error_reporting(E_ALL);
         <?php if (!empty($_SESSION['utilisateur'])) : ?>
             <div class="gauche">
                 <a href="/home" class="logo">
-                    <img src="/img/logoBeatFriends.svg" alt="logoBeatFriends" height="45" width="45">
+                    <img src="/img/logoBeatFriends.svg" alt="logoBeatFriends" height="45" width="45" class="logo">
                     <h1>BeatFriends</h1>
                 </a>
             </div>
@@ -35,7 +35,7 @@ error_reporting(E_ALL);
         <?php else : ?>
             <div class="gauche">
                 <a href="/" class="logo">
-                    <img src="/img/logoBeatFriends.svg" alt="logoBeatFriends" height="45" width="45">
+                    <img src="/img/logoBeatFriends.svg" alt="logoBeatFriends" height="45" width="45" class="logo">
                     <h1>BeatFriends</h1>
                 </a>
             </div>

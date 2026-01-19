@@ -149,8 +149,7 @@ class Publication
             LEFT JOIN LikePublication l ON p.id_publication = l.id_publication
             LEFT JOIN Commentaire c ON p.id_publication = c.id_publication
             GROUP BY p.id_publication, p.contenu, p.date_publication, p.lien, u.pseudo
-            ORDER BY p.date_publication ASC; ";
-            
+            ORDER BY p.date_publication DESC; ";
             $stmt = $connexion->prepare($sql);
             $stmt->execute();
             $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -182,7 +181,7 @@ class Publication
     JOIN Utilisateur u 
         ON p.id_utilisateur = u.id_utilisateur
     WHERE u.pseudo = ?
-    ORDER BY p.date_publication ASC";
+    ORDER BY p.date_publication DESC";
             $stmt = $connexion->prepare($sql);
             $stmt->execute([$id]);
             $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);
