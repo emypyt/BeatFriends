@@ -23,10 +23,15 @@
         <?php if (!empty($publications)): ?>
             <?php foreach ($publications as $publication): ?>
                 <article class="posts" id="<?= $publication['id_publication'] ?>">
-                    <a href="">
-                        <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
-                        <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
-                        <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
+                   
+                    <a href=""> 
+                        <img src="/img/<?= htmlspecialchars($publication['pseudo']) ?>" alt="profile picture" class="photoProfilPublication">
+                        <div>
+                            <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
+                            <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
+                            <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
+                        </div>
+                        
                         <a href= <?= htmlspecialchars($publication['lien'] ?? '')?>>Link</a>
                     
                     <?php if($publication['like']){

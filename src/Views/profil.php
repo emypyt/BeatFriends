@@ -4,6 +4,9 @@
 </script>
 <script src="/utils/wsConnection.js"></script>
 <?= $script ?>
+<script src="/utils/afficherLienPublication.js" defer></script>
+<script src="/utils/commenter.js" defer></script>
+<script src="/utils/liker.js" defer></script>
 
 <div class="profil">
 
@@ -19,7 +22,7 @@
 
         <div class="infosUtilisateur">
             <div class="utilisateur">
-                <img src="" alt="profile picture" id="photoProfil">
+                <img src="/img/<?= $utilisateur->getPseudo() ?>" alt="profile picture" id="photoProfil">
                 <div class="texteProfil">
                     <h1 id="prenomUtilisateur"><?= $utilisateur->getPrenom() . " " . $utilisateur->getNom() ?></h1>
                     <h3 id="pseudoUtilisateur"><?= "@" . $utilisateur->getPseudo() ?></h3>
@@ -54,6 +57,7 @@
                             <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
                             <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
                             <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
+                            <a href=<?= htmlspecialchars($publication['lien'] ?? '')?>>Link</a>
                         </a>
 
                         <?php if ($publication['like']) {

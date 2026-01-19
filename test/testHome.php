@@ -3,6 +3,7 @@
 <script src="../utils/wsConnection.js"></script>
 <script src="/utils/liker.js" defer></script>
 <script src="/utils/commenter.js" defer></script>
+<script src="/utils/afficherLienPublication.js" defer></script>
 
 
 <div class="home">

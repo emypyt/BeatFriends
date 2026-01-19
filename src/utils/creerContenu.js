@@ -35,7 +35,7 @@ function afficherRes(results) {
     if (!resultsDiv) {
         resultsDiv = document.createElement('div');
         resultsDiv.className = 'search-results';
-        input.parentNode.parentNode.appendChild(resultsDiv); // append to fieldset
+        input.parentNode.parentNode.appendChild(resultsDiv); 
     }
     resultsDiv.innerHTML = '';
     results.forEach(result => {
