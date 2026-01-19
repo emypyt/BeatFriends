@@ -3,7 +3,7 @@
     <h1>Why join BeatFriends</br>community?</h1>
 
     <div class="centre">
-        <img src="./img/vinyleBeatFriends.png" alt="vinyleBeatFriends" height="200" width="200">
+        <img src="./img/vinyleBeatFriends2.png" alt="vinyleBeatFriends" class="rotate-vinyle" height="200" width="200">
 
         <div class="atouts">
             <ul>

@@ -2,6 +2,7 @@
 $routes = [
     '/' => ['HomeController', 'index'],
     '/home' => ['HomeController', 'home'],
+    '/discover' => ['HomeController', 'discover'],
     '/copyrights' => ['HomeController', 'copyrights'],
     '/privacy' => ['HomeController', 'privacy'],
     '/contact' => ['HomeController', 'contact'],
@@ -21,7 +22,9 @@ $routes = [
     '/creerNotif/([a-z]+)/(.+)' => ['NotificationController', 'creerNotification'],
     '/getNotif/(.*)' => ['NotificationController', 'getNotifications'],
     '/commenter/([0-9]+)' => ['CommentaireController', 'commenterPublication'],
+    '/nbCommentaires/([0-9]+)' => ['CommentaireController', 'recupererNbCommentairesPublication'],
     '/getCommentaires/([0-9]+)' => ['CommentaireController', 'recupererCommentairesPublication'],
-    '/callDeezerAPI/(.*)' => ['RechercheController', 'callDeezerAPI']
+    '/callDeezerAPI/(.*)' => ['RechercheController', 'callDeezerAPI'], 
+    '/deconnexion' => ['UtilisateurController', 'deconnexion']
 ];
 ?>

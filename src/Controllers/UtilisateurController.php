@@ -116,10 +116,6 @@ class UtilisateurController{
             exit();
         }
 
-
-        if ($updated==true){
-            echo '<p style="color: green;">Your profile has been updated successfully!</p>' ;
-        }
         $erreur = false ;
         $pseudo = $_SESSION['utilisateur']['pseudo'] ?? null;
         $msgPseudo = null;
@@ -229,9 +225,10 @@ class UtilisateurController{
 
 
         }
-        var_dump($erreur);
+        //var_dump($erreur);
         if($erreur == false){
-            header('Location: /editProfil/1');
+            $_SESSION['update'] = "Your profile has been updated successfully!";
+            header('Location: /profil/' . $_SESSION['utilisateur']['pseudo']);
             exit();
         }
 
@@ -253,8 +250,11 @@ class UtilisateurController{
         $nbFollowing = Utilisateur::getNbFollowing($pseudo, $this->connexion) ;
         $script = " <script src='/utils/sabonner.js' defer></script>" ;
         $statut = utilisateur::getStatut($_SESSION['utilisateur']['pseudo'],$pseudo, $this->connexion) ;
+        $button2 = "";
         if ($pseudo == $_SESSION['utilisateur']['pseudo']) {
             $button = "<a href='/editProfil/0' class='bouton' id='btEditProfil'>Edit profile</a>";
+            $button2 = "<a href='/deconnexion' class='bouton deconnexion' id='deconnexion'>log out</a>";
+
         } elseif (empty($statut)) {
             $statutInverse = Utilisateur::getStatut($pseudo, $_SESSION['utilisateur']['pseudo'],$this->connexion) ;
             if($statutInverse=="ami"){
@@ -307,6 +307,13 @@ class UtilisateurController{
         echo  $res ;
 
     }
+
+    public function deconnexion(){
+        session_destroy();
+        header('Location: /');
+        exit();
+    }
+
 
 
 
