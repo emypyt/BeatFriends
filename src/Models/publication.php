@@ -144,7 +144,7 @@ Class Publication
         try {
             $sql = "SELECT p.contenu, p.id_publication, p.date_publication, p.lien, COALESCE(u.pseudo, 'unknown') AS pseudo
                     FROM Publication p join Utilisateur u on (p.id_utilisateur = u.id_utilisateur) 
-                    ORDER BY p.date_publication ASC";
+                    ORDER BY p.date_publication DESC";
             $stmt = $connexion->prepare($sql);
             $stmt->execute();
             $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -176,7 +176,7 @@ Class Publication
     JOIN Utilisateur u 
         ON p.id_utilisateur = u.id_utilisateur
     WHERE u.pseudo = ?
-    ORDER BY p.date_publication ASC";
+    ORDER BY p.date_publication DESC";
             $stmt = $connexion->prepare($sql);
             $stmt->execute([$id]);
             $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);

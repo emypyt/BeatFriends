@@ -7,7 +7,7 @@
     <form method="POST" enctype="multipart/form-data">
         <label>
             <img src="<?= htmlspecialchars($photoProfil ?? '') ?>" alt="profile picture" id="photoProfilPreview">
-            <input type="file" id="photoUpload" name="photoUpload" accept="image/*">
+            <input type="file" id="photoUpload" name="photoProfil" accept="image/*">
             Change profile picture
         </label>
 

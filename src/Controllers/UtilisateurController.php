@@ -56,6 +56,8 @@ class UtilisateurController{
 
         if(!empty($_POST)){
 
+
+
             //Vérification du nom
             $msgNom = Utilisateur::verifierNom($_POST['nom']) ;
 
@@ -90,6 +92,41 @@ class UtilisateurController{
         exit();
     }
 
+    private function moveProfilImage(){
+                if(!empty($_FILES['photoProfil']) && $_FILES['photoProfil']['error'] == UPLOAD_ERR_OK){
+                    $tmpName = $_FILES['photoProfil']['tmp_name'];
+                    $allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+                    $fileType = mime_content_type($tmpName);
+                    if (!in_array($fileType, $allowedTypes)) {
+                        die("Format d'image non autorisé.");
+                    }
+
+                    if ($_FILES['photoProfil']['size'] > 5 * 1024 * 1024) {
+                        die("Image trop volumineuse.");
+                    }
+
+                    $extension = pathinfo($_FILES['photoProfil']['name'], PATHINFO_EXTENSION);
+                    $safePseudo = preg_replace('/[^a-zA-Z0-9_-]/', '_', $_SESSION['utilisateur']['pseudo']);
+
+                    $destination = $_SERVER['DOCUMENT_ROOT'] . "/img/" . $safePseudo . "." . $extension;
+
+                    $imgDir = $_SERVER['DOCUMENT_ROOT'] . "/img/";
+                    if (!is_dir($imgDir)) {
+                        die("Le répertoire img n'existe pas: " . $imgDir);
+                    }
+                    if (!is_writable($imgDir)) {
+                        die("Le répertoire img n'est pas accessible en écriture: " . $imgDir);
+                    }
+
+                    if (!move_uploaded_file($tmpName, $destination)) {
+                        die("Erreur lors de l'upload de " . $tmpName . " vers " . $destination);
+                    }
+                    Utilisateur::updatePhotoProfil($this->connexion, $_SESSION['utilisateur']['pseudo'], $safePseudo . "." . $extension );
+
+
+             }
+    }
+
     public function creerMDP(){
         $msgMDP = null ;
         if(!empty($_POST)){
@@ -102,6 +139,7 @@ class UtilisateurController{
                 Utilisateur::enregistrerBDD($_SESSION['utilisateur']['nom'],
                         $_SESSION['utilisateur']['coordonnees'], $mdp,
                          $_SESSION['utilisateur']['dateNaiss'], $_SESSION['utilisateur']['typeCoor'], $_SESSION['utilisateur']['pseudo'],$this->connexion);
+                        $this->moveProfilImage() ;
                 header("Location: /editProfil/0");
                 exit();
             }
@@ -141,41 +179,7 @@ class UtilisateurController{
         $msgMDP = null;
 
     if(!empty($_POST)){
-        if(!empty($_FILES['photoUpload']) && $_FILES['photoUpload']['error'] == UPLOAD_ERR_OK){
-
-            $tmpName = $_FILES['photoUpload']['tmp_name'];
-
-            $allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-            $fileType = mime_content_type($tmpName);
-
-            if (!in_array($fileType, $allowedTypes)) {
-                die("Format d'image non autorisé.");
-            }
-
-            if ($_FILES['photoUpload']['size'] > 5 * 1024 * 1024) {
-                die("Image trop volumineuse.");
-            }
-
-            $extension = pathinfo($_FILES['photoUpload']['name'], PATHINFO_EXTENSION);
-            $safePseudo = preg_replace('/[^a-zA-Z0-9_-]/', '_', $pseudo);
-
-            $destination = $_SERVER['DOCUMENT_ROOT'] . "/img/" . $safePseudo . "." . $extension;
-
-            // Debug: check if directory exists
-            $imgDir = $_SERVER['DOCUMENT_ROOT'] . "/img/";
-            if (!is_dir($imgDir)) {
-                die("Le répertoire img n'existe pas: " . $imgDir);
-            }
-            if (!is_writable($imgDir)) {
-                die("Le répertoire img n'est pas accessible en écriture: " . $imgDir);
-            }
-
-            if (!move_uploaded_file($tmpName, $destination)) {
-                die("Erreur lors de l'upload de " . $tmpName . " vers " . $destination);
-            }
-
-            Utilisateur::updatePhotoProfil($this->connexion, $pseudo, $safePseudo . "." . $extension);
-        }
+        $this->moveProfilImage() ;
         if(!empty($_POST['privacy'])){
             $typeCompte = $_POST['privacy']=="privee" ? 1 : 0 ;
             Utilisateur::updateTypeCompte($pseudo, $typeCompte, $this->connexion);
@@ -287,7 +291,7 @@ class UtilisateurController{
         $statut = utilisateur::getStatut($_SESSION['utilisateur']['pseudo'],$pseudo, $this->connexion) ;
         $button2 = "";
         if ($pseudo == $_SESSION['utilisateur']['pseudo']) {
-            $button = "<a href='/editProfil/0' class='bouton' id='btEditProfil'>Edit profile</a>";
+            $button = "<a href='/editProfil/0' class='bouton' id='btEditProfil'>Edit account</a>";
             $button2 = "<a href='/deconnexion' class='bouton deconnexion' id='deconnexion'>log out</a>";
 
         } elseif (empty($statut)) {

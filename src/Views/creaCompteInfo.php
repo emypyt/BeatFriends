@@ -5,7 +5,11 @@
 <div class="createAccount">
     <h1>Create your account</h1>
 
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
+        <label>
+            Profile picture
+            <input type="file" name="photoProfil" accept="image/*">
+        </label>
         <label>
             Name
             <input type="text" name="nom" required  value ="<?= htmlspecialchars($_POST['nom'] ?? "") ?>">
