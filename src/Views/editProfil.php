@@ -4,7 +4,13 @@
 
     <h1>Edit my profile</h1>
 
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
+        <label>
+            <img src="<?= htmlspecialchars($photoProfil ?? '') ?>" alt="profile picture" id="photoProfilPreview">
+            <input type="file" id="photoUpload" name="photoUpload" accept="image/*">
+            Change profile picture
+        </label>
+
         <fieldset>
             <legend>
                 Security and privacy

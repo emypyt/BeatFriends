@@ -30,7 +30,7 @@ function afficherLienPublication(article, resultat) {
     else if (resultat.type === "album" || resultat.type === "artist") {
         const voirPlus = document.createElement('button');
         voirPlus.textContent = 'See more';
-        voirPlus.classList = "voirPlus";
+        voirPlus.classList = "voirPlus bouton";
         voirPlus.addEventListener('click', (async () => {
             await printTrackList(resultat.type, resultat.id, divText);
         }));
