@@ -106,6 +106,7 @@ function paintResultatRec(tabRes, type){
         });
 
     }
+    divRes.style.display = "block" ;
 }
 const rechercher = async function (event){
     divRes.innerHTML = "";
@@ -124,3 +125,31 @@ const rechercher = async function (event){
 for(let element of buttons){
     element.addEventListener('click', rechercher) ;
 };
+
+// Clear input when cross icon is clicked
+const clearIcon = document.querySelector('.fa-xmark');
+const searchInput = document.querySelector('.icone-annuler input[type="text"]');
+
+function toggleClearIcon() {
+    if (searchInput && searchInput.value.trim() !== '') {
+        clearIcon.style.display = 'block';
+    } else {
+        clearIcon.style.display = 'none';
+    }
+}
+
+if (clearIcon && searchInput) {
+    clearIcon.addEventListener('click', function() {
+        searchInput.value = '';
+        searchInput.focus();
+        divRes.innerHTML = '';
+        divRes.style.display = 'none';  
+        toggleClearIcon();
+    });
+
+    searchInput.addEventListener('input', toggleClearIcon);
+    searchInput.addEventListener('focus', toggleClearIcon);
+    searchInput.addEventListener('blur', function() {
+        setTimeout(() => toggleClearIcon(), 100); // delay to allow click on icon
+    });
+}

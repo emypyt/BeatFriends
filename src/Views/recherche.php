@@ -1,9 +1,11 @@
 <div class="recherche">
     <script src="../utils/recherche.js" defer></script>
     <div class="search-bar">
+        <div class="icone-annuler">
         <input name="recherche" type="text" placeholder="Search"
             value="<?= htmlspecialchars($recherche ?? '') ?>">
-
+        <i class="fa-solid fa-xmark"></i>
+        </div>
         <div class="menu-boutons">
             <button value="Artists" class="bouton">Artists</button>
             <button value="Songs" class="bouton">Songs</button>
