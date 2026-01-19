@@ -20,7 +20,7 @@ const commenter = (evt) => { //pas besoin de async car on manipule juste le dom,
 
     //récupération des éléments 
     const btCommenter = evt.currentTarget;
-    const publication = btCommenter.parentElement;
+    const publication = btCommenter.closest(".posts");
     const id = publication.id;
 
     //toggle de la partie commentaires

@@ -2,7 +2,7 @@
 
 require_once("./Models/Like.php");
 require_once("./Models/Utilisateur.php");
-Class Publication
+class Publication
 {
     private $id;
     private $contenu;
@@ -88,7 +88,7 @@ Class Publication
     }
 
     public static function verifierImage($image)
-    { 
+    {
         if ($image['error'] === UPLOAD_ERR_NO_FILE) {
             return null;
         }
@@ -142,9 +142,14 @@ Class Publication
     public static function getPublications($connexion)
     {
         try {
-            $sql = "SELECT p.contenu, p.id_publication, p.date_publication, p.lien, COALESCE(u.pseudo, 'unknown') AS pseudo
-                    FROM Publication p join Utilisateur u on (p.id_utilisateur = u.id_utilisateur) 
-                    ORDER BY p.date_publication DESC";
+            $sql = "SELECT p.id_publication, p.contenu, p.date_publication, p.lien, COALESCE(u.pseudo, 'unknown') AS pseudo,
+                COUNT(DISTINCT l.id_like) AS nbLike, COUNT(DISTINCT c.id_commentaire) AS nbCommentaire
+            FROM Publication p
+            JOIN Utilisateur u ON p.id_utilisateur = u.id_utilisateur
+            LEFT JOIN LikePublication l ON p.id_publication = l.id_publication
+            LEFT JOIN Commentaire c ON p.id_publication = c.id_publication
+            GROUP BY p.id_publication, p.contenu, p.date_publication, p.lien, u.pseudo
+            ORDER BY p.date_publication DESC; ";
             $stmt = $connexion->prepare($sql);
             $stmt->execute();
             $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -154,8 +159,7 @@ Class Publication
                     $publication['id_publication'],
                     Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $connexion)
                 );
-            }            
-            
+            }
         } catch (PDOException $e) {
             echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
             $publications = [];
@@ -163,7 +167,8 @@ Class Publication
         return $publications;
     }
 
-    public static function getUserPublications($id, $connexion){
+    public static function getUserPublications($id, $connexion)
+    {
         try {
             $sql = "   
         SELECT 
@@ -187,18 +192,17 @@ Class Publication
                     Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $connexion)
                 );
             }
-
         } catch (PDOException $e) {
             echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
             $publications = [];
         }
         return $publications;
     }
-    public static function getProprietaire($connexion, $idPublication){
+    public static function getProprietaire($connexion, $idPublication)
+    {
         $stmt = $connexion->prepare("SELECT id_utilisateur from Publication where id_publication = :idPublication");
         $stmt->execute(['idPublication' => $idPublication]);
         $utilisateur = $stmt->fetch(PDO::FETCH_COLUMN);
         return $utilisateur;
     }
-
 }
