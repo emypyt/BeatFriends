@@ -114,6 +114,11 @@ img#photoProfil {
     flex-direction: column;
 }
 
+.posts .date {
+    width: 100%;
+    text-align: end;
+}
+
 .gauche {
     /*logo + titre*/
     display: flex;
@@ -150,6 +155,14 @@ h1 {
     padding-top: 10px;
     line-height: 1;
 
+}
+
+h4 {
+    font-family: Minecraftia;
+    color : white;
+    font-size: 15px;
+    padding-top: 10px;
+    padding-left: 20px;
 }
 
 .home h1 {
@@ -997,10 +1010,14 @@ textarea {
     display: flex;
 }
 
-.posts div div {
+.posts div div{
     display: flex;
     flex-direction: column;
     justify-content: center;
+}
+
+.posts div div.contenaire {
+    flex-direction: row;
 }
 
 
@@ -1093,8 +1110,10 @@ textarea {
 }
 
 
-.contenaire{
-    display: flex;
+.contenaire {
+    display: flex;          /* aligne les enfants horizontalement */
+    align-items: center;    /* centre verticalement le bouton et le compteur */
+    gap: 5px;               /* espace entre le bouton et le nombre */
 }
 
 .likeCommentaire{
@@ -1145,3 +1164,14 @@ span{
   justify-content: space-evenly;
   height: 100px;
 }
+
+button.like, button.btCommenter {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0;             /* enlève le padding par défaut */
+    display: flex;
+    align-items: center;    /* centre l’icône dans le bouton */
+}
+
