@@ -751,5 +751,56 @@ input, textarea{
     }
 }
 
+.search-results {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    max-height: 200px;
+    overflow-y: auto;
+    width: 100%;
+    z-index: 1000;
+}
+
+.search-results div {
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.search-results div:hover {
+    background: #f0f0f0;
+}
+
+.search-results img {
+    margin-right: 10px;
+}
+
+.search-results .text {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-fieldset {
+    position: relative;  
+}
+
+.posts img {
+    max-width: 100%;
+    height: auto;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+.posts  div {
+    margin: 10px;
+    display: flex;
+}
+
+.posts div .text{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
 
 

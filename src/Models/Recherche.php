@@ -50,10 +50,11 @@ public static function callAPI($url)
     if ($response === false) {
         return [];
     }
-
+    
     $data = json_decode($response, true);
+    
     if (!isset($data['data']) || !is_array($data['data'])) {
-        return [];
+        return $response;
     }
 
     return $data['data'];

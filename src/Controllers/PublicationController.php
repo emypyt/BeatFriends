@@ -41,6 +41,8 @@ class PublicationController
                     );
                 }
 
+                $id = Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $this->connexion);
+
                 $_SESSION['publication'] = [
                     'contenu' => trim($_POST['contenu']),
                     'utilisateur' => $id,

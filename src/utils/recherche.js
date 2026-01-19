@@ -53,67 +53,17 @@ function paintAPIRes(resultat){
 
     a.href = resultat.link;
     a.textContent = "Link";
-    switch (resultat.type){
-        case "artist" :
-            img.src = resultat.picture_small ? resultat.picture_small : "/img/pp1.png";
-            img.alt = `Photo of ${resultat.name}`;
-            h3.textContent = resultat.name;
-            fetch(`/callDeezerAPI/artist+${resultat.id}+top?limit=1`)
-                .then(res=>res.json())
-                .then(data => {
-                    console.log(data)
-                    data.forEach(track => {
-                        const divTrack = document.createElement("div") ;
-                        const titreTrack = document.createElement("h4") ;
-                        const audioTrack = document.createElement("audio") ;
-                        audioTrack.controls = true;
-                        audioTrack.src = track.preview;
-
-                        titreTrack.textContent = track.title;
-
-                        divTrack.appendChild(titreTrack);
-                        divTrack.appendChild(audioTrack);
-
-                        divListTrack.appendChild(divTrack);
-                    });
-                })
-            break ;
-        case "track" :
-            img.src = resultat.album.cover_small;
-            img.alt = `Photo of ${resultat.artist.name}`;
-            span.textContent = resultat.artist.name;
-            h3.textContent = resultat.title;
-            audio.controls = true ;
-            audio.src = resultat.preview;
-            break;
-        case "album" :
-            img.src = resultat.cover_small;
-            img.alt = `Photo of ${resultat.artist.name}`;
-            span.textContent = resultat.artist.name;
-            h3.textContent = resultat.title
-            fetch(`/callDeezerAPI/album+${resultat.id}+tracks`)
-                .then(res=>res.json())
-                .then(data => {
-                    console.log(data)
-                    data.forEach(track => {
-                        const divTrack = document.createElement("div") ;
-                        const titreTrack = document.createElement("h4") ;
-                        const audioTrack = document.createElement("audio") ;
-                        audioTrack.controls = true;
-                        audioTrack.src = track.preview;
-
-                        titreTrack.textContent = track.title;
-
-                        divTrack.appendChild(titreTrack);
-                        divTrack.appendChild(audioTrack);
-
-                        divListTrack.appendChild(divTrack);
-                    });
-                })
-            break;
-        default:
-            break;
+    img.src = resultat.picture_small || resultat.cover_small || resultat.album?.cover_small || '';
+    img.style.width = '100px';
+    img.style.height = '100px';
+    img.style.objectFit = 'cover';
+    img.alt = `Image for ${resultat.title || resultat.name}`;   
+    h3.textContent = resultat.title || resultat.name ;
+    if(resultat.type==="track" || resultat.type==="album"){
+        span.textContent = `by ${resultat.artist.name}`;
     }
+    audio.controls = true ;
+    audio.src = resultat.preview?resultat.preview : '' ;
 
     article.appendChild(img);
     article.appendChild(h3);
@@ -122,6 +72,7 @@ function paintAPIRes(resultat){
     article.appendChild(audio) ;
     if(resultat.type!=="track"){
         article.appendChild(buttonListTrack);
+        buttonListTrack.addEventListener('click', async ()=>printTrackList(resultat.type, resultat.id, article));
     }
 
     article.appendChild(divListTrack);

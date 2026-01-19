@@ -18,18 +18,18 @@
             <legend>Type of content</legend>
             <label>
                 Artist
-                <input type="radio">
+                <input type="radio" name="type" value="Artists">
             </label>
             <label>
                 Album
-                <input type="radio">
+                <input type="radio" name="type" value="Albums">
             </label>
             <label>
                 Track
-                <input type="radio">
+                <input type="radio" name="type" value="Songs">
             </label>
         </fieldset>
-        <fieldset>
+        <fieldset class="search-fieldset">
             <legend>
                 Search your content
             </legend>
@@ -42,11 +42,12 @@
         <label>Content
             <textarea name="contenu" rows="5"></textarea>
         </label>
+
         <button type="submit" class="bouton">Share</button>
     </form>
 </div>
 
-
+<script src="/utils/creerContenu.js"></script>
 
 <?php require_once('utils/footer.php') ?>
 

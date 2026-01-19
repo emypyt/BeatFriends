@@ -3,6 +3,7 @@
 <script src="../utils/wsConnection.js"></script>
 <script src="/utils/liker.js" defer></script>
 <script src="/utils/commenter.js" defer></script>
+<script src="/utils/afficherLienPublication.js" defer></script>
 
 
 <div class="home">
@@ -26,8 +27,7 @@
                         <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
                         <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
                         <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
-                        <a href=<?= htmlspecialchars($publication['lien'] ?? '')?>>Link</a>
-                    </a>
+                        <a href= <?= htmlspecialchars($publication['lien'] ?? '')?>>Link</a>
                     
                     <?php if($publication['like']){
                         echo "<button class='like'><i class='fa-solid fa-heart'></i></button>" ;
