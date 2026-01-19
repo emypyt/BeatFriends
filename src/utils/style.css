@@ -1005,3 +1005,12 @@ textarea {
         transform: rotate(360deg);
     }
 }
+
+
+.contenaire{
+    display: flex;
+}
+
+.likeCommentaire{
+    display : flex;
+}
