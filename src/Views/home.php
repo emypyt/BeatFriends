@@ -24,7 +24,7 @@
             <?php foreach ($publications as $publication): ?>
                 <article class="posts" id="<?= $publication['id_publication'] ?>">
                    
-                    <a href=""> 
+                    <a href="/profil/<?= htmlspecialchars($publication['pseudo']) ?>"> 
                         <img src="/img/<?= htmlspecialchars($publication['pseudo']) ?>" alt="profile picture" class="photoProfilPublication">
                         <div>
                             <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
