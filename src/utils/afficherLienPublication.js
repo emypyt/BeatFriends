@@ -4,11 +4,12 @@ function afficherLienPublication(article, resultat) {
     const divResLien = document.createElement('div');
     divResLien.className = 'resultat-lien-publication';
     const img = document.createElement('img');
-    img.src = resultat.cover_small || resultat.picture_small || resultat.album?.cover_small || '';
+    img.src = resultat.cover_medium || resultat.picture_medium || resultat.album?.cover_medium || '';
     img.alt = `Image for ${resultat.title || resultat.name}`;
-    img.style.width = '100px';
-    img.style.height = '100px';
+    img.style.width = '25%';
+    img.style.height = '50%';
     img.style.objectFit = 'cover';
+    img.style.borderRadius = '100px';
     divResLien.appendChild(img);
 
     const divText = document.createElement('div');

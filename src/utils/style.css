@@ -103,6 +103,8 @@ img#photoProfil {
     object-fit: cover;
 }
 
+
+
 .posts a:first-child {
     display: flex;
     align-items: center;
@@ -1175,3 +1177,9 @@ button.like, button.btCommenter {
     align-items: center;    /* centre l’icône dans le bouton */
 }
 
+.resultat-lien-publication img {
+    width: 50%;
+    height: 50%;
+    border-radius: 150px;
+    object-fit: cover;
+}
