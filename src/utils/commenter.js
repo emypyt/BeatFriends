@@ -1,5 +1,20 @@
 const commentairePosts = document.querySelectorAll(".btCommenter");
 
+async function chargerNbCommentaires(id, bouton){
+    try{
+        const reponse = await fetch(`/nbCommentaires/${parseInt(id)}`);
+        if(!reponse.ok) return;
+
+        const nb = await reponse.json();
+        const nbCommentaires = document.createElement("p");
+        nbCommentaires.textContent = nb;
+        bouton.parentElement.appendChild(nbCommentaires)
+
+    } catch(e){
+        console.error("Erreur réseau", e);
+    }
+}
+
 const commenter = (evt) => { //pas besoin de async car on manipule juste le dom, pas de await
     evt.preventDefault();
 
@@ -164,5 +179,9 @@ function afficherCommentaire(commentaire, zoneAffichageCommentaires){
 }
 
 commentairePosts.forEach(post => {
+    const publication = post.parentElement;
+    const id = publication.id;
+
+    chargerNbCommentaires(id, post);
     post.addEventListener('click', commenter);
 });
