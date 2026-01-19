@@ -24,6 +24,7 @@ $routes = [
     '/commenter/([0-9]+)' => ['CommentaireController', 'commenterPublication'],
     '/nbCommentaires/([0-9]+)' => ['CommentaireController', 'recupererNbCommentairesPublication'],
     '/getCommentaires/([0-9]+)' => ['CommentaireController', 'recupererCommentairesPublication'],
-    '/callDeezerAPI/(.*)' => ['RechercheController', 'callDeezerAPI']
+    '/callDeezerAPI/(.*)' => ['RechercheController', 'callDeezerAPI'], 
+    '/deconnexion' => ['UtilisateurController', 'deconnexion']
 ];
 ?>

@@ -250,8 +250,11 @@ class UtilisateurController{
         $nbFollowing = Utilisateur::getNbFollowing($pseudo, $this->connexion) ;
         $script = " <script src='/utils/sabonner.js' defer></script>" ;
         $statut = utilisateur::getStatut($_SESSION['utilisateur']['pseudo'],$pseudo, $this->connexion) ;
+        $button2 = "";
         if ($pseudo == $_SESSION['utilisateur']['pseudo']) {
             $button = "<a href='/editProfil/0' class='bouton' id='btEditProfil'>Edit profile</a>";
+            $button2 = "<a href='/deconnexion' class='bouton deconnexion' id='deconnexion'>log out</a>";
+
         } elseif (empty($statut)) {
             $statutInverse = Utilisateur::getStatut($pseudo, $_SESSION['utilisateur']['pseudo'],$this->connexion) ;
             if($statutInverse=="ami"){
@@ -304,6 +307,13 @@ class UtilisateurController{
         echo  $res ;
 
     }
+
+    public function deconnexion(){
+        session_destroy();
+        header('Location: /');
+        exit();
+    }
+
 
 
 

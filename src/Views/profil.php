@@ -4,7 +4,11 @@
 </script>
 <script src="/utils/wsConnection.js"></script>
 <?= $script ?>
+
 <div class="profil">
+
+    <?= $button2 ?>
+
 
     <?php if (!empty($_SESSION['update'])) : ?>
         <p style="color: green;">Your profile has been updated successfully!</p>
