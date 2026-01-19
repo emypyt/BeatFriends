@@ -26,16 +26,14 @@
             <?php foreach ($publications as $publication): ?>
                 <article class="posts" id="<?= $publication['id_publication'] ?>">
                    
-                    <div>
                         <a href="/profil/<?= htmlspecialchars($publication['pseudo']) ?>">
                             <img src="/img/<?= htmlspecialchars($publication['pseudo']) ?>" alt="profile picture" class="photoProfilPublication">
                             <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
+                            <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
                         </a>
-                        <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
-                       
-                    </div>
+                        
                      <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
-                    <a target="_blank" href=<?= htmlspecialchars($publication['lien'] ?? '') ?>>Link</a>
+                    <a class="lienPublicationDeezer" target="_blank" href=<?= htmlspecialchars($publication['lien'] ?? '') ?>>Link</a>
 
                     <div class="likeCommentaire">
                         <div class="contenaire">

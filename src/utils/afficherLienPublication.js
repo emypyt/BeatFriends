@@ -84,8 +84,8 @@ async function printTrackList(type, id, divText) {
     console.log(data);
     const divListTrack = document.createElement("div");
     divListTrack.classList.add("listTrack");
-    if (divText.querySelector(".listTrack")) {
-        divText.querySelector(".listTrack").remove();
+    if (divText.nextSibling && divText.nextSibling.classList && divText.nextSibling.classList.contains("listTrack") ) {
+        divText.nextSibling.remove();
         return;
     }
     data.forEach(track => {
@@ -102,5 +102,5 @@ async function printTrackList(type, id, divText) {
 
         divListTrack.appendChild(divTrack);
     });
-    divText.appendChild(divListTrack);
+    divText.parentNode.insertBefore(divListTrack, divText.nextSibling);
 }
