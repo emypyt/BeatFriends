@@ -9,7 +9,8 @@ function afficherLienPublication(article, resultat) {
     img.style.width = '20%';
     img.style.height = '50%';
     img.style.objectFit = 'cover';
-    img.style.borderRadius = '60px';
+    img.style.borderRadius = '30px';
+    img.style.marginRight = '50px';
     divResLien.appendChild(img);
 
     const divText = document.createElement('div');
@@ -47,11 +48,9 @@ function getResultatLienPublication(urlLien, callback) {
 
     const type = urlLien.split('/')[3];
     const id = urlLien.split('/')[4];
-    console.log(`/callDeezerAPI/${type + '+' + id}`);
     fetch(`/callDeezerAPI/${type + '+' + id}`)
         .then(response => response.json())
         .then(data => {
-            console.log('Resultat lien publication:', data);
             callback(data);
         })
         .catch(error => console.error('Error:', error));

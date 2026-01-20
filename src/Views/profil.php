@@ -48,34 +48,49 @@
         <div class="musiqueEpinglee">
         </div>
 
-        <div class="publicationsProfil">
-            <h3>Latest posts</h3>
-            <?php if (!empty($publications)): ?>
-                <?php foreach ($publications as $publication): ?>
-                    <article class="posts" id=<?= $publication['id_publication'] ?>>
-                        <a href="">
+        <div class="PublicationProfil">
+        <h3>Latest Posts</h3>
+        <?php if (!empty($publications)): ?>
+            <?php foreach ($publications as $publication): ?>
+                <article class="posts" id="<?= $publication['id_publication'] ?>">
+
+
+                    <div>
+                        <a href="/profil/<?= htmlspecialchars($publication['pseudo']) ?>">
+                            <img src="/img/<?= htmlspecialchars($publication['pseudo']) ?>" alt="profile picture" class="photoProfilPublication">
                             <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
-                            <p><?php echo htmlspecialchars($publication['date_publication']); ?></p>
-                            <p><?php echo htmlspecialchars($publication['contenu']); ?></p>
-                            <a href=<?= htmlspecialchars($publication['lien'] ?? '')?>>Link</a>
                         </a>
+                    </div>
 
-                        <?php if ($publication['like']) {
-                            echo "<button class='like'><i class='fa-solid fa-heart'></i></button>";
-                        } else {
-                            echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
-                        }
-
-                        ?>
-                        <button class='btCommenter'><i class='fa-regular fa-comment'></i></button>
+                    <h4><?php echo htmlspecialchars($publication['contenu']); ?></h4>
+                    <a class="lienPublicationDeezer" target="_blank" href=<?= htmlspecialchars($publication['lien'] ?? '') ?>>Link</a>
 
 
-                    </article>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p>No posts available.</p>
-            <?php endif; ?>
-        </div>
+                    <div class="likeCommentaire">
+                        <div class="contenaire">
+                            <?php if ($publication['like']) {
+                                echo "<button class='like'><i class='fa-solid fa-heart'></i></button>";
+                            } else {
+                                echo "<button class='like'><i class='fa-regular fa-heart'></i></button>";
+                            }
+                            ?>
+                            <p><?php echo $publication['nbLike'] ?></p>
+                        </div>
+
+                        <div class="contenaire">
+                            <button class='btCommenter'><i class='fa-regular fa-comment'></i></button>
+                            <p><?php echo $publication['nbCommentaire'] ?></p>
+                        </div>
+                    </div>
+
+                    <p class='date'><?php echo htmlspecialchars($publication['date_publication']); ?></p>
+                </article>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No posts available.</p>
+        <?php endif; ?>
+
+    </div>
 </div>
 
 

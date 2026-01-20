@@ -8,14 +8,15 @@ window.socket.addEventListener('open', (event)=>{
 }) ;
 
 window.socket.addEventListener('message', (event)=>{
-    let data = JSON.parse(event.data) ;
-    console.log(data.content.includes(pseudoUtilisateur)) ;
+    let data = event.data ;
+    data = JSON.parse(data) ;
     if(data.type==="notif" && !data.content.includes(pseudoUtilisateur)){
         if(document.URL.includes("home")){
+            console.log(data) ;
             paintNotif(data) ;
         }
         else{
-            //TODO : changer le header pour voir qu'il y a eu des notificaitons dans la page home
+           document.querySelector("header div.droite a:nth-child(1)").style.backgroundColor = "rgb(39, 5, 202)" ;
         }
     }
 

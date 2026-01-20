@@ -8,7 +8,7 @@ function paintPeopleRes(resultat){
     article.classList.add("postRecherche");
 
     const img = document.createElement("img");
-    img.src = resultat.photo ? resultat.photo : "/img/pp1.png";
+    img.src = `/img/${resultat.pseudo}`;
     img.alt = `Photo of ${resultat.pseudo}`;
 
     const h3 = document.createElement("h3");
