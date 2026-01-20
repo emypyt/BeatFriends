@@ -1,23 +1,32 @@
 <?php require_once('utils/header.php'); ?>
 
 <div class="editProfil">
+
     <h1>Edit my profile</h1>
 
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
+        <label>
+            <img src="<?= htmlspecialchars($photoProfil ?? '') ?>" alt="profile picture" id="photoProfilPreview">
+            <div>
+            <p>Change profile picture</p>
+            <input type="file" id="photoUpload" name="photoProfil" accept="image/*">
+            </div>
+        </label>
+
         <fieldset>
             <legend>
                 Security and privacy
             </legend>
-            <label for="public">
+            <label for="public" class="radioLabel">
+                <input type="radio" name="privacy" id="public" value="public" <?= $isPrivee ? '' : 'checked' ?>>
                 Public
-                <input type="radio" name = "privacy" id="public" value="public">
             </label>
-            <label for="privee">
+            <label for="privee" class="radioLabel">
+                <input type="radio" name="privacy" id="privee" value="privee" <?= $isPrivee ? 'checked' : '' ?>>
                 Private
-                <input type="radio" name="privacy" id="privee" value="privee">
             </label>
         </fieldset>
-        
+
         <?php affMessErr($msgPseudo); ?>
         <label for="pseudo">Username:<br>
             <input type="text" id="pseudo" name="pseudo" value="<?= htmlspecialchars($pseudo ?? '') ?>"><br><br>
@@ -57,7 +66,7 @@
         <button type="submit" class="bouton">Update</button>
     </form>
 
-    <button class="bouton" onclick="window.location.href='/profil/<?= $_SESSION['utilisateur']['pseudo']?>'">Go back</button>
+    <button class="bouton" onclick="window.location.href='/profil/<?= $_SESSION['utilisateur']['pseudo'] ?>'">Go back</button>
 </div>
 
 

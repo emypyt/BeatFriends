@@ -1,0 +1,32 @@
+services:
+    app:
+        build: ./docker/apache
+        ports : 
+            - "80:80"
+        volumes:
+            - ./src:/var/www/html
+
+    
+    db: 
+        image: mysql:8.0
+        restart: always
+        environment:
+            MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+            MYSQL_USER: ${MYSQL_USER}
+            MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+            MYSQL_DATABASE: ${MYSQL_DATABASE}
+        volumes:
+            - db_data:/var/lib/mysql
+            - ./docker/mysql-init:/docker-entrypoint-initdb.d
+    ws:
+        build: 
+            context: ./
+            dockerfile: docker/websocket/Dockerfile
+        ports:
+            - 8080:8080
+        volumes:
+            - ./src/socket:/ws
+        depends_on:
+            - db
+volumes: 
+    db_data:

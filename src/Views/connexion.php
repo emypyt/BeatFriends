@@ -1,7 +1,7 @@
 
    <?php require_once 'utils/header.php'; ?>
    <div class="connexion">
-        <h1>Se connecter</h1>
+        <h1>Log in</h1>
 
         <form method="post">
             <label>

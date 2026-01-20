@@ -50,6 +50,21 @@ Class Commentaire
         return $commentaires;
     }
 
+    public static function getNbCommentairesAvecArticle($connexion, $idPublication){
+        try {
+            $sql = "SELECT COUNT(c.id_commentaire) AS nbCommentaires
+                        FROM Commentaire c
+                        WHERE c.id_publication = :idPublication";
+            $stmt = $connexion->prepare($sql);
+            $stmt->execute(['idPublication' => $idPublication]);
+            $resultat = $stmt->fetch(PDO::FETCH_ASSOC);
+            return (int) $resultat['nbCommentaires'];
+        } catch (PDOException $e) {
+            error_log("Error while fetching comment count: " . $e->getMessage());
+            return 0;
+        }
+    }
+
     public static function commenterPublication($connexion, $idPublication, $idUtilisateur, $contenuCommentaire){
         try{
             $sql = "INSERT INTO Commentaire(id_publication, id_utilisateur, contenu) VALUES(:idPublication, :idUtilisateur, :contenuCommentaire)";

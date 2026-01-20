@@ -2,6 +2,7 @@
 $routes = [
     '/' => ['HomeController', 'index'],
     '/home' => ['HomeController', 'home'],
+    '/discover' => ['HomeController', 'discover'],
     '/copyrights' => ['HomeController', 'copyrights'],
     '/privacy' => ['HomeController', 'privacy'],
     '/contact' => ['HomeController', 'contact'],
@@ -17,11 +18,14 @@ $routes = [
     '/desabonner/(.*)' => ['UtilisateurController', 'desabonner'],
     '/creerPublication' => ['PublicationController', 'creerPublication'],
     '/liker/([0-9]+)' => ['LikeController', 'toggleLike'],
-    '/recherche' => ['RechercheController', 'rechercher'],
-    '/liker/([0-9]+)' => ['LikeController', 'toggleLike'],
+    '/recherche/(.+)/([a-zA-Z]+)' => ['RechercheController', 'rechercher'],
     '/creerNotif/([a-z]+)/(.+)' => ['NotificationController', 'creerNotification'],
     '/getNotif/(.*)' => ['NotificationController', 'getNotifications'],
     '/commenter/([0-9]+)' => ['CommentaireController', 'commenterPublication'],
-    '/getCommentaires/([0-9]+)' => ['CommentaireController', 'recupererCommentairesPublication']
+    '/nbCommentaires/([0-9]+)' => ['CommentaireController', 'recupererNbCommentairesPublication'],
+    '/getCommentaires/([0-9]+)' => ['CommentaireController', 'recupererCommentairesPublication'],
+    '/callDeezerAPI/(.*)' => ['RechercheController', 'callDeezerAPI'], 
+    '/deconnexion' => ['UtilisateurController', 'deconnexion'],
+    '/img/(.*)' => ['UtilisateurController', 'getImage']
 ];
 ?>

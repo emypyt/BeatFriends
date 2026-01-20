@@ -1,11 +1,26 @@
 const commentairePosts = document.querySelectorAll(".btCommenter");
 
+async function chargerNbCommentaires(id, bouton){
+    try{
+        const reponse = await fetch(`/nbCommentaires/${parseInt(id)}`);
+        if(!reponse.ok) return;
+
+        const nb = await reponse.json();
+        const nbCommentaires = document.createElement("p");
+        nbCommentaires.textContent = nb;
+        bouton.parentElement.appendChild(nbCommentaires)
+
+    } catch(e){
+        console.error("Erreur réseau", e);
+    }
+}
+
 const commenter = (evt) => { //pas besoin de async car on manipule juste le dom, pas de await
     evt.preventDefault();
 
     //récupération des éléments 
     const btCommenter = evt.currentTarget;
-    const publication = btCommenter.parentElement;
+    const publication = btCommenter.closest(".posts");
     const id = publication.id;
 
     //toggle de la partie commentaires
@@ -59,6 +74,23 @@ const commenter = (evt) => { //pas besoin de async car on manipule juste le dom,
             if (!reponse.ok) {
                 console.error("Erreur serveur");
                 return;
+            }
+            else if(document.getElementById(id).querySelector("h3").textContent !== pseudoUtilisateur){
+                let notif = await fetch(`/creerNotif/commentaire/${id}`, {method : "POST"}) ;
+                if(!notif.ok){
+                    console.log("Erreur lors de l'envoie de la notif") ;
+                }
+                else{
+                    let data = {
+                        "id_notif" : (await notif.text()).trim(),
+                        "type" : "notif",
+                        "to" : document.getElementById(id).querySelector("h3").textContent ,
+                        "date_notification" : new Date().toLocaleString(),
+                        "content" : `${pseudoUtilisateur} commented your post`
+                    } ;
+                    console.log(data) ;
+                    window.socket.send(JSON.stringify(data)) ;
+                }
             }
             const resultat = (await reponse.text()).trim();
 
@@ -147,5 +179,9 @@ function afficherCommentaire(commentaire, zoneAffichageCommentaires){
 }
 
 commentairePosts.forEach(post => {
+    const publication = post.parentElement;
+    const id = publication.id;
+
+    chargerNbCommentaires(id, post);
     post.addEventListener('click', commenter);
 });

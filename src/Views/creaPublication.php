@@ -1,35 +1,53 @@
 <?php require_once('utils/header.php'); ?>
 
 
-<main class="bleu">
-    <div class="creaPub-container">
-        <h2>Create a publication</h2>
 
-        <?php
-        $erreurs = array_filter([$msgContenu, $msgLien, $msgImage]);
-        foreach ($erreurs as $erreur) {
-            affMessErr($erreur);
-        }
-        ?>
+<div class="creaPub">
+    <h1>Create a publication</h1>
+
+    <?php
+    $erreurs = array_filter([$msgContenu, $msgLien, $msgImage]);
+    foreach ($erreurs as $erreur) {
+        affMessErr($erreur);
+    }
+    ?>
 
 
-        <form action="" method="POST" enctype="multipart/form-data" class="creaPub-form">
-            <label>
-                <textarea name="contenu" rows="5"></textarea>
+    <form action="" method="POST" enctype="multipart/form-data" class="creaPub-form">
+        <fieldset>
+            <legend>Type of content</legend>
+            <label class="radioLabel">
+                Artist
+                <input type="radio" name="type" value="Artists">
             </label>
-
-            <label>Link:
-                <input type="text" name="lien" placeholder="https://...">
+            <label class="radioLabel">
+                Album
+                <input type="radio" name="type" value="Albums">
             </label>
-
-            <label>Picture:
-                <input type="file" name="photo" accept="image/*">
+            <label class="radioLabel">
+                Track
+                <input type="radio" name="type" value="Songs">
             </label>
+        </fieldset>
+        <fieldset class="search-fieldset">
+            <legend>
+                Search your content
+            </legend>
+            <label>Link
+                <input type="text" name="lien" placeholder="search">
+            </label>
+        </fieldset>
 
-            <button type="submit" class="bouton">Share</button>
-        </form>
-    </div>
-</main>
 
+        <label>Content
+            <textarea name="contenu" rows="5"></textarea>
+        </label>
+
+        <button type="submit" class="bouton">Share</button>
+    </form>
+</div>
+
+<script src="/utils/creerContenu.js"></script>
 
 <?php require_once('utils/footer.php') ?>
+

@@ -13,11 +13,11 @@ Class Notification{
         $idRequete  = "SELECT id_notif FROM Notification WHERE id_destinataire = ? and id_expediteur = ? and content = ? order by date_notification desc;";
         $stmt = $connexion->prepare($idRequete);
         $stmt->execute([$idDest,$idExpe,$contenu]);
-        return $stmt->fetch(PDO::FETCH_COLUMN); ;
+        return $stmt->fetch(PDO::FETCH_COLUMN); 
     }
 
     public static function getNotification($idDest, $connexion){
-        $stmt = $connexion->prepare("Select * from Notification where id_destinataire=?");
+        $stmt = $connexion->prepare("Select * from Notification where id_destinataire=? order by date_notification desc;");
         $stmt->execute([$idDest]);
         $notifications = $stmt->fetchAll(PDO::FETCH_ASSOC);
         return $notifications;

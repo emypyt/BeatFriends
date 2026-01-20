@@ -10,11 +10,8 @@ class RechercheController
         $this->connexion = $connexion;
     }
 
-    public function rechercher()
+    public function rechercher($recherche, $selected)
     {
-        $recherche = $_POST['recherche'] ?? null;
-        $selected = $_POST['selected'] ?? null;
-
         $resultats = [];
 
         if (!empty($recherche) && !empty($selected)) {
@@ -33,11 +30,29 @@ class RechercheController
                     break;
 
                 case 'People':
+                    
                     $resultats = Recherche::rechercherMembres($recherche, $this->connexion);
                     break;
             }
         }
+        if (!is_array($resultats)) {
+            $resultats = [];
+        }
+        echo json_encode(array_values($resultats)) ;
+    }
 
-        require './Views/recherche.php';
+    public function callDeezerAPI($recherche){
+        header("Content-Type: application/json");
+
+        $param = str_replace('+', '/', $recherche);
+        $url = "https://api.deezer.com/" . $param;
+
+        $res = Recherche::callAPI($url);
+        if(!is_array($res)){
+            echo $res ;
+            exit;
+        }
+        echo json_encode(array_values($res));
+        exit;
     }
 }
