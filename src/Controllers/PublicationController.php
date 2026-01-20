@@ -1,5 +1,5 @@
 <?php
-require_once("./Models/Publication.php");
+require_once("./Models/publication.php");
 require_once("./Models/Utilisateur.php");
 
 class PublicationController
