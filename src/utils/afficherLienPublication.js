@@ -27,6 +27,7 @@ function afficherLienPublication(article, resultat) {
         
     }
     if (resultat.type === "track") {
+        divInfo.classList.add("track");
         const audio = document.createElement('audio');
         audio.controls = true;
         audio.src = resultat.preview;

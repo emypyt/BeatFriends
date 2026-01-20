@@ -1305,3 +1305,7 @@ div.info{
   align-items: end;
   margin-bottom: 20px;
 }
+
+div.info.track{
+    align-items: center;
+}
