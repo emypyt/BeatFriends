@@ -82,7 +82,7 @@ img {
     margin-left: 8px;
 }
 
-img:not(.logo):not(.world-map) {
+img:not(.logo):not(.world-map):not(.rotate-vinyle) {
 
     width: 100px;
     height: 100px;
@@ -1196,7 +1196,6 @@ input[type="radio"] {
 
 .resultat-lien-publication {
     align-items: center;
-    border: solid 2px #ccd2db;
     border-radius: 40px;
 }
 
