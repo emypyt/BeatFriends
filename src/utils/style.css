@@ -324,7 +324,7 @@ label.radioLabel {
     border: solid white 2px;
 }
 
-.btSeeMore {
+.posts .btSeeMore {
     font-size: 25px;
     margin-top: 10px;
     margin-bottom: 10px;
