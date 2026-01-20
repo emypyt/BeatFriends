@@ -324,6 +324,13 @@ label.radioLabel {
     border: solid white 2px;
 }
 
+.btSeeMore {
+    font-size: 25px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 12px;
+}
+
 
 header .bouton {
     /*boutons du header*/
@@ -1185,7 +1192,7 @@ input[type="radio"] {
 }
 
 .listTrack div:hover {
-    background-color: #6877b9;
+    background-color: #456698;
 }
 
 .resultat-lien-publication {
@@ -1290,4 +1297,8 @@ div.partieCommentaires p:first-child {
 span.erreur{
     color: red;
     margin: 10px;
+}
+
+button.voirPlus{
+
 }
