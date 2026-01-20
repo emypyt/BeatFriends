@@ -13,8 +13,16 @@
         }
 
         public function home(){
-            $publications = Publication::getPublications($this->connexion);
-            require('./Views/home.php');
+            if(isset($_SESSION['utilisateur'])){
+                $publications = Publication::getPublications($this->connexion);
+                require('./Views/home.php');
+            }
+            else{
+                header("Location: /");
+            }
+
+
+
         }
 
         public function choixConnexion(){

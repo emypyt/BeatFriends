@@ -56,6 +56,8 @@ class UtilisateurController{
 
         if(!empty($_POST)){
 
+
+
             //Vérification du nom
             $msgNom = Utilisateur::verifierNom($_POST['nom']) ;
 
@@ -78,6 +80,18 @@ class UtilisateurController{
                     'dateNaiss' => $_POST['dateNaiss'],
                     'typeCoor' => filter_var($_POST['coordonnees'], FILTER_VALIDATE_EMAIL) ? 'email' : 'tel'
                 ];
+                if (!empty($_FILES['photoProfil']) && $_FILES['photoProfil']['error'] == UPLOAD_ERR_OK) {
+                    $tempPath = $_SERVER['DOCUMENT_ROOT'] . "/img/temp_" . session_id() . "_" . $_FILES['photoProfil']['name'];
+                    if (move_uploaded_file($_FILES['photoProfil']['tmp_name'], $tempPath)) {
+                        $_SESSION['photoProfilTmp'] = [
+                            'path' => $tempPath,
+                            'original_name' => $_FILES['photoProfil']['name'],
+                            'size' => $_FILES['photoProfil']['size']
+                        ];
+                    }
+                } else {
+                    $_SESSION['photoProfilTmp'] = null;
+                }
                 header("Location: /creerMDP") ;
                 exit() ;
             }
@@ -90,9 +104,61 @@ class UtilisateurController{
         exit();
     }
 
+    private function moveProfilImage(){
+        if (!empty($_SESSION['photoProfilTmp'])) {
+            $file = $_SESSION['photoProfilTmp'];
+            $tmpName = $file['path'];
+            $fileType = mime_content_type($tmpName);
+            if (!in_array($fileType, ['image/jpeg', 'image/png', 'image/webp'])) {
+                die("Format d'image non autorisé.");
+            }
+            if ($file['size'] > 5 * 1024 * 1024) {
+                die("Image trop volumineuse.");
+            }
+            $extension = pathinfo($file['original_name'], PATHINFO_EXTENSION);
+            $safePseudo = preg_replace('/[^a-zA-Z0-9_-]/', '_', $_SESSION['utilisateur']['pseudo']);
+            $destination = $_SERVER['DOCUMENT_ROOT'] . "/img/" . $safePseudo . "." . $extension;
+            $imgDir = $_SERVER['DOCUMENT_ROOT'] . "/img/";
+            if (!is_dir($imgDir)) {
+                die("Le répertoire img n'existe pas: " . $imgDir);
+            }
+            if (!is_writable($imgDir)) {
+                die("Le répertoire img n'est pas accessible en écriture: " . $imgDir);
+            }
+            if (!rename($tmpName, $destination)) {
+                die("Erreur lors du déplacement de " . $tmpName . " vers " . $destination);
+            }
+            Utilisateur::updatePhotoProfil($this->connexion, $_SESSION['utilisateur']['pseudo'], $safePseudo . "." . $extension);
+            unset($_SESSION['photoProfilTmp']);
+        } elseif (!empty($_FILES['photoProfil']) && $_FILES['photoProfil']['error'] == UPLOAD_ERR_OK) {
+            $file = $_FILES['photoProfil'];
+            $tmpName = $file['tmp_name'];
+            $fileType = mime_content_type($tmpName);
+            if (!in_array($fileType, ['image/jpeg', 'image/png', 'image/webp'])) {
+                die("Format d'image non autorisé.");
+            }
+            if ($file['size'] > 5 * 1024 * 1024) {
+                die("Image trop volumineuse.");
+            }
+            $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+            $safePseudo = preg_replace('/[^a-zA-Z0-9_-]/', '_', $_SESSION['utilisateur']['pseudo']);
+            $destination = $_SERVER['DOCUMENT_ROOT'] . "/img/" . $safePseudo . "." . $extension;
+            $imgDir = $_SERVER['DOCUMENT_ROOT'] . "/img/";
+            if (!is_dir($imgDir)) {
+                die("Le répertoire img n'existe pas: " . $imgDir);
+            }
+            if (!is_writable($imgDir)) {
+                die("Le répertoire img n'est pas accessible en écriture: " . $imgDir);
+            }
+            if (!move_uploaded_file($tmpName, $destination)) {
+                die("Erreur lors de l'upload de " . $tmpName . " vers " . $destination);
+            }
+            Utilisateur::updatePhotoProfil($this->connexion, $_SESSION['utilisateur']['pseudo'], $safePseudo . "." . $extension);
+        }
+    }
+
     public function creerMDP(){
         $msgMDP = null ;
-        var_dump($_SESSION['utilisateur']);
         if(!empty($_POST)){
 
             $msgMDP = Utilisateur::verifierMDP($_POST['mdp'], $_POST['confMDP']);
@@ -103,6 +169,7 @@ class UtilisateurController{
                 Utilisateur::enregistrerBDD($_SESSION['utilisateur']['nom'],
                         $_SESSION['utilisateur']['coordonnees'], $mdp,
                          $_SESSION['utilisateur']['dateNaiss'], $_SESSION['utilisateur']['typeCoor'], $_SESSION['utilisateur']['pseudo'],$this->connexion);
+                        $this->moveProfilImage() ;
                 header("Location: /editProfil/0");
                 exit();
             }
@@ -112,16 +179,11 @@ class UtilisateurController{
     }
 
     public function editProfil($updated){
-        var_dump($_SESSION['utilisateur']);
         if (empty($_SESSION['utilisateur'])) {
             header('Location: /login');
             exit();
         }
 
-
-        if ($updated==true){
-            echo '<p style="color: green;">Your profile has been updated successfully!</p>' ;
-        }
         $erreur = false ;
         $pseudo = $_SESSION['utilisateur']['pseudo'] ?? null;
         $msgPseudo = null;
@@ -134,10 +196,10 @@ class UtilisateurController{
             $telephone = $_SESSION['utilisateur']['coordonnees'] ?? null;
             $email = Utilisateur::getEmailAvecPseudo( $this->connexion, $_SESSION['utilisateur']['pseudo']);
         }
-
+        $photoProfil = '/img/' . Utilisateur::getPhotoProfil($pseudo, $this->connexion);
         $msgEmail = null;
 
-
+        $isPrivee = Utilisateur::isPrivee(Utilisateur::getId($pseudo, $this->connexion), $this->connexion);
         $msgTelephone = null;
         $nom = $_SESSION['utilisateur']['nom'] ?? null;
         $prenom = $_SESSION['utilisateur']['prenom'] ?? null ;
@@ -147,6 +209,11 @@ class UtilisateurController{
         $msgMDP = null;
 
     if(!empty($_POST)){
+        $this->moveProfilImage() ;
+        if(!empty($_POST['privacy'])){
+            $typeCompte = $_POST['privacy']=="privee" ? 1 : 0 ;
+            Utilisateur::updateTypeCompte($pseudo, $typeCompte, $this->connexion);
+        }
         if (!empty($_POST['pseudo'])) {
             $nouvPseudo = $_POST['pseudo'] ;
             $msgPseudo = Utilisateur::verifierPseudo($_POST['pseudo'], $this->connexion) ;
@@ -172,7 +239,7 @@ class UtilisateurController{
         }
 
         if(!empty($_POST['email'])){
-            if($_SESSION['utilisateur']['coordonnees'] != $_POST['email']){
+            if($email != $_POST['email']){
                 $nouvEmail = $_POST['email'] ;
                 $msgEmail = Utilisateur::verifierCoor($_POST['email'], $this->connexion) ;
                 if ($msgEmail == null) {
@@ -187,7 +254,7 @@ class UtilisateurController{
         }
 
         if(!empty($_POST['telephone'])){
-            if($_SESSION['utilisateur']['coordonnees'] != $_POST['telephone']){
+            if($telephone != $_POST['telephone']){
                 $nouvTelephone = $_POST['telephone'] ;
                 $msgTelephone = Utilisateur::verifierCoor($_POST['telephone'], $this->connexion) ;
                 if($msgTelephone == null){
@@ -227,8 +294,10 @@ class UtilisateurController{
 
 
         }
+        //var_dump($erreur);
         if($erreur == false){
-            header('Location: /editProfil/1');
+            $_SESSION['update'] = "Your profile has been updated successfully!";
+            header('Location: /profil/' . $_SESSION['utilisateur']['pseudo']);
             exit();
         }
 
@@ -245,13 +314,17 @@ class UtilisateurController{
         }
         $publications = Publication::getUserPublications($pseudo, $this->connexion);
         $utilisateur = Utilisateur::enregistrerUtilisateur($pseudo, "pseudo", $this->connexion);
+        $photo = Utilisateur::getPhotoProfil($pseudo, $this->connexion);
         $nbPost = Utilisateur::getNbPost($pseudo, $this->connexion) ;
         $nbFollowers = Utilisateur::getNbFollowers($pseudo, $this->connexion) ;
         $nbFollowing = Utilisateur::getNbFollowing($pseudo, $this->connexion) ;
         $script = " <script src='/utils/sabonner.js' defer></script>" ;
         $statut = utilisateur::getStatut($_SESSION['utilisateur']['pseudo'],$pseudo, $this->connexion) ;
+        $button2 = "";
         if ($pseudo == $_SESSION['utilisateur']['pseudo']) {
-            $button = "<a href='/editProfil/0' class='bouton'>Edit profil</a>";
+            $button = "<a href='/editProfil/0' class='bouton' id='btEditProfil'>Edit account</a>";
+            $button2 = "<a href='/deconnexion' class='bouton deconnexion' id='deconnexion'>log out</a>";
+
         } elseif (empty($statut)) {
             $statutInverse = Utilisateur::getStatut($pseudo, $_SESSION['utilisateur']['pseudo'],$this->connexion) ;
             if($statutInverse=="ami"){
@@ -262,10 +335,14 @@ class UtilisateurController{
             }
             else if(empty($statutInverse)){
                 $button = "<button id='sabonner' class='bouton'>Follow</button>";
+                if(Utilisateur::isPrivee(Utilisateur::getId($pseudo, $this->connexion), $this->connexion)){
+                    $publications = "";
+                }
             }
 
         } elseif ($statut == "en_attente") {
             $button = "<button class='bouton'>En attente</button>";
+            $publications =null ;
         } elseif($statut == "ami") {
             $button = "<button id='desabonner' class='bouton'>Unfollow</button>";
         }else{
@@ -301,6 +378,46 @@ class UtilisateurController{
 
     }
 
+    public function deconnexion(){
+        session_destroy();
+        header('Location: /');
+        exit();
+    }
+
+    public function getImage($pseudo){
+        $photo = Utilisateur::getPhotoProfil($pseudo, $this->connexion);
+        if($photo){
+            $filePath = $_SERVER['DOCUMENT_ROOT'] . '/img/' . $photo;
+            if (file_exists($filePath)) {
+                $fileInfo = pathinfo($filePath);
+                $extension = strtolower($fileInfo['extension']);
+                switch ($extension) {
+                    case 'jpg':
+                    case 'jpeg':
+                        header('Content-Type: image/jpeg');
+                        break;
+                    case 'png':
+                        header('Content-Type: image/png');
+                        break;
+                    case 'webp':
+                        header('Content-Type: image/webp');
+                        break;
+                    default:
+                        header('Content-Type: application/octet-stream');
+                }
+                readfile($filePath);
+                exit();
+            } else {
+                http_response_code(404);
+                echo "Image not found.";
+                exit();
+            }
+        } else {
+            http_response_code(404);
+            echo "Image not found.";
+            exit();
+        }   
+    }  
 
 
 }
