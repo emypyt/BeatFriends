@@ -1210,7 +1210,7 @@ span {
 }
 
 .resultat-lien-publication .text {
-    justify-content: space-evenly;
+    justify-content: center;
     height: 100px;
 }
 
@@ -1297,6 +1297,10 @@ span.erreur{
     margin: 10px;
 }
 
-button.voirPlus{
 
+
+div.info{
+  background-color: #063970;
+  align-items: end;
+  margin-bottom: 20px;
 }

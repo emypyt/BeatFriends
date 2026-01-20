@@ -16,6 +16,7 @@ function afficherLienPublication(article, resultat) {
     const divText = document.createElement('div');
     divText.className = 'text';
     const divInfo = document.createElement('div');
+    divInfo.className = 'info';
     const h3 = document.createElement('h3');
     h3.textContent = resultat.title || resultat.name;
     divInfo.appendChild(h3);
