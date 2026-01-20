@@ -23,7 +23,7 @@ function afficherLienPublication(article, resultat) {
         const span = document.createElement('span');
         span.textContent = `by ${resultat.artist.name}`;
         divInfo.appendChild(span);
-        divText.appendChild(divInfo);
+        
     }
     if (resultat.type === "track") {
         const audio = document.createElement('audio');
@@ -40,6 +40,7 @@ function afficherLienPublication(article, resultat) {
         }));
         divText.appendChild(voirPlus);
     }
+    divText.insertBefore(divInfo, divText.firstChild);
     divResLien.appendChild(divText);
 
 
