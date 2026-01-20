@@ -15,13 +15,15 @@ function afficherLienPublication(article, resultat) {
 
     const divText = document.createElement('div');
     divText.className = 'text';
+    const divInfo = document.createElement('div');
     const h3 = document.createElement('h3');
     h3.textContent = resultat.title || resultat.name;
-    divText.appendChild(h3);
+    divInfo.appendChild(h3);
     if (resultat.type === "track" || resultat.type === "album") {
         const span = document.createElement('span');
         span.textContent = `by ${resultat.artist.name}`;
-        divText.appendChild(span);
+        divInfo.appendChild(span);
+        divText.appendChild(divInfo);
     }
     if (resultat.type === "track") {
         const audio = document.createElement('audio');
