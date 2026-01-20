@@ -3,6 +3,7 @@ const button = document.querySelector("header div.droite").children[2];
 const id = new URL(button.href).pathname.split('/').filter(Boolean).pop();
 
 function paintNotif(notification){
+    console.log("Painting notif :", notification) ;
     let idNotif = "notif-"+notification.id_notif ;
     if(document.getElementById(idNotif)){
         return ;
@@ -17,10 +18,12 @@ function paintNotif(notification){
     divNotif.appendChild(date) ;
     divNotif.className = notification["vue"] ? "vue" : "new" ;
     divNotif.id = "notif-"+notification["id_notif"] ;
-    div.appendChild(divNotif) ;
-    while(div.children.length > 10){
-        div.removeChild(div.firstChild) ;
+    console.log(notification["type"]) ;
+    if(notification["type"]==="notif"){
+        div.insertBefore(divNotif, div.firstChild) ;
+        return ;
     }
+    div.appendChild(divNotif) ;
 }
 
 async function checkNotifs(){
@@ -28,7 +31,7 @@ async function checkNotifs(){
         const res = await fetch(`/getNotif/${id}`, { method: "POST" });
         const data = await res.json();
         data.forEach(notification => {
-            paintNotif(notification) ;
+            paintNotif(notification) ; 
         })
     } catch (e) {
         console.error("Erreur notifications :", e);

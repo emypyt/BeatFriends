@@ -176,11 +176,18 @@ class Publication
         p.id_publication,
         p.date_publication,
         p.lien,
-        COALESCE(u.pseudo, 'unknown') AS pseudo
+        COALESCE(u.pseudo, 'unknown') AS pseudo,
+        COUNT(DISTINCT l.id_like) AS nbLike,
+        COUNT(DISTINCT c.id_commentaire) AS nbCommentaire
     FROM Publication p
     JOIN Utilisateur u 
         ON p.id_utilisateur = u.id_utilisateur
-    WHERE u.pseudo = ?
+    LEFT JOIN LikePublication l 
+        ON p.id_publication = l.id_publication  
+    LEFT JOIN Commentaire c
+        ON p.id_publication = c.id_publication
+    GROUP BY p.id_publication, pseudo
+    Having u.pseudo = ?
     ORDER BY p.date_publication DESC";
             $stmt = $connexion->prepare($sql);
             $stmt->execute([$id]);

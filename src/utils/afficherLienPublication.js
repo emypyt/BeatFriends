@@ -4,11 +4,13 @@ function afficherLienPublication(article, resultat) {
     const divResLien = document.createElement('div');
     divResLien.className = 'resultat-lien-publication';
     const img = document.createElement('img');
-    img.src = resultat.cover_small || resultat.picture_small || resultat.album?.cover_small || '';
+    img.src = resultat.cover_medium || resultat.picture_medium || resultat.album?.cover_medium || '';
     img.alt = `Image for ${resultat.title || resultat.name}`;
-    img.style.width = '100px';
-    img.style.height = '100px';
+    img.style.width = '20%';
+    img.style.height = '50%';
     img.style.objectFit = 'cover';
+    img.style.borderRadius = '30px';
+    img.style.marginRight = '50px';
     divResLien.appendChild(img);
 
     const divText = document.createElement('div');
@@ -46,11 +48,9 @@ function getResultatLienPublication(urlLien, callback) {
 
     const type = urlLien.split('/')[3];
     const id = urlLien.split('/')[4];
-    console.log(`/callDeezerAPI/${type + '+' + id}`);
     fetch(`/callDeezerAPI/${type + '+' + id}`)
         .then(response => response.json())
         .then(data => {
-            console.log('Resultat lien publication:', data);
             callback(data);
         })
         .catch(error => console.error('Error:', error));
@@ -84,8 +84,8 @@ async function printTrackList(type, id, divText) {
     console.log(data);
     const divListTrack = document.createElement("div");
     divListTrack.classList.add("listTrack");
-    if (divText.querySelector(".listTrack")) {
-        divText.querySelector(".listTrack").remove();
+    if (divText.nextSibling && divText.nextSibling.classList && divText.nextSibling.classList.contains("listTrack") ) {
+        divText.nextSibling.remove();
         return;
     }
     data.forEach(track => {
@@ -102,5 +102,5 @@ async function printTrackList(type, id, divText) {
 
         divListTrack.appendChild(divTrack);
     });
-    divText.appendChild(divListTrack);
+    divText.parentNode.insertBefore(divListTrack, divText.nextSibling);
 }

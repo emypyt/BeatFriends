@@ -1,7 +1,7 @@
 <?php
 
     function affMessErr(?string $msg=null){
-        echo "<span>$msg</span>" ;
+        echo "<span class='erreur'>$msg</span>" ;
     }
 
 ?>

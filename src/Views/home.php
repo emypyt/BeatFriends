@@ -26,6 +26,7 @@
             <?php foreach ($publications as $publication): ?>
                 <article class="posts" id="<?= $publication['id_publication'] ?>">
 
+
                     <div>
                         <a href="/profil/<?= htmlspecialchars($publication['pseudo']) ?>">
                             <img src="/img/<?= htmlspecialchars($publication['pseudo']) ?>" alt="profile picture" class="photoProfilPublication">
@@ -34,7 +35,8 @@
                     </div>
 
                     <h4><?php echo htmlspecialchars($publication['contenu']); ?></h4>
-                    <a target="_blank" href=<?= htmlspecialchars($publication['lien'] ?? '') ?>>Link</a>
+                    <a class="lienPublicationDeezer" target="_blank" href=<?= htmlspecialchars($publication['lien'] ?? '') ?>>Link</a>
+
 
                     <div class="likeCommentaire">
                         <div class="contenaire">

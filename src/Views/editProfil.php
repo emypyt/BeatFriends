@@ -7,19 +7,21 @@
     <form method="POST" enctype="multipart/form-data">
         <label>
             <img src="<?= htmlspecialchars($photoProfil ?? '') ?>" alt="profile picture" id="photoProfilPreview">
+            <div>
+            <p>Change profile picture</p>
             <input type="file" id="photoUpload" name="photoProfil" accept="image/*">
-            Change profile picture
+            </div>
         </label>
 
         <fieldset>
             <legend>
                 Security and privacy
             </legend>
-            <label for="public">
+            <label for="public" class="radioLabel">
                 <input type="radio" name="privacy" id="public" value="public" <?= $isPrivee ? '' : 'checked' ?>>
                 Public
             </label>
-            <label for="privee">
+            <label for="privee" class="radioLabel">
                 <input type="radio" name="privacy" id="privee" value="privee" <?= $isPrivee ? 'checked' : '' ?>>
                 Private
             </label>

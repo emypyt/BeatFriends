@@ -44,11 +44,12 @@ footer {
     height: 70px;
 }
 
-header{
+header {
     position: sticky;
     top: 0;
     z-index: 100;
 }
+
 footer {
     padding-left: 20px;
     padding-right: 20px;
@@ -77,12 +78,12 @@ main {
     gap: 10px;
 }
 
-img{
-   margin-left: 8px; 
+img {
+    margin-left: 8px;
 }
 
-img:not(.logo) {
-    
+img:not(.logo):not(.world-map) {
+
     width: 100px;
     height: 100px;
     border-radius: 100px;
@@ -102,6 +103,8 @@ img#photoProfil {
     border-radius: 200px;
     object-fit: cover;
 }
+
+
 
 .posts a:first-child {
     display: flex;
@@ -159,7 +162,7 @@ h1 {
 
 h4 {
     font-family: Minecraftia;
-    color : white;
+    color: white;
     font-size: 15px;
     padding-top: 10px;
     padding-left: 20px;
@@ -251,6 +254,13 @@ label {
     line-height: 1;
 }
 
+label.radioLabel {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    text-align: center
+}
+
 .createAccount h1,
 .contact-form h1,
 .connexion h1,
@@ -299,7 +309,8 @@ label {
 
 }
 
-.boutonResultat, .btSeeMore {
+.boutonResultat,
+.btSeeMore {
     font-family: Afacad;
     font-size: 14px;
     background-color: #456698;
@@ -322,7 +333,7 @@ header .bouton {
     /*marge à droite de chaque bouton*/
 }
 
-.bouton:hover{
+.bouton:hover {
     background-color: #456698;
     color: #ffffff80;
     text-decoration: none;
@@ -385,6 +396,7 @@ main .editProfil {
     background-color: #063970;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
     padding: 15px;
     flex: 1;
@@ -403,7 +415,8 @@ main .home {
 
 .menuBoutons {
     grid-column: 1;
-    grid-row: 1 / 3;  /* Prend toute la hauteur */
+    grid-row: 1 / 3;
+    /* Prend toute la hauteur */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -415,15 +428,19 @@ main .home {
 }
 
 .recherche {
-    grid-column: 2;      /* reste dans sa colonne */
+    grid-column: 2;
+    /* reste dans sa colonne */
     grid-row: 1;
-    width: 100%;          /* occupe toute la largeur de la colonne */
+    width: 100%;
+    /* occupe toute la largeur de la colonne */
 }
 
 /* Si c’est un input à l’intérieur */
 .recherche input[type="text"] {
-    width: 100%;          /* occupe toute la largeur de son parent */
-    box-sizing: border-box; /* pour inclure le padding et border */
+    width: 100%;
+    /* occupe toute la largeur de son parent */
+    box-sizing: border-box;
+    /* pour inclure le padding et border */
 }
 
 .search-bar {
@@ -439,7 +456,8 @@ main .home {
 }
 
 .icone-annuler input[type="text"] {
-    padding-right: 40px; /* espace pour l'icône */
+    padding-right: 40px;
+    /* espace pour l'icône */
     width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
@@ -453,7 +471,8 @@ main .home {
     color: #666;
     cursor: pointer;
     font-size: 18px;
-    display: none; /* hidden by default, shown by JS */
+    display: none;
+    /* hidden by default, shown by JS */
 }
 
 .menu-boutons {
@@ -477,10 +496,11 @@ main .home {
     overflow-y: auto;
     padding: 10px;
     margin-top: 60px;
-    display: none; /* Espace sous la barre de recherche */
+    display: none;
+    /* Espace sous la barre de recherche */
 }
 
-.resultatsRecherche:hover{
+.resultatsRecherche:hover {
     border: solid white;
 }
 
@@ -488,10 +508,14 @@ main .home {
     margin-top: 50px;
     grid-column: 2;
     grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 75%;
 }
 
 
-.sidebar{
+.sidebar {
     position: sticky;
     top: 70px;
     height: fit-content;
@@ -503,9 +527,12 @@ main .home {
 }
 
 .listeNotifs {
-    max-height: 400px;        /* ajuste selon ton layout */
-    overflow-y: auto;         /* scroll vertical */
-    overflow-x: hidden;       /* évite le scroll horizontal */
+    max-height: 400px;
+    /* ajuste selon ton layout */
+    overflow-y: auto;
+    /* scroll vertical */
+    overflow-x: hidden;
+    /* évite le scroll horizontal */
 }
 
 /* debut page profil */
@@ -667,7 +694,7 @@ legend {
     margin-bottom: 10px;
 }
 
-input,
+input:not([type="radio"]),
 textarea {
     height: 35px;
     font-family: Afacad;
@@ -676,6 +703,10 @@ textarea {
     padding-right: 5px;
     border-radius: 8px;
     border: 1px solid #456698;
+}
+
+input[type="radio"] {
+    align-self: auto;
 }
 
 /*
@@ -993,6 +1024,7 @@ textarea {
     flex-direction: column;
 }
 
+
 .search-fieldset {
     position: relative;
 }
@@ -1007,12 +1039,24 @@ textarea {
 .posts div:not(.partieCommentaires) {
     margin: 10px;
     display: flex;
+
 }
 
-.posts div div :not(.btCommenter):not(.like){
+.posts div:first-child {
+    background-color: #456698;
+    padding: 10px;
+}
+
+.posts div div {
     display: flex;
     flex-direction: column;
     justify-content: center;
+}
+
+.posts div div.contenaire {
+    flex-direction: row;
+    background-color: #456698;
+    padding: 10px;
 }
 
 
@@ -1106,17 +1150,144 @@ textarea {
 
 
 .contenaire {
-    display: flex;          /* aligne les enfants horizontalement */
-    align-items: center;    /* centre verticalement le bouton et le compteur */
-    gap: 5px;               /* espace entre le bouton et le nombre */
+    display: flex;
+    /* aligne les enfants horizontalement */
+    align-items: center;
+    /* centre verticalement le bouton et le compteur */
+    gap: 5px;
+    /* espace entre le bouton et le nombre */
 }
 
-button.like, button.btCommenter {
+.likeCommentaire {
+    display: flex;
+}
+
+.lienPublicationDeezer {
+    margin-left: 50px;
+}
+
+.listTrack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    width: 100%;
+    height: auto;
+    color: white;
+}
+
+.listTrack div {
+    background-color: #456698;
+    padding: 10px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.listTrack div:hover {
+    background-color: #6877b9;
+}
+
+.resultat-lien-publication {
+    align-items: center;
+    border: solid 2px #ccd2db;
+    border-radius: 40px;
+}
+
+span {
+    color: white;
+    text-align: center;
+}
+
+
+.posts h3 {
+    text-align: center;
+}
+
+.resultat-lien-publication .text {
+    justify-content: space-evenly;
+    height: 100px;
+}
+
+button.like,
+button.btCommenter {
     background: none;
     border: none;
     cursor: pointer;
     font-size: 1.1rem;
-    padding: 0;             /* enlève le padding par défaut */
+    padding: 0;
+    /* enlève le padding par défaut */
     display: flex;
-    align-items: center;    /* centre l’icône dans le bouton */
+    align-items: center;
+    /* centre l’icône dans le bouton */
+}
+
+.resultat-lien-publication img {
+    width: 50%;
+    height: 50%;
+    border-radius: 150px;
+    object-fit: cover;
+}
+
+legend {
+    color: black;
+}
+
+fieldset {
+    border: solid black 2px;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.editProfil form fieldset {
+    color: #456698;
+    border: solid #456698 2px;
+}
+
+.editProfil form legend {
+    color: #456698;
+}
+
+.editProfil form label:first-child {
+    flex-direction: row;
+    text-align: center;
+    align-items: center;
+}
+
+.PublicationProfil {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.PublicationProfil article {
+    width: 80%;
+}
+
+.posts .text {
+    height: 400px;
+    margin-left: 100px;
+}
+
+.posts .text h3 {
+    font-size: 30px;
+}
+
+div.partieCommentaires {
+    margin-top: 20px;
+    border-top: solid 2px white;
+    padding-top: 10px;
+    background-color: #456698;
+}
+
+div.partieCommentaires p:first-child {
+    margin: 15px;
+}
+
+span.erreur{
+    color: red;
+    margin: 10px;
 }
