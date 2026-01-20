@@ -12,8 +12,13 @@ class Recherche
             $bf = self::rechercherArtisteBF($conn, $artiste['name']);
             $artiste['bf_profil'] = $bf ? $bf['id_utilisateur'] : null;
             $resultats[] = $artiste;
+<<<<<<< HEAD
         }*/
         return $data;
+=======
+        }
+        return $resultats;
+>>>>>>> 293dba52403d737c7f2680c7bd5058c7fc8f6fa6
     }
 
     public static function rechercherSongsAPI($mot, $conn)
@@ -25,9 +30,14 @@ class Recherche
             $bf = self::rechercherArtisteBF($conn, $song['artist']['name']);
             $song['bf_profil'] = $bf ? $bf['id_utilisateur'] : null;
             $resultats[] = $song;
+<<<<<<< HEAD
         }*/
 
         return $data;
+=======
+        }
+        return $resultats;
+>>>>>>> 293dba52403d737c7f2680c7bd5058c7fc8f6fa6
     }
 
     public static function rechercherAlbumsAPI($mot, $conn)
@@ -39,6 +49,7 @@ class Recherche
             $bf = self::rechercherArtisteBF($conn, $album['artist']['name']);
             $album['bf_profil'] = $bf ? $bf['id_utilisateur'] : null;
             $resultats[] = $album;
+<<<<<<< HEAD
         }*/
 
         return $data;
@@ -49,6 +60,18 @@ public static function callAPI($url)
     $response = @file_get_contents($url);
     if ($response === false) {
         return [];
+=======
+        }
+        return $resultats;
+    }
+
+    private static function callAPI($url)
+    {
+        $response = file_get_contents($url);
+        if ($response === false) return [];
+        $json = json_decode($response, true);
+        return $json['data'] ?? [];
+>>>>>>> 293dba52403d737c7f2680c7bd5058c7fc8f6fa6
     }
     
     $data = json_decode($response, true);
