@@ -51,6 +51,7 @@ function getResultatLienPublication(urlLien, callback) {
     fetch(`/callDeezerAPI/${type + '+' + id}`)
         .then(response => response.json())
         .then(data => {
+            console.log("Fetched lien publication data :", data) ;
             callback(data);
         })
         .catch(error => console.error('Error:', error));
