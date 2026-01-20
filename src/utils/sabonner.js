@@ -1,4 +1,4 @@
-let nbFollowers = document.querySelector("#nbFollowers").textContent.split(" ")[0] ;
+let nbFollowers = parseInt(document.querySelector("#nbFollowers").textContent.split(" ")[0]);
 const sabonner = async (e) => {
     const bouton = e.currentTarget;
     const id = document.documentURI.split("/")[4];
