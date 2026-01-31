@@ -5,10 +5,9 @@
         public function __construct($routes, $user, $mdp){
             $this -> routes = $routes ;
             try {
-
                 $this->connexion =  new PDO('mysql:host=admin.sachapitalot.dev;dbname=BeatFriends;charset=utf8', $user, $mdp,[PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
             } catch(Exception $e){
-                die("Erreur connexion bdd" . $e->getMessage());
+                die("Erreur connexion bdd " . $e->getMessage());
              }
         }
 

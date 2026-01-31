@@ -3,7 +3,7 @@ const button = document.querySelector("header div.droite").children[2];
 const id = new URL(button.href).pathname.split('/').filter(Boolean).pop();
 
 function paintNotif(notification){
-    console.log("Painting notif :", notification) ;
+    //console.log("Painting notif :", notification) ;
     let idNotif = "notif-"+notification.id_notif ;
     if(document.getElementById(idNotif)){
         return ;
@@ -18,7 +18,7 @@ function paintNotif(notification){
     divNotif.appendChild(date) ;
     divNotif.className = notification["vue"] ? "vue" : "new" ;
     divNotif.id = "notif-"+notification["id_notif"] ;
-    console.log(notification["type"]) ;
+    //console.log(notification["type"]) ;
     if(notification["type"]==="notif"){
         div.insertBefore(divNotif, div.firstChild) ;
         return ;
@@ -34,7 +34,7 @@ async function checkNotifs(){
             paintNotif(notification) ; 
         })
     } catch (e) {
-        console.error("Erreur notifications :", e);
+        //console.error("Erreur notifications :", e);
     }
 }
 checkNotifs() ;

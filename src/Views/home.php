@@ -5,6 +5,7 @@
 <script src="../utils/wsConnection.js"></script>
 <script src="/utils/liker.js" defer></script>
 <script src="/utils/commenter.js" defer></script>
+<script src="/utils/signaler.js" defer></script>
 <script src="/utils/afficherLienPublication.js" defer></script>
 
 
@@ -56,8 +57,41 @@
                     </div>
 
                     <p class='date'><?php echo htmlspecialchars($publication['date_publication']); ?></p>
+
+                    <p>
+                        <button class='btSignaler' data-post-id="<?= $publication['id_publication'] ?>">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </button>
+                    </p>
+                    <output id="output"></output>
+
+
                 </article>
             <?php endforeach; ?>
+
+            <!-- Boîte de dialogue modale contenant le formulaire de signalement-->
+            <dialog id="favDialog">
+                <p>
+                    <label>
+                        Report a content: <br>
+                        <select id="reportReason">
+                            <option value="default">Choose an option</option>
+                            <option value="dislike">I just don't like it</option>
+                            <option value="bullying">Bullying</option>
+                            <option value="violence">Violence, hate</option>
+                            <option value="nudity">Nudity or sexual activities</option>
+                            <option value="scam">Scam or fraud</option>
+                        </select>
+                    </label>
+                </p>
+                <div>
+                    <button type="button" id="cancelBtn">Cancel</button>
+                    <button type="button" id="confirmBtn">Confirm</button>
+                </div>
+            </dialog>
+
+
+
         <?php else: ?>
             <p>No posts available.</p>
         <?php endif; ?>
