@@ -1,30 +1,26 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // récupère tous les boutons "signaler"
     const signalerBtns = document.querySelectorAll(".btSignaler");
     const favDialog = document.getElementById("favDialog");
     const reportReason = document.getElementById("reportReason");
     const cancelBtn = document.getElementById("cancelBtn");
     const confirmBtn = document.getElementById("confirmBtn");
 
-    let currentPost = null; // pour savoir quelle publication est signalée
+    let currentPost = null; 
 
-    // ouverture de la modale
     signalerBtns.forEach(btn => {
         btn.addEventListener("click", () => {
-            currentPost = btn.closest(".posts"); // la publication concernée
+            currentPost = btn.closest(".posts"); 
             favDialog.showModal();
         });
     });
 
-    // fermeture ou annulation
     cancelBtn.addEventListener("click", () => {
         favDialog.close("cancel");
     });
 
-    // confirmation
     confirmBtn.addEventListener("click", async () => {
         const raison = reportReason.value;
-        const outputBox = currentPost.querySelector("output"); 
+        const outputBox = currentPost.querySelector("output");
 
         if (raison === "default") {
             outputBox.textContent = "Please select an option";
@@ -33,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
             const idPublication = currentPost.id;
+
             const res = await fetch(`/signaler/${idPublication}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
