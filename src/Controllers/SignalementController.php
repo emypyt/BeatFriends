@@ -15,7 +15,6 @@ class SignalementController
 
     public function signaler($idPublication)
     {
-        // ⚠ Ne pas faire session_start() ici si déjà démarré dans index ou router
         if (!isset($_SESSION['utilisateur'])) {
             http_response_code(401);
             echo json_encode(['success' => false, 'message' => 'Not logged in']);
@@ -34,7 +33,6 @@ class SignalementController
 
         $idUtilisateur = Utilisateur::getId($pseudo, $this->connexion);
 
-        // Vérifier si l'utilisateur a déjà signalé cette publication
         if (Signalement::aDejaSignale($this->connexion, $idPublication, $idUtilisateur)) {
             echo json_encode([
                 'success' => false,
@@ -43,7 +41,6 @@ class SignalementController
             return;
         }
 
-        // Enregistrer le signalement
         Signalement::enregistrerBDD($idPublication, $idUtilisateur, $raison, $this->connexion);
 
         echo json_encode(['success' => true]);
