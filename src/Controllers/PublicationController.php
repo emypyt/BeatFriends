@@ -57,8 +57,8 @@ class PublicationController
                     trim($_POST['lien']),
                     $this->connexion
                 );
-                
-                header("Location: /profil/".$_SESSION['utilisateur']['pseudo']);
+
+                header("Location: /profil/" . $_SESSION['utilisateur']['pseudo']);
                 exit();
             }
         }
@@ -69,8 +69,21 @@ class PublicationController
 
     public function suppPublication()
     {
-        $idPublication = $_GET["id"];
-        Publication::suppBDD($idPublication,$this->connexion);
+        $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+        $pattern = '#^/suppPost/([0-9]+)$#';
 
+        if (preg_match($pattern, $path, $matches)) {
+            $idPublication = (int)$matches[1];
+            Publication::suppPublication($idPublication, $this->connexion);
+
+            // renvoyer JSON pour le JS
+            header('Content-Type: application/json');
+            echo json_encode(['success' => true]);
+            return;
+        }
+
+        // Si l'URL ne match pas
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'ID invalide']);
     }
 }

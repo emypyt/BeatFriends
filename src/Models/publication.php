@@ -126,10 +126,13 @@ class Publication
     {
         Publication::deletePublication($id, $connexion);
     }
-    public static function deletePublication($id, $connexion)
+    public static function deletePublication($id, $conn)
     {
-        $stmt = $conn->prepare("DELETE FROM Publication WHERE id_publication = id;");
-        $stmt->execute([$id]);
+        $stmt = $conn->prepare("DELETE FROM Publication WHERE id_publication = :id");
+        $stmt->execute(['id' => $id]);
+        $deleted = $stmt->rowCount();
+        error_log("Suppression de publication $id, lignes affectées: $deleted");
+        return $deleted;
     }
 
 
