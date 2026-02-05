@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // confirmation
     confirmBtn.addEventListener("click", async () => {
         const raison = reportReason.value;
-        const outputBox = currentPost.querySelector("output"); // ⚡ lié à la bonne publication
+        const outputBox = currentPost.querySelector("output"); 
 
         if (raison === "default") {
             outputBox.textContent = "Please select an option";

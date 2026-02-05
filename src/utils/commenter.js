@@ -124,14 +124,14 @@ async function chargerCommentaires(id, zoneAffichageCommentaires) {
         
         /*
         for(let i = 4; i > 0; i--){
-            afficherCommentaire(commentaires[i], zoneAffichageCommentaires);
+            afficherCommentaire(commentaires[i], zoneAffichageCommentaires); 
         }
         */
 
         if(commentaires.length > NB_MAX){ //si plus de 4 commentaires, on ajoute le bouton voir tout
 
             const btVoirtout = document.createElement("button");
-            btVoirtout.setAttribute("class", "btAffichageCommentaires");
+            btVoirtout.setAttribute("class", "btAffichageCommentaires"); 
             btVoirtout.textContent = "show all comments";
             zoneAffichageCommentaires.appendChild(btVoirtout); //on ajoute le bouton voir tout au dom
 
@@ -162,6 +162,9 @@ function afficherCommentaire(commentaire, zoneAffichageCommentaires){
     const divComm = document.createElement("div");
     divComm.setAttribute("class", "commentaires");
 
+    const photoProfil = document.createElement("img");
+    //photoProfil.src = ;
+
     const pseudo = document.createElement("p");
     pseudo.textContent = commentaire.pseudo;
 
@@ -171,9 +174,30 @@ function afficherCommentaire(commentaire, zoneAffichageCommentaires){
     const contenu = document.createElement("p");
     contenu.textContent = commentaire.contenu;
 
+    const poubelle = document.createElement("i");
+    poubelle.classList.add("fa-solid fa-trash");
+
+    poubelle.addEventListener('click', async() =>{
+         try{
+            const reponse = await fetch(`/suppCommentaire/${parseInt(id)}/${parseInt(commentaire.id)}`);
+            if (!reponse.ok) {
+                console.error("Erreur serveur");
+                return;
+            }
+            else {
+                
+            }
+
+        } catch (e) {
+            console.error("Erreur réseau", e);
+        }
+    })
+
+
     divComm.appendChild(pseudo);
     divComm.appendChild(date);
     divComm.appendChild(contenu);
+    divComm.appendChild(poubelle);
 
     zoneAffichageCommentaires.appendChild(divComm);
 }
