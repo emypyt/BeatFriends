@@ -68,6 +68,7 @@
             $idPublication  = $id ?? null ;
             $idCommentaire  = $idC ?? null ;
             $commentaires = Commentaire::supprimerCommentaire($this->connexion, $idPublication, $idCommentaire);
+            echo "success" ;
         }
     }
 ?>
