@@ -28,6 +28,8 @@ $routes = [
     '/deconnexion' => ['UtilisateurController', 'deconnexion'],
     '/img/(.*)' => ['UtilisateurController', 'getImage'],
     '/signaler/([0-9]+)' => ['SignalementController', 'signaler'],
+    '/suppCommentaire/([0-9]+)/([0-9]+)' => ['CommentaireController', 'supprimerCommentaire']
+
 
 
 ];

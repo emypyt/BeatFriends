@@ -162,7 +162,7 @@ function afficherCommentaire(commentaire, zoneAffichageCommentaires){
     const divComm = document.createElement("div");
     divComm.setAttribute("class", "commentaires");
 
-    const photoProfil = document.createElement("img");
+    //const photoProfil = document.createElement("img");
     //photoProfil.src = ;
 
     const pseudo = document.createElement("p");
@@ -174,25 +174,32 @@ function afficherCommentaire(commentaire, zoneAffichageCommentaires){
     const contenu = document.createElement("p");
     contenu.textContent = commentaire.contenu;
 
-    const poubelle = document.createElement("i");
-    poubelle.classList.add("fa-solid fa-trash");
+    const poubelle = document.createElement("button");
+    poubelle.setAttribute("class", "btEnvoyer");
+    poubelle.setAttribute("type", "button");
+    poubelle.innerHTML = "<i class='fa-solid fa-trash'></i>";
 
-    poubelle.addEventListener('click', async() =>{
+    
+    poubelle.addEventListener('click', async(evt) =>{
+        const btCommenter = evt.currentTarget;
+        const publication = btCommenter.closest(".posts");
+        const id = publication.id;
+        console.log(commentaire.id_commentaire)
          try{
-            const reponse = await fetch(`/suppCommentaire/${parseInt(id)}/${parseInt(commentaire.id)}`);
+            const reponse = await fetch(`/suppCommentaire/${parseInt(id)}/${parseInt(commentaire.id_commentaire)}`);
             if (!reponse.ok) {
                 console.error("Erreur serveur");
                 return;
             }
             else {
-                
+                console.log("ca marche")
             }
 
         } catch (e) {
             console.error("Erreur réseau", e);
         }
     })
-
+    
 
     divComm.appendChild(pseudo);
     divComm.appendChild(date);
