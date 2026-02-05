@@ -58,7 +58,16 @@
 
             echo json_encode($nbCommentaires);
             
-            /*echo $nbCommentaires ;*/
+        }
+
+        public function supprimerCommentaire($id, $idC){
+            if(!isset($_SESSION['utilisateur'])){
+                    http_response_code(403);
+                    exit;
+            }
+            $idPublication  = $id ?? null ;
+            $idCommentaire  = $idC ?? null ;
+            $commentaires = Commentaire::supprimerCommentaire($this->connexion, $idPublication, $idCommentaire);
         }
     }
 ?>

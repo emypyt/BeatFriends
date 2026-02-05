@@ -75,6 +75,16 @@ Class Commentaire
         }
     }
 
+    public static function supprimerCommentaire($connexion, $idCommentaire, $idPublication){
+        try{
+            $sql = "DELETE FROM Commentaire WHERE idCommentaire = :idCommentaire AND idPublication = :idPublication";
+            $stmt = $connexion->prepare($sql);
+            $stmt->execute(['idCommentaire' => $idPidCommentaire, 'idPublication' => $idPublication]);
+        } catch (PDOException $e) {
+            echo "<p>Error : " . $e->getMessage() . "</p>";
+        }
+    }
+
 
 }
 ?>

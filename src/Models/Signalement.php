@@ -29,9 +29,9 @@ class Signalement
     public static function enregistrerBDD($idPublication, $idUtilisateur, $raison, $conn)
     {
         $stmt = $conn->prepare("
-    INSERT INTO Signalement (id_publication, id_utilisateur, raison) 
-    VALUES (:idPub, :idUser, :raison)
-");
+        INSERT INTO Signalement (id_publication, id_utilisateur, raison) 
+        VALUES (:idPub, :idUser, :raison)
+    ");
         $stmt->execute([
             'idPub' => (int)$idPublication,
             'idUser' => (int)$idUtilisateur,
