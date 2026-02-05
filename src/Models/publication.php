@@ -122,6 +122,16 @@ class Publication
     }
 
 
+    public static function suppPublication($id, $connexion)
+    {
+        Publication::deletePublication($id, $connexion);
+    }
+    public static function deletePublication($id, $connexion)
+    {
+        $stmt = $conn->prepare("DELETE FROM Publication WHERE id_publication = id;");
+        $stmt->execute([$id]);
+    }
+
 
     public static function getNbCommentaires($connexion, $idPublication)
     {

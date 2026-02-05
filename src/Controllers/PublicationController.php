@@ -66,4 +66,11 @@ class PublicationController
         require './Views/creaPublication.php';
         exit();
     }
+
+    public function suppPublication()
+    {
+        $idPublication = $_GET["id"];
+        Publication::suppBDD($idPublication,$this->connexion);
+
+    }
 }
