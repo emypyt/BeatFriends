@@ -321,9 +321,11 @@ class UtilisateurController{
         $script = " <script src='/utils/sabonner.js' defer></script>" ;
         $statut = utilisateur::getStatut($_SESSION['utilisateur']['pseudo'],$pseudo, $this->connexion) ;
         $button2 = "";
+        $button3="";
         if ($pseudo == $_SESSION['utilisateur']['pseudo']) {
             $button = "<a href='/editProfil/0' class='bouton' id='btEditProfil'>Edit account</a>";
             $button2 = "<a href='/deconnexion' class='bouton deconnexion' id='deconnexion'>log out</a>";
+            $button3 = "<button class='btsSuppPost'><i class='fa-solid fa-trash'></i></button>";
 
         } elseif (empty($statut)) {
             $statutInverse = Utilisateur::getStatut($pseudo, $_SESSION['utilisateur']['pseudo'],$this->connexion) ;

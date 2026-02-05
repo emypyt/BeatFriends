@@ -7,6 +7,7 @@
 <script src="/utils/afficherLienPublication.js" defer></script>
 <script src="/utils/commenter.js" defer></script>
 <script src="/utils/liker.js" defer></script>
+<script src="/utils/suppPost.js" defer></script>
 
 <div class="profil">
 
@@ -16,7 +17,7 @@
     <?php if (!empty($_SESSION['update'])) : ?>
         <p style="color: green;">Your profile has been updated successfully!</p>
         <?php unset($_SESSION['update']);
-         endif;?>
+    endif;?>
 
 
 
@@ -54,14 +55,6 @@
             <?php foreach ($publications as $publication): ?>
                 <article class="posts" id="<?= $publication['id_publication'] ?>">
 
-
-                    <div>
-                        <a href="/profil/<?= htmlspecialchars($publication['pseudo']) ?>">
-                            <img src="/img/<?= htmlspecialchars($publication['pseudo']) ?>" alt="profile picture" class="photoProfilPublication">
-                            <h3><?php echo htmlspecialchars($publication['pseudo']); ?></h3>
-                        </a>
-                    </div>
-
                     <h4><?php echo htmlspecialchars($publication['contenu']); ?></h4>
                     <a class="lienPublicationDeezer" target="_blank" href=<?= htmlspecialchars($publication['lien'] ?? '') ?>>Link</a>
 
@@ -82,6 +75,8 @@
                             <p><?php echo $publication['nbCommentaire'] ?></p>
                         </div>
                     </div>
+
+                    <?= $button3 ?>
 
                     <p class='date'><?php echo htmlspecialchars($publication['date_publication']); ?></p>
                 </article>
