@@ -34,9 +34,9 @@ Class Commentaire
         return $this->publication;
     }
 
-    public static function getCommentairesAvecArticle($connexion, $idPublication){
+    public static function getCommentairesAvecPublication($connexion, $idPublication){
         try {
-            $sql = "SELECT c.id_commentaire, c.contenu, c.id_publication, c.date_commentaire, u.pseudo
+            $sql = "SELECT c.id_commentaire, c.contenu, c.id_publication, c.date_commentaire, c.id_utilisateur, u.pseudo
                         FROM Commentaire c JOIN Utilisateur u ON (c.id_utilisateur = u.id_utilisateur)
                         WHERE c.id_publication = :idPublication
                         ORDER BY c.date_commentaire ASC";
@@ -50,20 +50,6 @@ Class Commentaire
         return $commentaires;
     }
 
-    public static function getNbCommentairesAvecArticle($connexion, $idPublication){
-        try {
-            $sql = "SELECT COUNT(c.id_commentaire) AS nbCommentaires
-                        FROM Commentaire c
-                        WHERE c.id_publication = :idPublication";
-            $stmt = $connexion->prepare($sql);
-            $stmt->execute(['idPublication' => $idPublication]);
-            $resultat = $stmt->fetch(PDO::FETCH_ASSOC);
-            return (int) $resultat['nbCommentaires'];
-        } catch (PDOException $e) {
-            error_log("Error while fetching comment count: " . $e->getMessage());
-            return 0;
-        }
-    }
 
     public static function commenterPublication($connexion, $idPublication, $idUtilisateur, $contenuCommentaire){
         try{
@@ -75,11 +61,11 @@ Class Commentaire
         }
     }
 
-    public static function supprimerCommentaire($connexion, $idCommentaire, $idPublication){
+    public static function supprimerCommentaire($connexion, $idCommentaire){
         try{
-            $sql = "DELETE FROM Commentaire WHERE idCommentaire = :idCommentaire AND idPublication = :idPublication";
+            $sql = "DELETE FROM Commentaire WHERE id_commentaire = :idCommentaire";
             $stmt = $connexion->prepare($sql);
-            $stmt->execute(['idCommentaire' => $idPidCommentaire, 'idPublication' => $idPublication]);
+            $stmt->execute(['idCommentaire' => $idCommentaire]);
         } catch (PDOException $e) {
             echo "<p>Error : " . $e->getMessage() . "</p>";
         }

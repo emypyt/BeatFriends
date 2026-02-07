@@ -636,6 +636,23 @@ Class  Utilisateur
         return $res ;
     }
 
+    public static function getConv($id, $connexion){
+        //TODO : revoir la requête, elle dois selectionner le dernier message avec quelqu'un plus son pseudo 
+                //pour toutes les convs que l'utilisateur a eu 
+        $stmt = $connexion->prepare("Select M.idExpe, M.idDest, M.contenu, M.date, U.pseudo
+                                    FROM Messages M JOIN Utilisateur U 
+                                        ON ( (M.idExpe = ? AND M.idDest = U.id_utilisateur) 
+                                        OR (M.idDest = ? AND M.idExpe = U.id_utilisateur) )
+                                    where (M.idExpe = ? or M.idDest=?) 
+                                    and M.date = 
+                                    (Select MAX(Me.date) from Messages Me where 
+                                        (Me.idDest = M.idDest and Me.idExpe = M.idExpe)
+                                        or 
+                                        (Me.idDest=M.idExpe and Me.idExpe = M.idDest))
+                                    order by date desc") ;
+        $stmt->execute([$id, $id]) ;
+        $res = $stmt->fetchAll(PDO::FETCH_ASSOC); 
+    }
 }
 
 ?>
