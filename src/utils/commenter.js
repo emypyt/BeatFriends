@@ -154,35 +154,36 @@ function afficherCommentaire(commentaire, zoneAffichageCommentaires){
     const contenu = document.createElement("p");
     contenu.textContent = commentaire.contenu;
 
-    const poubelle = document.createElement("button");
-    poubelle.setAttribute("class", "btEnvoyer");
-    poubelle.setAttribute("type", "button");
-    poubelle.innerHTML = "<i class='fa-solid fa-trash'></i>";
-
-    
-    poubelle.addEventListener('click', async(evt) =>{
-        console.log(commentaire.id_commentaire)
-         try{
-            const reponse = await fetch(`/suppCommentaire/${parseInt(commentaire.id_commentaire)}`);
-            if (!reponse.ok) {
-                console.error("Erreur serveur");
-                return;
-            }
-            else {
-                divComm.remove();
-                console.log("ca marche")
-            }
-
-        } catch (e) {
-            console.error("Erreur réseau", e);
-        }
-    })
-    
-
     divComm.appendChild(pseudo);
     divComm.appendChild(date);
     divComm.appendChild(contenu);
-    divComm.appendChild(poubelle);
+
+    //affichage de la poubelle que si c'est le bon utilisateur
+    if(commentaire.pseudo === pseudoUtilisateur){
+        const poubelle = document.createElement("button");
+        poubelle.setAttribute("class", "btEnvoyer");
+        poubelle.setAttribute("type", "button");
+        poubelle.innerHTML = "<i class='fa-solid fa-trash'></i>";
+        poubelle.addEventListener('click', async(evt) =>{
+            console.log(commentaire.id_commentaire)
+            try{
+                const reponse = await fetch(`/suppCommentaire/${parseInt(commentaire.id_commentaire)}`);
+                if (!reponse.ok) {
+                    console.error("Erreur serveur");
+                    return;
+                }
+                else {
+                    divComm.remove();
+                    console.log("ca marche")
+                }
+
+            } catch (e) {
+                console.error("Erreur réseau", e);
+            }
+        })
+        divComm.appendChild(poubelle);
+    }
+    
 
     zoneAffichageCommentaires.appendChild(divComm);
 }
