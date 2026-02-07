@@ -1,20 +1,5 @@
 const commentairePosts = document.querySelectorAll(".btCommenter");
 
-async function chargerNbCommentaires(id, bouton){
-    try{
-        const reponse = await fetch(`/nbCommentaires/${parseInt(id)}`);
-        if(!reponse.ok) return;
-
-        const nb = await reponse.json();
-        const nbCommentaires = document.createElement("p");
-        nbCommentaires.textContent = nb;
-        bouton.parentElement.appendChild(nbCommentaires)
-
-    } catch(e){
-        console.error("Erreur réseau", e);
-    }
-}
-
 const commenter = (evt) => { //pas besoin de async car on manipule juste le dom, pas de await
     evt.preventDefault();
 
@@ -122,11 +107,6 @@ async function chargerCommentaires(id, zoneAffichageCommentaires) {
             afficherCommentaire(commentaire, zoneAffichageCommentaires);
         });
         
-        /*
-        for(let i = 4; i > 0; i--){
-            afficherCommentaire(commentaires[i], zoneAffichageCommentaires); 
-        }
-        */
 
         if(commentaires.length > NB_MAX){ //si plus de 4 commentaires, on ajoute le bouton voir tout
 
@@ -181,17 +161,15 @@ function afficherCommentaire(commentaire, zoneAffichageCommentaires){
 
     
     poubelle.addEventListener('click', async(evt) =>{
-        const btCommenter = evt.currentTarget;
-        const publication = btCommenter.closest(".posts");
-        const id = publication.id;
         console.log(commentaire.id_commentaire)
          try{
-            const reponse = await fetch(`/suppCommentaire/${parseInt(id)}/${parseInt(commentaire.id_commentaire)}`);
+            const reponse = await fetch(`/suppCommentaire/${parseInt(commentaire.id_commentaire)}`);
             if (!reponse.ok) {
                 console.error("Erreur serveur");
                 return;
             }
             else {
+                divComm.remove();
                 console.log("ca marche")
             }
 
@@ -213,6 +191,5 @@ commentairePosts.forEach(post => {
     const publication = post.parentElement;
     const id = publication.id;
 
-    chargerNbCommentaires(id, post);
     post.addEventListener('click', commenter);
 });

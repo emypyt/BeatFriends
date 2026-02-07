@@ -42,32 +42,14 @@
             echo json_encode($commentaires); //renvoie les commentaires en json
             
         }
-        public function recupererNbCommentairesPublication($id){
-            if(!isset($_SESSION['utilisateur'])){
-                http_response_code(403);
-                exit;
-            }
 
-            $nbCommentaires = Commentaire::getNbCommentairesAvecArticle(
-                $this->connexion,
-                $id
-            );
-
-            
-            header('Content-Type: application/json');
-
-            echo json_encode($nbCommentaires);
-            
-        }
-
-        public function supprimerCommentaire($id, $idC){
+        public function supprimerCommentaire($id){
             if(!isset($_SESSION['utilisateur'])){
                     http_response_code(403);
                     exit;
             }
-            $idPublication  = $id ?? null ;
-            $idCommentaire  = $idC ?? null ;
-            $commentaires = Commentaire::supprimerCommentaire($this->connexion, $idPublication, $idCommentaire);
+            $idCommentaire  = $id ?? null ;
+            $commentaires = Commentaire::supprimerCommentaire($this->connexion, $idCommentaire);
             echo "success" ;
         }
     }
