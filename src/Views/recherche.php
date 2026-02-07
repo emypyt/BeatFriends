@@ -1,5 +1,5 @@
 <div class="recherche">
-    <script src="../utils/recherche.js" defer></script>
+    <script src="../scripts/recherche.js" defer></script>
     <div class="search-bar">
         <div class="icone-annuler">
         <input name="recherche" type="text" placeholder="Search"

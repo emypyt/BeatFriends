@@ -47,7 +47,7 @@
     </form>
 </div>
 
-<script src="/utils/creerContenu.js"></script>
+<script src="/scripts/creerContenu.js"></script>
 
 <?php require_once('utils/footer.php') ?>
 

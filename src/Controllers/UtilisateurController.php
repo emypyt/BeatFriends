@@ -318,7 +318,7 @@ class UtilisateurController{
         $nbPost = Utilisateur::getNbPost($pseudo, $this->connexion) ;
         $nbFollowers = Utilisateur::getNbFollowers($pseudo, $this->connexion) ;
         $nbFollowing = Utilisateur::getNbFollowing($pseudo, $this->connexion) ;
-        $script = " <script src='/utils/sabonner.js' defer></script>" ;
+        $script = " <script src='/scripts/sabonner.js' defer></script>";
         $statut = utilisateur::getStatut($_SESSION['utilisateur']['pseudo'],$pseudo, $this->connexion) ;
         $button2 = "";
         $button3="";

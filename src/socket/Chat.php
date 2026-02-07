@@ -33,9 +33,8 @@ class Chat implements MessageComponentInterface
                 $client->send("Hello server") ;
             }
         }
-        else if($data->type=='message'){
-            $toSend["text"] = $data->contenu;
-            $this->pseudoVersConnexion[$data->to]->send(json_encode($toSend)) ;
+        else if($data->type=='message' && isset($this->pseudoVersConnexion[$data->to])){
+            $this->pseudoVersConnexion[$data->to]->send(json_encode($data)) ;
         }
         else if(isset($this->pseudoVersConnexion[$data->to]) && $data->type=="notif"){
                 $this->pseudoVersConnexion[$data->to]->send(json_encode($data)) ;

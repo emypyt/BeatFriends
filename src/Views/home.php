@@ -2,11 +2,11 @@
 <script>
     const pseudoUtilisateur = <?= json_encode($_SESSION['utilisateur']['pseudo']) ?>
 </script>
-<script src="../utils/wsConnection.js"></script>
-<script src="/utils/liker.js" defer></script>
-<script src="/utils/commenter.js" defer></script>
-<script src="/utils/signaler.js" defer></script>
-<script src="/utils/afficherLienPublication.js" defer></script>
+<script src="../scripts/wsConnection.js"></script>
+<script src="/scripts/liker.js" defer></script>
+<script src="/scripts/commenter.js" defer></script>
+<script src="/scripts/signaler.js" defer></script>
+<script src="/scripts/afficherLienPublication.js" defer></script>
 
 
 <div class="home">
@@ -102,7 +102,7 @@
         <div class="notifs">
             <h1>News</h1>
             <div class="listeNotifs">
-                <script src="/utils/checkNotif.js"></script>
+                <script src="/scripts/notifications.js"></script>
             </div>
 
         </div>

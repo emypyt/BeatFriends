@@ -19,5 +19,8 @@ window.socket.addEventListener('message', (event)=>{
            document.querySelector("header div.droite a:nth-child(1)").style.backgroundColor = "rgb(39, 5, 202)" ;
         }
     }
+    if(data.type==="message"){
+
+    }
 
 }) ;

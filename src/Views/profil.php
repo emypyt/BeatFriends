@@ -2,12 +2,12 @@
 <script>
     const pseudoUtilisateur = <?= json_encode($_SESSION['utilisateur']['pseudo']) ?>
 </script>
-<script src="/utils/wsConnection.js"></script>
+<script src="/scripts/wsConnection.js"></script>
 <?= $script ?>
-<script src="/utils/afficherLienPublication.js" defer></script>
-<script src="/utils/commenter.js" defer></script>
-<script src="/utils/liker.js" defer></script>
-<script src="/utils/suppPost.js" defer></script>
+<script src="/scripts/afficherLienPublication.js" defer></script>
+<script src="/scripts/commenter.js" defer></script>
+<script src="/scripts/liker.js" defer></script>
+<script src="/scripts/suppPost.js" defer></script>
 
 <div class="profil">
 
