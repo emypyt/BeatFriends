@@ -28,7 +28,7 @@ function paintNotif(notification){
 
 async function checkNotifs(){
     try {
-        const res = await fetch(`/getNotif/${id}`, { method: "POST" });
+        const res = await fetch(`/getNotif/${id}`, { method: "GET" });
         const data = await res.json();
         data.forEach(notification => {
             paintNotif(notification) ; 

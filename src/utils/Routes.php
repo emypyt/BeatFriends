@@ -29,7 +29,9 @@ $routes = [
     '/signaler/([0-9]+)' => ['SignalementController', 'signaler'],
     '/suppPost/([0-9]+)' => ['PublicationController', 'suppPublication'],
     '/suppCommentaire/([0-9]+)' => ['CommentaireController', 'supprimerCommentaire'],
-    '/messagerie' => ['MessagerieController', 'getMessagerie']
+    '/messagerie' => ['MessagerieController', 'getMessagerie'],
+    '/envoyerMessage' => ['MessagerieController', 'envoyerMessage'],
+    '/getConversation/(.*)' => ['MessagerieController', 'getConversation']
 
 
 ];
