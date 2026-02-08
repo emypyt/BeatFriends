@@ -38,4 +38,60 @@ class Signalement
             'raison' => $raison
         ]);
     }
+
+    
+    public static function getSignalementsNonTraites($conn)
+    {
+        try {
+            $sql = "SELECT s.id_signalement, s.id_publication, s.raison, s.date_signalement, s.traite, s.id_utilisateur, u.pseudo
+            FROM Signalement s JOIN Utilisateur u ON s.id_utilisateur = u.id_utilisateur 
+            WHERE s.traite = 0
+            ORDER BY s.date_signalement DESC; ";
+            $stmt = $conn->prepare($sql);
+            $stmt->execute();
+            $signalements = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            
+        } catch (PDOException $e) {
+            echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
+            $signalements = [];
+        }
+        return $signalements;
+    }
+
+    public static function getSignalementsTraites($conn)
+    {
+        try {
+            $sql = "SELECT s.id_signalement, s.id_publication, s.raison, s.date_signalement, s.traite, s.id_utilisateur, u.pseudo 
+            FROM Signalement s JOIN Utilisateur u ON s.id_utilisateur = u.id_utilisateur 
+            WHERE s.traite = 1
+            ORDER BY s.date_signalement DESC; ";
+            $stmt = $conn->prepare($sql);
+            $stmt->execute();
+            $signalements = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            
+        } catch (PDOException $e) {
+            echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
+            $signalements = [];
+        }
+        return $signalements;
+    }
+
+    public static function getTousSignalements($conn)
+    {
+        try {
+            $sql = "SELECT s.id_signalement, s.id_publication, s.raison, s.date_signalement, s.traite, s.id_utilisateur, u.pseudo 
+            FROM Signalement s JOIN Utilisateur u ON s.id_utilisateur = u.id_utilisateur 
+            ORDER BY s.date_signalement DESC; ";
+            $stmt = $conn->prepare($sql);
+            $stmt->execute();
+            $signalements = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            
+        } catch (PDOException $e) {
+            echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
+            $signalements = [];
+        }
+        return $signalements;
+    }
+
+
 }

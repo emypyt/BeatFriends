@@ -45,4 +45,32 @@ class SignalementController
 
         echo json_encode(['success' => true]);
     }
+
+    public function getSignalements()
+    {
+        // Vérification admin
+        if (!isset($_SESSION['utilisateur']) || $_SESSION['utilisateur']['pseudo'] !== 'admin') {
+            http_response_code(403);
+            echo "Forbidden";
+            return;
+        }
+
+        // Récupérer les tableaux de signalements
+        $signalementsNonTraites = Signalement::getSignalementsNonTraites($this->connexion);
+        echo "<pre>";
+        var_dump($signalementsNonTraites);
+        echo "</pre>";
+        die(); // Stopper ici pour voir
+        $signalementsTraites = Signalement::getSignalementsTraites($this->connexion);
+        $tousSignalements = Signalement::getTousSignalements($this->connexion);
+
+        // Calculer les compteurs
+        $nbSignalementsNonTraites = count($signalementsNonTraites);
+        $nbSignalementsTraites = count($signalementsTraites);
+        $nbSignalementsTotal = count($tousSignalements);
+
+        // Passer tout à la vue
+        require 'views/admin.php';
+    }
+
 }

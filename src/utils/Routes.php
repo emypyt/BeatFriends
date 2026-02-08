@@ -9,6 +9,7 @@ $routes = [
     '/terms' => ['HomeController', 'terms'],
     '/thankyou' => ['HomeController', 'thankyou'],
     '/choixConnexion' => ['HomeController', 'choixConnexion'],
+    '/admin' => ['SignalementController', 'getSignalements'],
     '/login' => ['UtilisateurController', 'login'],
     '/creerCompte' => ['UtilisateurController', 'creerCompte'],
     '/creerMDP' => ['UtilisateurController', 'creerMDP'],
