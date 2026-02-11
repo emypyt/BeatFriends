@@ -32,7 +32,8 @@ $routes = [
     '/suppCommentaire/([0-9]+)' => ['CommentaireController', 'supprimerCommentaire'],
     '/messagerie' => ['MessagerieController', 'getMessagerie'],
     '/envoyerMessage' => ['MessagerieController', 'envoyerMessage'],
-    '/getConversation/(.*)' => ['MessagerieController', 'getConversation']
+    '/getConversation/(.*)' => ['MessagerieController', 'getConversation'],
+    '/traiterSignalement/([0-9]+)' => ['SignalementController', 'traiterSignalement']
 
 
 ];
