@@ -52,7 +52,7 @@ class Signalement
             $signalements = $stmt->fetchAll(PDO::FETCH_ASSOC);
             
         } catch (PDOException $e) {
-            echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
+            echo "<p>Error while fetching reports : " . $e->getMessage() . "</p>";
             $signalements = [];
         }
         return $signalements;
@@ -70,7 +70,7 @@ class Signalement
             $signalements = $stmt->fetchAll(PDO::FETCH_ASSOC);
             
         } catch (PDOException $e) {
-            echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
+            echo "<p>Error while fetching reports : " . $e->getMessage() . "</p>";
             $signalements = [];
         }
         return $signalements;
@@ -87,10 +87,21 @@ class Signalement
             $signalements = $stmt->fetchAll(PDO::FETCH_ASSOC);
             
         } catch (PDOException $e) {
-            echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
+            echo "<p>Error while fetching reports : " . $e->getMessage() . "</p>";
             $signalements = [];
         }
         return $signalements;
+    }
+
+    public static function ignorerSignalement($conn, $id_signalement)
+    {
+        try {
+            $sql = "UPDATE Signalement SET traite = 1 WHERE id_signalement = :idSignalement";
+            $stmt = $conn->prepare($sql);
+            $stmt->execute(['idSignalement' => (int)$id_signalement]);
+        } catch (PDOException $e) {
+            echo "<p>Error while updating report : " . $e->getMessage() . "</p>";
+        }
     }
 
 

@@ -1,5 +1,5 @@
 <?php
-header('Content-Type: application/json');
+//header('Content-Type: application/json');
 
 require_once("./Models/Signalement.php");
 require_once("./Models/Utilisateur.php");
@@ -53,14 +53,10 @@ class SignalementController
             http_response_code(403);
             echo "Forbidden";
             return;
-        }
+        } 
 
         // Récupérer les tableaux de signalements
         $signalementsNonTraites = Signalement::getSignalementsNonTraites($this->connexion);
-        echo "<pre>";
-        var_dump($signalementsNonTraites);
-        echo "</pre>";
-        die(); // Stopper ici pour voir
         $signalementsTraites = Signalement::getSignalementsTraites($this->connexion);
         $tousSignalements = Signalement::getTousSignalements($this->connexion);
 
@@ -73,4 +69,14 @@ class SignalementController
         require 'views/admin.php';
     }
 
+    public function traiterSignalement($idSignalement)
+    {
+        if (!isset($_SESSION['utilisateur']) || $_SESSION['utilisateur']['pseudo'] !== 'admin') {
+            http_response_code(403);
+            echo "Forbidden";
+            return;
+        } 
+
+        Signalement::ignorerSignalement($this->connexion, $idSignalement);
+    }
 }
