@@ -19,26 +19,30 @@ window.socket.addEventListener('message', (event)=>{
            document.querySelector("header div.droite a:nth-child(1)").style.backgroundColor = "rgb(39, 5, 202)" ;
         }
     }
+    
     if(data.type==="message" && document.URL.includes("messagerie")){
-        if(document.querySelector(".convSelectionnee h3").textContent !== data.from){
             const convs = document.querySelectorAll(".conv") ;
             convs.forEach(conv => {
                 if(conv.querySelector("h4").textContent === data.from){
                     conv.querySelector("span").textContent = data.content ;
                 }
             }) ;
-        }
-        else{
             const messagesContainer = document.querySelector(".convSelectionnee .messages-container") ;
             const messageElement = document.createElement('div');       
             messageElement.classList.add('message', 'recu');
-            messageElement.textContent = data.content ;
+
+            const contentElem = document.createElement("p");
+            contentElem.textContent = data.content;
+            
             const dateElement = document.createElement('span');
             dateElement.classList.add('date');
             dateElement.textContent = data.date;
+
             messageElement.appendChild(dateElement);
+            messageElement.appendChild(contentElem) ;
             messagesContainer.appendChild(messageElement);
-        }        
+            messagesContainer.scrollTop = messagesContainer.scrollHeight ; 
+               
     }
 
 }) ;

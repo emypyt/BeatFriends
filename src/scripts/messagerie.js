@@ -6,7 +6,7 @@ const btnNouvelleConv = document.querySelector('.conversations button');
 
 convs.forEach(conv => {
     conv.addEventListener('click', () => {
-        convSelectionnee.style.display = 'block';
+        convSelectionnee.style.display = 'flex';
         const pseudoSelectionne = conv.querySelector('h4').textContent;
         chargerConversdation(pseudoSelectionne);
     });
@@ -23,19 +23,34 @@ async function chargerConversdation(pseudo) {
 }
 
 function afficherConversation(conversation, pseudo) {
-    const messagesContainer = document.createElement('div');
-    messagesContainer.classList.add('messages-container');
     
+    const headerConv = document.createElement('div');
+    headerConv.classList.add('header-conv');
+
+    const imgConvSelect = document.createElement('img') ;
+    imgConvSelect.src = `/img/${pseudo}`;
+    imgConvSelect.alt = `Photo of ${pseudo}`;
+    headerConv.appendChild(imgConvSelect);
+
     const titreConv = document.createElement('h3');
     titreConv.textContent = pseudo;
-    convSelectionnee.appendChild(titreConv);
+    headerConv.appendChild(titreConv);
+
+    convSelectionnee.appendChild(headerConv);
+
+    const messagesContainer = document.createElement('div');
+    messagesContainer.classList.add('messages-container');
+
     if (!Array.isArray(conversation)) {
         conversation = Object.values(conversation);
     }
     conversation.forEach(message => {
+        console.log("🚀 ~ afficherConversation ~ message:", message)
         const messageElement = document.createElement('div');
         messageElement.classList.add('message');
-        if (message.pseudoExpe === pseudoSelectionne) {
+        
+        console.log("🚀 ~ afficherConversation ~ pseudoSelectionne:", pseudo);
+        if (message.pseudoExpe !== pseudo) {
             messageElement.classList.add('envoye');
         }
         else {
@@ -46,19 +61,28 @@ function afficherConversation(conversation, pseudo) {
         dateElement.classList.add('date');
         dateElement.textContent = message.date;
         messageElement.appendChild(dateElement);
+        console.log("🚀 ~ afficherConversation ~ messageElement:", messageElement);
 
-        messageElement.textContent = message.contenu;
+        const contentElem = document.createElement('p');
+        contentElem.textContent = message.contenu ;
+        messageElement.appendChild(contentElem);
         messagesContainer.appendChild(messageElement);
     });
     convSelectionnee.appendChild(messagesContainer);
 
+    const inputContainer = document.createElement('div');
+    inputContainer.classList.add('input-container');
+
     const inputMessage = document.createElement('input');
     inputMessage.type = 'text';
+
     const buttonEnvoyer = document.createElement('button');
     buttonEnvoyer.textContent = 'Send';
-    convSelectionnee.appendChild(inputMessage);
-    convSelectionnee.appendChild(buttonEnvoyer);
-    selectionnerConv(pseudo) ;
+
+    inputContainer.appendChild(inputMessage);
+    inputContainer.appendChild(buttonEnvoyer);
+    convSelectionnee.appendChild(inputContainer);
+    selectionnerConv(pseudo);
 }
 
 btnNouvelleConv.addEventListener('click', () => {
@@ -83,18 +107,35 @@ btnNouvelleConv.addEventListener('click', () => {
                     const img = document.createElement('img');
                     img.src = `/img/${user.pseudo}`;
                     img.alt = `Photo of ${user.pseudo}`;
-                    
+
                     userElement.textContent = user.pseudo;
                     userElement.addEventListener('click', () => {
-                        convSelectionnee.style.display = 'block';
+                        convSelectionnee.style.display = 'flex';
                         cherche.classList.toggle('hidden');
                         chargerConversdation(user.pseudo);
+
+                        const newConv = document.createElement("div");
+                        newConv.classList.add("conv");
+
+                        const newImg = document.createElement('img');
+                            newImg.src = `/img/${user.pseudo}`;
+                            newImg.alt = `Photo of ${user.pseudo}`;
+                        newConv.appendChild(newImg);
+
+                        const newPseudo = document.createElement('h4');
+                        newPseudo.textContent = user.pseudo;
+                        newConv.appendChild(newPseudo);
+
+                        newConv.appendChild(document.createElement('span'))
+                        document.querySelector(".conversations").appendChild(newConv);
+
                     });
                     userElement.appendChild(img);
                     resultatContainer.appendChild(userElement);
+                    
                 });
             });
-        
+
     });
 });
 
