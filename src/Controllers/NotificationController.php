@@ -17,7 +17,8 @@ Class NotificationController{
     }
 
     public function creerNotification($sujet, $id){
-        if($sujet!="like" && $sujet!="commentaire"){
+        if($sujet!="like" && $sujet!="commentaire" && $sujet!="signalement"){ 
+
             $idDest = Utilisateur::getId($id, $this->connexion);
         }
         else{
@@ -34,6 +35,8 @@ Class NotificationController{
             case "accept" : $contenu = $_SESSION['utilisateur']['pseudo']." accepted your invitation" ;
                             break ;
             case "commentaire" : $contenu = $_SESSION['utilisateur']['pseudo']." commented your post" ;
+                            break ;
+            case "signalement" : $contenu = "Warning : your post has been reported for violating the platform's rules." ;
                             break ;
             default : $contenu = "" ;
                         break;
