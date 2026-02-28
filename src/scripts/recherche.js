@@ -93,7 +93,7 @@ function paintResultatRec(tabRes, type){
         }
 
         tabRes.forEach(resultat => {
-            if(type==="People"){
+            if(resultat.type==="utilisateur"){
                 paintPeopleRes(resultat) ;
 
             }

@@ -29,7 +29,13 @@ class RechercheController
                             $resultats = array_merge($resultats, Recherche::rechercherAlbumsAPI($recherche, $this->connexion));
                             break;
                         case 'People':
-                            $resultats = array_merge($resultats, Recherche::rechercherMembres($recherche, $this->connexion));
+                            $res = Recherche::rechercherMembres($recherche, $this->connexion);
+                            if (is_array($res)) { //ajoute un champ "type" pour différencier les utilisateurs des résultats de l'api
+                                foreach ($res as &$user) {
+                                    $user['type'] = 'utilisateur';
+                                }
+                            }
+                            $resultats = array_merge($resultats, $res);
                             break;
                     }
                 }
@@ -48,8 +54,13 @@ class RechercheController
                         break;
 
                     case 'People':
-                        
-                        $resultats = Recherche::rechercherMembres($recherche, $this->connexion);
+                        $res = Recherche::rechercherMembres($recherche, $this->connexion);
+                        if (is_array($res)) {
+                            foreach ($res as &$user) {
+                                $user['type'] = 'utilisateur';
+                            }
+                        }
+                        $resultats = $res;
                         break;
                 }
             }
