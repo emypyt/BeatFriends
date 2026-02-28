@@ -117,4 +117,53 @@ document.addEventListener('DOMContentLoaded', function() {
             dialog.close();
         }
     });
+
+    function setupPagination(tableSelector, paginationSelector, rowsPerPage = 5) {
+
+        const table = document.querySelector(tableSelector);
+        const container = document.querySelector(paginationSelector);
+
+        if (!table || !container) return;
+
+        const rows = Array.from(table.querySelectorAll('tbody tr'));
+
+        const prevBtn = container.querySelector('.prevPage');
+        const nextBtn = container.querySelector('.nextPage');
+        const pageInfo = container.querySelector('.pageInfo');
+
+        if (!prevBtn || !nextBtn || !pageInfo) return;
+
+        let currentPage = 1;
+
+        function render() {
+            const start = (currentPage - 1) * rowsPerPage;
+            const end = start + rowsPerPage;
+
+            rows.forEach((row, index) => {
+                row.style.display = (index >= start && index < end) ? "" : "none";
+            });
+
+            const totalPages = Math.max(1, Math.ceil(rows.length / rowsPerPage));
+            pageInfo.textContent = `Page ${currentPage} / ${totalPages}`;
+
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentPage--;
+            render();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentPage++;
+            render();
+        });
+
+        render();
+}
+    setupPagination('.signalementsNonTraites table', '.pagination[data-table="nonTraites"]');
+    setupPagination('.signalementsTraites table', '.pagination[data-table="traites"]');
+    setupPagination('.signalementsTous table', '.pagination[data-table="tous"]');
+
 });

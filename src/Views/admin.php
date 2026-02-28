@@ -47,6 +47,13 @@
                 </tbody>
             </table>
         </div>
+        <div class="pagination" data-table="nonTraites">
+            <button class="prevPage">← Previous</button>
+            <span class="pageInfo"></span>
+            <button class="nextPage">Next →</button>
+        </div>
+
+        
 
         <div class="signalementsTraites">
             <h3>Processed reports</h3>
@@ -70,6 +77,11 @@
                     <?php endforeach; ?>
                 </tbody>
             </table>
+        </div>
+        <div class="pagination" data-table="traites">
+            <button class="prevPage">← Previous</button>
+            <span class="pageInfo"></span>
+            <button class="nextPage">Next →</button>
         </div>
 
         <div class="signalementsTous">
@@ -96,8 +108,15 @@
             </table>
         </div>
 
+        <div class="pagination" data-table="tous">
+            <button class="prevPage">← Previous</button>
+            <span class="pageInfo"></span>
+            <button class="nextPage">Next →</button>
+        </div>
+
 
     </div>
+    
 
     <dialog id="processDialog">
         <h3>Process report</h3>
@@ -124,6 +143,8 @@
                 <button type="button" id="cancelBtn">Cancel</button>
             </div>
     </dialog>
+
+    
 
 
 
