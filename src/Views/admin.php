@@ -1,4 +1,4 @@
-<?php include_once("./utils/header.php") ;?>
+<?php require_once("./utils/header.php") ;?>
 
 <script>
     const pseudoUtilisateur = <?= json_encode($_SESSION['utilisateur']['pseudo']) ?>
@@ -150,4 +150,4 @@
 
 </div>
 
-<?php include_once("./utils/footer.php") ; ?>
+<?php require_once("./utils/footer.php") ; ?>

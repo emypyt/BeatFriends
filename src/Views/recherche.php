@@ -6,12 +6,6 @@
             value="<?= htmlspecialchars($recherche ?? '') ?>">
         <i class="fa-solid fa-xmark"></i>
         </div>
-        <div class="menu-boutons">
-            <button value="Artists" class="bouton">Artists</button>
-            <button value="Songs" class="bouton">Songs</button>
-            <button value="Albums" class="bouton">Albums</button>
-            <button value="People" class="bouton">People</button>
-        </div>
     </div>
 
     <div class="resultatsRecherche">
