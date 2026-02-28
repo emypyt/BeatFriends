@@ -18,7 +18,6 @@ async function chargerConversdation(pseudo) {
         method: 'GET',
     });
     const conversation = await data.json();
-    console.log(conversation);
     afficherConversation(conversation, pseudo);
 }
 
@@ -45,11 +44,9 @@ function afficherConversation(conversation, pseudo) {
         conversation = Object.values(conversation);
     }
     conversation.forEach(message => {
-        console.log("🚀 ~ afficherConversation ~ message:", message)
         const messageElement = document.createElement('div');
         messageElement.classList.add('message');
         
-        console.log("🚀 ~ afficherConversation ~ pseudoSelectionne:", pseudo);
         if (message.pseudoExpe !== pseudo) {
             messageElement.classList.add('envoye');
         }
@@ -61,7 +58,6 @@ function afficherConversation(conversation, pseudo) {
         dateElement.classList.add('date');
         dateElement.textContent = message.date;
         messageElement.appendChild(dateElement);
-        console.log("🚀 ~ afficherConversation ~ messageElement:", messageElement);
 
         const contentElem = document.createElement('p');
         contentElem.textContent = message.contenu ;

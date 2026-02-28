@@ -3,7 +3,6 @@ function selectionnerConv(pseudo) {
     const button = document.querySelector(".convSelectionnee button");
     const input = document.querySelector(".convSelectionnee input");
     button.disabled = true;
-    console.log(button)
     // Event listener pour activer/désactiver le bouton
     contenu.addEventListener("input", () => {
         button.disabled = contenu.value.trim() === "";
@@ -25,7 +24,6 @@ function selectionnerConv(pseudo) {
 }
 
 async function envoyerMessage(content, pseudo) {
-    console.log("🚀 ~ envoyerMessage ~ pseudo:", pseudo)
     fetch("/envoyerMessage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -65,7 +63,6 @@ async function envoyerMessage(content, pseudo) {
             };
             window.socket.send(JSON.stringify(dataSocket));
         }
-        console.log(data);
     }).catch(err => console.error(err));
 }
 
