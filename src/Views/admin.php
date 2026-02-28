@@ -1,6 +1,10 @@
 <?php include_once("./utils/header.php") ;?>
 
+<script>
+    const pseudoUtilisateur = <?= json_encode($_SESSION['utilisateur']['pseudo']) ?>
+</script>
 <script src="/scripts/admin.js" defer></script>
+<script src="../scripts/wsConnection.js"></script>
 
 <div class="admin">
     <div class="menuBoutons">
@@ -37,7 +41,7 @@
                             <td><?= htmlspecialchars($signalement['pseudo']) ?></td>
                             <td><?= htmlspecialchars($signalement['raison']) ?></td>
                             <td><?= htmlspecialchars($signalement['date_signalement']) ?></td>
-                            <td><button class="btProcess" data-id-publication="<?= htmlspecialchars($signalement['id_publication']) ?>" data-id-signalement="<?= htmlspecialchars($signalement['id_signalement']) ?>">Process</button></td>
+                            <td><button class="btProcess" data-id-publication="<?= htmlspecialchars($signalement['id_publication']) ?>" data-id-signalement="<?= htmlspecialchars($signalement['id_signalement']) ?>" data-auteur="<?= htmlspecialchars($signalement['pseudo']) ?>" data-id-auteur="<?= htmlspecialchars($signalement['id_utilisateur']) ?>">Process</button></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -101,6 +105,8 @@
         
             <input type="hidden" name="id_signalement" id="input-id-signalement">
             <input type="hidden" name="id_publication" id="input-id-publication">
+            <input type="hidden" name="id_auteur" id="input-id-auteur">
+            <input type="hidden" name="auteur" id="input-auteur">
             
             <div class="actions">
                 <button type="button" name="action" value="supprimer_publication" class="btSupprimer">
