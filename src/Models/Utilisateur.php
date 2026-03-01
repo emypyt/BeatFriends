@@ -401,6 +401,13 @@ Class  Utilisateur
         return $res ? $res : null ;
     }
 
+    public static function getPseudoById($id, $connexion){
+        $stmt = $connexion->prepare("SELECT pseudo FROM utilisateurs WHERE id = ?");
+        $stmt->execute([$id]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row ? $row['pseudo'] : null;
+    }
+
     //----------FONCTIONS UPDATE----------
     public static function updatePseudo($conn, $pseudo, $nouvPseudo) {
         $stmt = $conn->prepare("

@@ -6,10 +6,10 @@ Class Notification{
     private $date ;
     private $svue ;
 
-    public static function insert($idDest, $idExpe,$contenu, $connexion){
-        $requete = "Insert into Notification(id_destinataire, id_expediteur, content, vue) VALUES(?, ?, ?, 0);" ;
+    public static function insert($idDest, $idExpe,$contenu, $redirection, $connexion){
+        $requete = "Insert into Notification(id_destinataire, id_expediteur, content, vue, redirection) VALUES(?, ?, ?, 0, ?);" ;
         $stmt = $connexion->prepare($requete);
-        $stmt->execute([$idDest,$idExpe,$contenu]);
+        $stmt->execute([$idDest,$idExpe,$contenu,$redirection]);
         $idRequete  = "SELECT id_notif FROM Notification WHERE id_destinataire = ? and id_expediteur = ? and content = ? order by date_notification desc;";
         $stmt = $connexion->prepare($idRequete);
         $stmt->execute([$idDest,$idExpe,$contenu]);

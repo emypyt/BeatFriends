@@ -19,6 +19,12 @@ function paintNotif(notification){
     divNotif.className = notification["vue"] ? "vue" : "new" ;
     divNotif.id = "notif-"+notification["id_notif"] ;
     //console.log(notification["type"]) ;
+    if(notification["redirection"]){
+        divNotif.style.cursor = "pointer";
+        divNotif.addEventListener("click", () => {
+            window.location.href = notification["redirection"];
+        });
+    }
     if(notification["type"]==="notif"){
         div.insertBefore(divNotif, div.firstChild) ;
         return ;
