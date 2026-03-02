@@ -17,7 +17,7 @@ Class Notification{
     }
 
     public static function getNotification($idDest, $connexion){
-        $stmt = $connexion->prepare("Select * from Notification where id_destinataire=? order by date_notification desc;");
+        $stmt = $connexion->prepare("Select * from Notification where id_destinataire=? order by date_notification desc limit 10;");
         $stmt->execute([$idDest]);
         $notifications = $stmt->fetchAll(PDO::FETCH_ASSOC);
         return $notifications;

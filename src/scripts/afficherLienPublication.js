@@ -1,6 +1,10 @@
 const posts = document.querySelectorAll('.posts');
 
 function afficherLienPublication(article, resultat) {
+    // trouver le lien deezer dans l'article
+    const linkEl = article.querySelector('a.lienPublicationDeezer') || Array.from(article.querySelectorAll('a')).find(a => a.href && a.href.includes('deezer.com'));
+    if (!linkEl || !resultat) return;
+
     const divResLien = document.createElement('div');
     divResLien.className = 'resultat-lien-publication';
     const img = document.createElement('img');
@@ -41,27 +45,47 @@ function afficherLienPublication(article, resultat) {
     divResLien.appendChild(divText);
 
 
-    article.insertBefore(divResLien, article.querySelectorAll('a')[1]);
+    article.insertBefore(divResLien, linkEl);
 }
 
 function getResultatLienPublication(urlLien, callback) {
-
-    const type = urlLien.split('/')[3];
-    const id = urlLien.split('/')[4];
-    fetch(`/callDeezerAPI/${type + '+' + id}`)
-        .then(response => response.json())
-        .then(data => {
-            callback(data);
-        })
-        .catch(error => console.error('Error:', error));
+    try {
+        const u = new URL(urlLien, window.location.origin);
+        const parts = u.pathname.split('/').filter(Boolean);
+        const type = parts[0];
+        const id = parts[1];
+        if (!type || !id) {
+            callback(null);
+            return;
+        }
+        const param = `${type}+${id}`;
+        fetch(`/callDeezerAPI/${param}`)
+            .then(response => {
+                if (!response.ok) throw new Error('Bad response');
+                return response.json();
+            })
+            .then(data => callback(data))
+            .catch(err => {
+                console.error('Error fetching Deezer API:', err);
+                callback(null);
+            });
+    } catch (e) {
+        console.error('Invalid URL for Deezer link:', urlLien, e);
+        callback(null);
+    }
 }
 
-posts.forEach(post => {
-    const lien = post.querySelectorAll('a')[1].href;
-    getResultatLienPublication(lien, (resultat) => {
-        afficherLienPublication(post, resultat);
+function afficherPosts(posts) {
+    posts.forEach(post => {
+        const linkEl = post.querySelector('a.lienPublicationDeezer') || Array.from(post.querySelectorAll('a')).find(a => a.href && a.href.includes('deezer.com'));
+        if (!linkEl) return;
+        const lien = linkEl.href;
+        getResultatLienPublication(lien, (resultat) => {
+            afficherLienPublication(post, resultat);
+        });
     });
-});
+}
+
 
 async function getTracklist(type, id) {
     let urlParam = "";
@@ -104,3 +128,12 @@ async function printTrackList(type, id, divText) {
     });
     divText.parentNode.insertBefore(divListTrack, divText.nextSibling);
 }
+
+posts.forEach(post => {
+    const linkEl = post.querySelector('a.lienPublicationDeezer') || Array.from(post.querySelectorAll('a')).find(a => a.href && a.href.includes('deezer.com'));
+    if (!linkEl) return;
+    const lien = linkEl.href;
+    getResultatLienPublication(lien, (resultat) => {
+        afficherLienPublication(post, resultat);
+    });
+});

@@ -14,15 +14,14 @@
 
         public function home(){
             if(isset($_SESSION['utilisateur'])){
+                // réinitialiser le feed en session pour éviter les effets de cache
+                unset($_SESSION['feed'], $_SESSION['feedIndex']);
                 $publications = Publication::getPublications($this->connexion);
                 require('./Views/home.php');
             }
             else{
                 header("Location: /");
             }
-
-
-
         }
 
         public function choixConnexion(){

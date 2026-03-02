@@ -159,7 +159,7 @@ class Publication
         if ($dateLimite === null) {
             $dateLimite = date('Y-m-d H:i:s');
         }
-            // Récupérer les IDs déjà chargés dans la session
+        // Récupérer les IDs déjà chargés dans la session
         $idDejaCharge = $_SESSION['feed'] ?? [];
         $idDejaCharge = array_column($idDejaCharge, 'id_publication');
 
@@ -207,7 +207,7 @@ class Publication
             FROM Publication p
             JOIN Utilisateur u ON p.id_utilisateur = u.id_utilisateur
             JOIN EtreAmis e ON p.id_utilisateur = e.id_utilisateur2 and e.id_utilisateur1 = ? and e.statut='ami'
-            WHERE p.id_utilisateur != ? and p.date_publication < ? and p.id_publication $notInSql1
+            WHERE p.id_utilisateur != ? and p.date_publication < ? $notInSql1
             Order BY p.date_publication DESC
             LIMIT 85) 
     UNION ALL
@@ -245,7 +245,7 @@ class Publication
                     WHERE e2.id_utilisateur1 = ? 
                       AND e2.id_utilisateur2 = p.id_utilisateur 
                       AND e2.statut = 'ami'
-                ) and p.date_publication < ? and p.id_publication $notInSql2
+                ) and p.date_publication < ? $notInSql2
             Order BY p.date_publication DESC
              LIMIT 15) 
     ) AS feed 
@@ -262,6 +262,10 @@ class Publication
 
             $stmt->execute($params);
             $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            if (empty($publications)) {
+                return [];
+            }
+
             foreach ($publications as $key => $publication) {
                 $publications[$key]['like'] = Like::aLikePublication(
                     $connexion,
@@ -273,17 +277,17 @@ class Publication
             usort($publications, function ($a, $b) {
                 return $b['score'] <=> $a['score'];
             });
-            if(!isset($_SESSION['feed'])) {
-                $_SESSION['feed'] = $publications;
-                $_SESSION['feedIndex'] = 0;
-            }
+            
+            $_SESSION['feed'] = $publications;
+            $_SESSION['feedIndex'] = 15;
+            
             
 
         } catch (PDOException $e) {
             echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
             $publications = [];
         }
-        return array_slice($publications, 0, 14);
+        return array_slice($publications, 0, 15);
     }
 
     private static function calculerScore($nbLike, $nbCommentaire, $sontAmis, $aLikePublication, $aCommenterPublication, $aEnvoyerMessage, $datePublication)

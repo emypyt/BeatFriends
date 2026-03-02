@@ -1,7 +1,7 @@
-const likesPosts = document.querySelectorAll(".like");
-
 const like = async (evt) => {
-    const boutonLike = evt.currentTarget;
+    const target = evt.target;
+    const boutonLike = target.closest('.like');
+    if (!boutonLike) return;
     const article = boutonLike.closest("article");
     const id = article.id;
 
@@ -21,6 +21,7 @@ const like = async (evt) => {
         const compteur = boutonLike.nextElementSibling;
         const auteur = article.querySelector("h3").textContent;
         let nbLike = parseInt(compteur.textContent);
+        if (Number.isNaN(nbLike)) nbLike = 0;
 
 
 
@@ -45,7 +46,7 @@ const like = async (evt) => {
 
         } else {
             icon.className = "fa-regular fa-heart";
-            compteur.textContent = nbLike - 1;
+            compteur.textContent = Math.max(0, nbLike - 1);
         }
 
     } catch (e) {
@@ -55,6 +56,5 @@ const like = async (evt) => {
     }
 };
 
-likesPosts.forEach(post => {
-    post.addEventListener('click', like);
-});
+// Event delegation: handle clicks on current and future .like buttons
+document.addEventListener('click', like);
