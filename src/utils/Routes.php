@@ -33,7 +33,8 @@ $routes = [
     '/messagerie' => ['MessagerieController', 'getMessagerie'],
     '/envoyerMessage' => ['MessagerieController', 'envoyerMessage'],
     '/getConversation/(.*)' => ['MessagerieController', 'getConversation'],
-    '/traiterSignalement/([0-9]+)' => ['SignalementController', 'traiterSignalement']
+    '/traiterSignalement/([0-9]+)' => ['SignalementController', 'traiterSignalement'],
+    '/chargerPosts' => ['PublicationController', 'chargerPosts']
 
 
 ];

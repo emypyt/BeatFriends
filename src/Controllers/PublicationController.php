@@ -86,4 +86,68 @@ class PublicationController
         http_response_code(400);
         echo json_encode(['success' => false, 'message' => 'ID invalide']);
     }
+
+   public function chargerPosts()
+{
+    if (!isset($_SESSION['feed']) || !isset($_SESSION['feedIndex'])) {
+        http_response_code(400);
+        echo "Aucun post à charger";
+        return;
+    }
+
+    $feed = $_SESSION['feed'];
+    $index = $_SESSION['feedIndex']+15;
+    $postsToLoad = array_slice($feed, $index, 15);
+
+    $html = "";
+    foreach ($postsToLoad as $publication) {
+        $html .= '<article class="posts" id="' . htmlspecialchars($publication['id_publication']) . '">
+            <div>
+                <a href="/profil/' . htmlspecialchars($publication['pseudo']) . '">
+                    <img src="/img/' . htmlspecialchars($publication['pseudo']) . '" alt="profile picture" class="photoProfilPublication">
+                    <h3>' . htmlspecialchars($publication['pseudo']) . '</h3>
+                </a>
+            </div>
+            <h4>' . htmlspecialchars($publication['contenu']) . '</h4>
+            <a class="lienPublicationDeezer" target="_blank" href="' . htmlspecialchars($publication['lien'] ?? '') . '">Link</a>
+            <div class="likeCommentaire">
+                <div class="contenaire">' .
+                    ($publication['like'] 
+                        ? "<button class='like'><i class='fa-solid fa-heart'></i></button>"
+                        : "<button class='like'><i class='fa-regular fa-heart'></i></button>"
+                    ) . 
+                    '<p>' . $publication['nbLike'] . '</p>
+                </div>
+                <div class="contenaire">
+                    <button class="btCommenter"><i class="fa-regular fa-comment"></i></button>
+                    <p>' . $publication['nbCommentaire'] . '</p>
+                </div>
+            </div>
+            <p class="date">' . htmlspecialchars($publication['date_publication']) . '</p>
+            <p>
+                <button class="btSignaler" data-post-id="' . htmlspecialchars($publication['id_publication']) . '">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </button>
+            </p>
+        </article>';
+    }
+
+    $_SESSION['feedIndex'] = $_SESSION['feedIndex'] + count($postsToLoad);
+    // Si on arrive à la fin du feed
+        if ($_SESSION['feedIndex'] >= count($_SESSION['feed'])) {
+            $minDate = min(array_column($_SESSION['feed'], 'date_publication'));
+            $nouveauxPosts = Publication::getPublications($this->connexion, $minDate);
+
+            // filtrer pour éviter doublons
+            $idsExistants = array_column($_SESSION['feed'], 'id_publication');
+            $nouveauxPosts = array_filter($nouveauxPosts, fn($p) => !in_array($p['id_publication'], $idsExistants));
+
+            if (!empty($nouveauxPosts)) {
+                $_SESSION['feed'] = array_merge($_SESSION['feed'], $nouveauxPosts);
+            }
+        }
+
+    echo $html;
 }
+    }
+

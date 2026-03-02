@@ -7,6 +7,7 @@
 <script src="/scripts/commenter.js" defer></script>
 <script src="/scripts/signaler.js" defer></script>
 <script src="/scripts/afficherLienPublication.js" defer></script>
+<script src="/scripts/afficherPosts.js" defer></script>
 
 
 <div class="home">
@@ -67,7 +68,9 @@
 
 
                 </article>
-            <?php endforeach; ?>
+            <?php endforeach; ?>    
+
+
 
             <!-- Boîte de dialogue modale contenant le formulaire de signalement-->
             <dialog id="favDialog">
@@ -97,7 +100,7 @@
         <?php endif; ?>
 
     </div>
-
+            <button id="loadMoreBtn" class="bouton">Load more posts</button>
     <div class="sidebar">
         <div class="notifs">
             <h1>News</h1>
