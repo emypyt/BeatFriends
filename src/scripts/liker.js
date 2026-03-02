@@ -31,6 +31,7 @@ const like = async (evt) => {
 
             if(auteur !== pseudoUtilisateur){
                 let notif = await fetch(`/creerNotif/like/${id}`, {method : "POST"}) ;
+                
 
                 if(notif.ok && window.socket?.readyState === WebSocket.OPEN){
                     const data = {

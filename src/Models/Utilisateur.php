@@ -402,7 +402,7 @@ Class  Utilisateur
     }
 
     public static function getPseudoById($id, $connexion){
-        $stmt = $connexion->prepare("SELECT pseudo FROM utilisateurs WHERE id = ?");
+        $stmt = $connexion->prepare("SELECT pseudo FROM Utilisateur WHERE id_utilisateur = ?");
         $stmt->execute([$id]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
         return $row ? $row['pseudo'] : null;
