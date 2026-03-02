@@ -22,6 +22,7 @@ function paintNotif(notification){
     if(notification["redirection"]){
         divNotif.style.cursor = "pointer";
         divNotif.addEventListener("click", () => {
+            console.log("cliquee")
             window.location.href = notification["redirection"];
         });
     }

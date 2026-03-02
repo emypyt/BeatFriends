@@ -19,7 +19,9 @@ const like = async (evt) => {
         const resultat = (await reponse.text()).trim();
         const icon = boutonLike.querySelector("i");
         const compteur = boutonLike.nextElementSibling;
-        const auteur = article.querySelector("h3").textContent;
+        //const auteur = article.querySelector("h3").textContent;
+        const auteurElement = article.querySelector(".pseudoPost") || document.getElementById("pseudoUtilisateur");
+        const auteur = auteurElement?.textContent?.replace("@", "");
         let nbLike = parseInt(compteur.textContent);
         if (Number.isNaN(nbLike)) nbLike = 0;
 

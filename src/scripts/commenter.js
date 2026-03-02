@@ -48,47 +48,46 @@ const commenter = (evt) => { //pas besoin de async car on manipule juste le dom,
 
     chargerCommentaires(id, zoneAffichageCommentaires);
 
-    //quand le bouton envoyer est cliqué
-    btPublier.addEventListener('click', async() => {
+    btPublier.addEventListener('click', async () => {
         const contenu = zoneCommentaire.value.trim();
-        if(!contenu) return ; //ne rien faire si le commentaire est vide
+        if (!contenu) return;
 
-        try{
-            //appel du fetch pour envoyer le commentaire
-            const reponse = await fetch(`/commenter/${parseInt(id)}`, { method: 'POST', headers: { 'Content-Type' : 'application/json' }, body: JSON.stringify({ contenu }) });
-            if (!reponse.ok) {
-                console.error("Erreur serveur");
-                return;
-            }
-            else if(document.getElementById(id).querySelector("h3").textContent !== pseudoUtilisateur){
-                let notif = await fetch(`/creerNotif/commentaire/${id}`, {method : "POST"}) ;
-                if(!notif.ok){
-                    console.log("Erreur lors de l'envoie de la notif") ;
-                }
-                else{
-                    let data = {
-                        "id_notif" : (await notif.text()).trim(),
-                        "type" : "notif",
-                        "to" : document.getElementById(id).querySelector("h3").textContent ,
-                        "date_notification" : new Date().toLocaleString(),
-                        "content" : `${pseudoUtilisateur} commented your post`
-                    } ;
-                    console.log(data) ;
-                    window.socket.send(JSON.stringify(data)) ;
-                }
-            }
-            const resultat = (await reponse.text()).trim();
+        try {
+            const reponse = await fetch(`/commenter/${parseInt(id)}`, { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify({ contenu }) 
+            });
 
-            //vide le input et recharge les commentaires
-            zoneCommentaire.value = "" ; 
+            if (!reponse.ok) throw new Error("Erreur lors de l'envoi du commentaire");
+
+            zoneCommentaire.value = ""; 
             zoneAffichageCommentaires.innerHTML = "";
-            chargerCommentaires(id, zoneAffichageCommentaires);
+            await chargerCommentaires(id, zoneAffichageCommentaires); // On recharge tout de suite
+
+
+            const auteurPost = document.getElementById("pseudoUtilisateur").textContent.replace('@', '');
+
+            if (auteurPost !== pseudoUtilisateur) {
+                let notif = await fetch(`/creerNotif/commentaire/${id}`, { method: "POST" });
+                if (notif.ok) {
+                    let id_notif_brut = await notif.text();
+                    let data = {
+                        "id_notif": id_notif_brut.trim(),
+                        "type": "notif",
+                        "to": auteurPost,
+                        "date_notification": new Date().toLocaleString(),
+                        "content": `${pseudoUtilisateur} commented your post`
+                    };
+                    window.socket.send(JSON.stringify(data));
+                }
+            }
 
         } catch (e) {
-            console.error("Erreur réseau", e);
+            console.error("Erreur :", e);
         }
     });
-    
+   
 }
 
 async function chargerCommentaires(id, zoneAffichageCommentaires) {
@@ -188,9 +187,15 @@ function afficherCommentaire(commentaire, zoneAffichageCommentaires){
     zoneAffichageCommentaires.appendChild(divComm);
 }
 
-commentairePosts.forEach(post => {
+/* commentairePosts.forEach(post => {
     const publication = post.parentElement;
     const id = publication.id;
 
     post.addEventListener('click', commenter);
+}); */
+
+document.addEventListener("click", (evt) => {
+    const bouton = evt.target.closest(".btCommenter");
+    if (!bouton) return;
+    commenter({ currentTarget: bouton, preventDefault: () => {} });
 });

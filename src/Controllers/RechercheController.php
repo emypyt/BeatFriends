@@ -15,57 +15,41 @@ class RechercheController
         $resultats = [];
 
         if (!empty($recherche) && !empty($selected)) {
-            if($selected == "All"){
-                $types = ['Artists', 'Songs', 'Albums', 'People'];
-                foreach ($types as $type) {
-                    switch ($type) {
-                        case 'Artists':
-                            $resultats = array_merge($resultats, Recherche::rechercherArtistesAPI($recherche, $this->connexion));
-                            break;
-                        case 'Songs':
-                            $resultats = array_merge($resultats, Recherche::rechercherSongsAPI($recherche, $this->connexion));
-                            break;
-                        case 'Albums':
-                            $resultats = array_merge($resultats, Recherche::rechercherAlbumsAPI($recherche, $this->connexion));
-                            break;
-                        case 'People':
-                            $res = Recherche::rechercherMembres($recherche, $this->connexion);
-                            if (is_array($res)) { //ajoute un champ "type" pour différencier les utilisateurs des résultats de l'api
-                                foreach ($res as &$user) {
-                                    $user['type'] = 'utilisateur';
-                                }
-                            }
-                            $resultats = array_merge($resultats, $res);
-                            break;
-                    }
-                }
-            }else{
-                switch ($selected) {
-                    case 'Artists':
-                        $resultats = Recherche::rechercherArtistesAPI($recherche, $this->connexion);
-                        break;
+            switch ($selected) {
+                case 'Artists':
+                    $resultats = Recherche::rechercherArtistesAPI($recherche, $this->connexion);
+                    break;
 
-                    case 'Songs':
-                        $resultats = Recherche::rechercherSongsAPI($recherche, $this->connexion);
-                        break;
+                case 'Songs':
+                    $resultats = Recherche::rechercherSongsAPI($recherche, $this->connexion);
+                    break;
 
-                    case 'Albums':
-                        $resultats = Recherche::rechercherAlbumsAPI($recherche, $this->connexion);
-                        break;
+                case 'Albums':
+                    $resultats = Recherche::rechercherAlbumsAPI($recherche, $this->connexion);
+                    break;
 
-                    case 'People':
-                        $res = Recherche::rechercherMembres($recherche, $this->connexion);
-                        if (is_array($res)) {
-                            foreach ($res as &$user) {
-                                $user['type'] = 'utilisateur';
-                            }
+                case 'People':
+                    $res = Recherche::rechercherMembres($recherche, $this->connexion);
+                    if (is_array($res)) {
+                        foreach ($res as &$user) {
+                            $user['type'] = 'utilisateur';
                         }
-                        $resultats = $res;
-                        break;
-                }
-            }
-
-           
+                    }
+                    $resultats = $res;
+                    break;
+                case 'All':
+                    $res = Recherche::rechercherMembres($recherche, $this->connexion);
+                    if (is_array($res)) { //ajoute un champ "type" pour différencier les utilisateurs des résultats de l'api
+                        foreach ($res as &$user) {
+                            $user['type'] = 'utilisateur';
+                        }
+                    }
+                    $resultats = Recherche::rechercherToutAPI($recherche, $this->connexion);
+                    $resultats = array_merge($res, $resultats);
+                    break;
+                default:
+                    break;
+            }    
         }
 
         if (!is_array($resultats)) {
