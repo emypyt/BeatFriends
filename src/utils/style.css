@@ -780,7 +780,7 @@ article p.date {
 }
 
 .postRecherche:last-child { border-bottom: none; }
-.postRecherche:hover { background: var(--surface-3); }
+.postRecherche:hover { background: #5173a6; }
 
 .postRecherche img {
   width: 48px;
@@ -1309,7 +1309,7 @@ label { position: relative; }
 }
 
 .conversations > button:hover {
-  background: linear-gradient(135deg, var(--blue-500), var(--cyan-dim));
+  background: linear-gradient(135deg, #88b8ef, #5377ab);
   box-shadow: var(--glow-sm);
 }
 
@@ -1321,12 +1321,13 @@ label { position: relative; }
   border-radius: var(--r-md);
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease);
-  border: 1px solid transparent;
+  border: 1px solid var(--border);
+  background-color: rgb(249, 251, 255);
 }
 
 .conv:hover {
-  background: var(--surface-2);
-  border-color: var(--border);
+  background: rgba(7, 31, 69, 0.5);
+  border-color: var(--border-hi);
 }
 
 .conv img {
@@ -1338,7 +1339,7 @@ label { position: relative; }
 }
 
 .conv h4 { font-size: 0.9rem; font-weight: 600; }
-.conv span { font-size: 0.75rem; color: var(--text-muted); }
+.conv span { font-size: 0.75rem; color: var(--text-muted);text-overflow: ellipsis;overflow: hidden;}
 
 .chercherUtilisateur {
   background: var(--surface-2);
@@ -1363,7 +1364,7 @@ label { position: relative; }
   transition: background var(--dur-fast) var(--ease);
 }
 
-.chercherUtilisateur .resultat > div:hover { background: var(--surface-3); }
+.chercherUtilisateur .resultat > div:hover { background: #5376ab; }
 
 .chercherUtilisateur img {
   width: 32px;
@@ -1417,7 +1418,7 @@ label { position: relative; }
   gap: 0.2rem;
 }
 
-.message.envoye { align-self: flex-end; align-items: flex-end; }
+.message.envoye { align-self: flex-end; align-items: flex-end;  }
 .message.recu   { align-self: flex-start; align-items: flex-start; }
 
 .message p {
@@ -1426,15 +1427,18 @@ label { position: relative; }
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--text);
+  max-width: 100%;        
+  word-wrap: break-word;   
+  white-space: normal;
 }
 
 .message.envoye p {
-  background: linear-gradient(135deg, var(--blue-700), var(--blue-600));
+  background: white ;
   border-bottom-right-radius: var(--r-sm);
 }
 
 .message.recu p {
-  background: var(--surface-2);
+  background: white;
   border: 1px solid var(--border);
   border-bottom-left-radius: var(--r-sm);
 }
@@ -1621,7 +1625,6 @@ footer {
   color: var(--text-muted);
   font-size: 0.8rem;
   font-family: var(--font-mono);
-  margin-top: 4rem;
 }
 
 /* ─── Output tag ────────────────────────────────── */
