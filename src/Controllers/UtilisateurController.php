@@ -216,13 +216,18 @@ class UtilisateurController{
         }
         if (!empty($_POST['pseudo'])) {
             $nouvPseudo = $_POST['pseudo'] ;
-            $msgPseudo = Utilisateur::verifierPseudo($_POST['pseudo'], $this->connexion) ;
-            if ($msgPseudo == null) {
-                Utilisateur::updatePseudo($this->connexion, $pseudo, $nouvPseudo);
-                $_SESSION['utilisateur']['pseudo'] = $nouvPseudo;
+            if($pseudo == $nouvPseudo){
+                $msgPseudo = null ;
             }
-            else if ($_SESSION['utilisateur']['pseudo'] != $nouvPseudo) {
-                $erreur = true ;
+             else {
+                $msgPseudo = Utilisateur::verifierPseudo($_POST['pseudo'], $this->connexion) ;
+                if ($msgPseudo == null) {
+                    Utilisateur::updatePseudo($this->connexion, $pseudo, $nouvPseudo);
+                    $_SESSION['utilisateur']['pseudo'] = $nouvPseudo;
+                }
+                else if ($_SESSION['utilisateur']['pseudo'] != $nouvPseudo) {
+                    $erreur = true ;
+                }
             }
         }
         if (!empty($_POST['prenom']) && $_POST['prenom'] != $prenom) {

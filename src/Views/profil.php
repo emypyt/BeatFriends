@@ -8,7 +8,7 @@
 <script src="/scripts/commenter.js" defer></script>
 <script src="/scripts/liker.js" defer></script>
 <script src="/scripts/suppPost.js" defer></script>
-
+<script src="/scripts/focus.js" defer></script>
 <div class="profil">
 
     <?= $button2 ?>

@@ -37,7 +37,7 @@ Class NotificationController{
             case "like" : 
                 $contenu = $_SESSION['utilisateur']['pseudo']." liked your post" ;
                 $pseudoDest = Utilisateur::getPseudoById($idDest, $this->connexion);
-                $redirection = "/profil/".$pseudoDest;
+                $redirection = "/profil/".$pseudoDest."/".$id;
                 break ;
             case "accept" : 
                 $contenu = $_SESSION['utilisateur']['pseudo']." accepted your invitation" ;
@@ -46,7 +46,7 @@ Class NotificationController{
             case "commentaire" : 
                 $contenu = $_SESSION['utilisateur']['pseudo']." commented your post" ;
                 $pseudoDest = Utilisateur::getPseudoById($idDest, $this->connexion);
-                $redirection = "/profil/".$pseudoDest;
+                $redirection = "/profil/".$pseudoDest.'/'.$id;
                 break ;
             case "signalement" : 
                 $contenu = "Warning : your post has been reported for violating the platform's rules." ;

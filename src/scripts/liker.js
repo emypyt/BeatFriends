@@ -20,7 +20,7 @@ const like = async (evt) => {
         const icon = boutonLike.querySelector("i");
         const compteur = boutonLike.nextElementSibling;
         //const auteur = article.querySelector("h3").textContent;
-        const auteurElement = article.querySelector(".pseudoPost") || document.getElementById("pseudoUtilisateur");
+        const auteurElement = article.querySelector("h3") ||document.getElementById("pseudoUtilisateur");
         const auteur = auteurElement?.textContent?.replace("@", "");
         let nbLike = parseInt(compteur.textContent);
         if (Number.isNaN(nbLike)) nbLike = 0;
@@ -41,8 +41,10 @@ const like = async (evt) => {
                         "type" : "notif",
                         "to" : auteur,
                         "date_notification" : new Date().toLocaleString(),
-                        "content" : `${pseudoUtilisateur} liked your publication`
+                        "content" : `${pseudoUtilisateur} liked your publication`,
+                        "redirection" : `/profil/${auteur}/${id}`
                     } ;
+                    console.log("🚀 ~ like ~ data:", data)
                     window.socket.send(JSON.stringify(data)) ;
                 }
             }

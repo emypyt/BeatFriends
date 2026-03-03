@@ -15,6 +15,7 @@ $routes = [
     '/creerMDP' => ['UtilisateurController', 'creerMDP'],
     '/editProfil/([0-1])' => ['UtilisateurController', 'editProfil'],
     '/profil/([a-zA-Z0-9_-]+)' => ['UtilisateurController', 'profil'],
+    '/profil/([a-zA-Z0-9_-]+)/([0-9]+)' => ['UtilisateurController', 'profil'],
     '/sabonner/(.*)' => ['UtilisateurController', 'sabonner'],
     '/desabonner/(.*)' => ['UtilisateurController', 'desabonner'],
     '/creerPublication' => ['PublicationController', 'creerPublication'],

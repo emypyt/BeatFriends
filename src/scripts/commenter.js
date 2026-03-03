@@ -66,7 +66,10 @@ const commenter = (evt) => { //pas besoin de async car on manipule juste le dom,
             await chargerCommentaires(id, zoneAffichageCommentaires); // On recharge tout de suite
 
 
-            const auteurPost = document.getElementById("pseudoUtilisateur").textContent.replace('@', '');
+            let auteurPost = document.getElementById("pseudoUtilisateur")?.textContent.replace('@', '');
+            if(!auteurPost) {
+                auteurPost = publication.querySelector("h3")?.textContent.replace('@', '') || null;
+            };
 
             if (auteurPost !== pseudoUtilisateur) {
                 let notif = await fetch(`/creerNotif/commentaire/${id}`, { method: "POST" });
@@ -77,7 +80,8 @@ const commenter = (evt) => { //pas besoin de async car on manipule juste le dom,
                         "type": "notif",
                         "to": auteurPost,
                         "date_notification": new Date().toLocaleString(),
-                        "content": `${pseudoUtilisateur} commented your post`
+                        "content": `${pseudoUtilisateur} commented your post`,
+                        "redirection": `/profil/${auteurPost}/${id}`
                     };
                     window.socket.send(JSON.stringify(data));
                 }
