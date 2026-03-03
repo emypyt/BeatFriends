@@ -624,11 +624,14 @@ article p.date {
   grid-area: sidebar;
 }
 
-.notifs, .suggestions {
+.notifs{
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-xl);
   padding: 1.25rem;
+  padding-right : 2rem;
+  max-height: 500px;
+  overflow-y: auto;
 }
 
 .notifs h1, .suggestions h1 {
@@ -641,6 +644,34 @@ article p.date {
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
+
+
+/* Scrollbar */
+.notifs::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* Track */
+.notifs::-webkit-scrollbar-track {
+  background: var(--surface-2);
+  border-radius: var(--r-full);
+  margin-top: 4px;           /* évite que la barre touche le haut */
+  margin-bottom: 4px;        /* évite que la barre touche le bas */
+}
+
+/* Thumb */
+.notifs::-webkit-scrollbar-thumb {
+  background: var(--blue-500);   /* couleur unie */
+  border-radius: var(--r-full);
+  border: 1px solid var(--border-hi);
+}
+
+/* Hover */
+.notifs::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan);
+}
+
+
 /* ─── Notifications ─────────────────────────────── */
 .listeNotifs > div {
   padding: 0.65rem 0.85rem;
@@ -685,10 +716,10 @@ article p.date {
   width: 100%; 
   max-width: 100%;
   position: sticky;
-  top: 0;
+  top: 69.5px;
   z-index: 200;
-  background: var(--bg);
   padding: 0.75rem 1rem;
+  
 }
 
 .search-bar {

@@ -9,7 +9,7 @@
 <script src="/scripts/afficherLienPublication.js" defer></script>
 <script src="/scripts/afficherPosts.js" defer></script>
 
-<?php include('recherche.php'); ?>
+
 <div class="home">
     
     <div class="menuBoutons">
@@ -23,6 +23,7 @@
     </div>
 
     <div class="feed">
+        <?php include('recherche.php'); ?>
         
         <?php if (!empty($publications)): ?>
             <?php foreach ($publications as $publication): ?>
