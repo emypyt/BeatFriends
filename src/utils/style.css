@@ -1484,7 +1484,6 @@ label { position: relative; }
 
 /* ─── Discover ──────────────────────────────────── */
 .discover {
-  max-width: 900px;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -1518,7 +1517,7 @@ label { position: relative; }
 }
 
 .genre-link:hover {
-  background: linear-gradient(135deg, var(--blue-700), var(--blue-600));
+  background: linear-gradient(135deg, #5376ab, #5175ad);
   border-color: var(--blue-500);
   color: var(--white);
   box-shadow: var(--glow-sm);
@@ -1531,6 +1530,20 @@ label { position: relative; }
   padding: 1.5rem;
   position: relative;
   overflow: hidden;
+  display: flex;
+  gap: inherit;
+}
+
+.map-container-map{
+    background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  gap: inherit;
+  width: 75%;
 }
 
 .world-map {
@@ -1542,14 +1555,14 @@ label { position: relative; }
 }
 
 .info-panel {
-  position: absolute;
   top: 2rem;
   right: 2rem;
-  background: rgba(4, 12, 30, 0.85);
+  background: white;
   backdrop-filter: blur(10px);
-  border: 1px solid var(--border-hi);
+  border: 1px solid var(--border);
   border-radius: var(--r-lg);
   padding: 1rem 1.25rem;
+  min-width: 15%;
 }
 
 /* ─── Index / Landing ───────────────────────────── */

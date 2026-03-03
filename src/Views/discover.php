@@ -23,7 +23,7 @@
 
     <div class="map-container">
 
-        <div class="map-container">
+        <div class="map-container-map">
             <?php include("img/worldmap.svg"); ?>
         </div>
 
