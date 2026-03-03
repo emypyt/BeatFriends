@@ -79,6 +79,9 @@ body {
     radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.15), transparent),
     radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0, 212, 255, 0.06), transparent);
   background-attachment: fixed;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+
 }
 
 /* ─── Focus Accessibility ───────────────────────── */
@@ -100,7 +103,7 @@ h1 {
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
-  background: linear-gradient(135deg, var(--white) 0%, var(--blue-200) 60%, var(--cyan) 100%);
+  background: linear-gradient(135deg, #000 0%, #5278ac 60%, #93c5fd 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -149,6 +152,17 @@ header, nav {
   gap: 1rem;
 }
 
+a.logo{
+    display: flex;
+    gap: 3%;
+}
+
+div.droite{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
 /* ─── Buttons ───────────────────────────────────── */
 .bouton,
 button[type="submit"],
@@ -158,7 +172,7 @@ button.bouton {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.65rem 1.4rem;
-  background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-500) 100%);
+  background: linear-gradient(135deg, #5377ab 0%, #93c5fd 100%);
   color: var(--white);
   font-family: var(--font-body);
   font-size: 0.9rem;
@@ -178,7 +192,7 @@ button.bouton {
 
 .bouton:hover,
 button[type="submit"]:hover {
-  background: linear-gradient(135deg, var(--blue-500) 0%, var(--cyan-dim) 100%);
+  background: linear-gradient(135deg, #4f7baf 0%, #3a81cf 100%);
   box-shadow: var(--glow-md);
   transform: translateY(-1px);
   color: var(--white);
@@ -256,6 +270,15 @@ button {
 .btEnvoyer:hover { color: var(--cyan); }
 
 .like .fa-solid.fa-heart { color: #f472b6; }
+
+.btsSuppPost{
+    width: fit-content;
+  padding: 5px;
+  align-self: flex-end;
+  background-color: #deedff;
+  border-radius: 50%;
+  border: 1px solid #5377ab;
+}
 
 /* ─── Forms ─────────────────────────────────────── */
 input[type="text"],
@@ -581,6 +604,16 @@ audio::-webkit-media-controls-panel {
   color: var(--cyan);
 }
 
+article p.date {
+    width: fit-content;
+}
+
+.finPublication{
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+}
 /* ─── Sidebar ───────────────────────────────────── */
 .sidebar {
   display: flex;
@@ -754,7 +787,7 @@ audio::-webkit-media-controls-panel {
   transition: background var(--dur-fast) var(--ease);
 }
 
-.search-results > div:hover { background: var(--surface-3); }
+.search-results > div:hover { background: #5079ae; }
 .search-results > div:last-child { border-bottom: none; }
 
 .search-results .text { font-size: 0.9rem; font-weight: 500; }
@@ -1078,7 +1111,7 @@ tbody td { padding: 0.75rem 1rem; color: var(--text); }
 .stat h3 {
   font-size: 1rem;
   font-weight: 700;
-  background: linear-gradient(135deg, var(--blue-300), var(--cyan));
+  background: linear-gradient(135deg, var(--blue-300), #5377ab);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1150,7 +1183,7 @@ tbody td { padding: 0.75rem 1rem; color: var(--text); }
 #oeilMdp, #oeilConfMDP {
   position: absolute;
   right: 0.9rem;
-  top: 50%;
+  top: 54%;
   transform: translateY(-50%);
   color: var(--text-muted);
   cursor: pointer;
@@ -1184,6 +1217,9 @@ label { position: relative; }
   gap: 1.5rem;
   align-items: center;
   text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
 }
 
 /* ─── Create Publication ────────────────────────── */
@@ -1531,8 +1567,7 @@ label { position: relative; }
   color: #fca5a5;
   font-size: 0.8rem;
   font-weight: 500;
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.25);
+
   border-radius: var(--r-sm);
   padding: 0.4rem 0.75rem;
 }

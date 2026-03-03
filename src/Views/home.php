@@ -67,8 +67,8 @@
                         <output id="output"></output>
                     </div>
 
-                    
 
+                    
 
                 </article>
             <?php endforeach; ?>    
