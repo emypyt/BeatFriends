@@ -1,4 +1,5 @@
-<?php require_once('utils/header.php') ?>
+<?php require_once('utils/header.php');
+require_once('utils/fonctions.php');?>
 <script>
     const pseudoUtilisateur = <?= json_encode($_SESSION['utilisateur']['pseudo']) ?>
 </script>
@@ -58,7 +59,7 @@
                         </div>
                     </div>
                     <div class="finPublication">
-                        <p class='date'><?php echo htmlspecialchars($publication['date_publication']); ?></p>
+                        <p class='date'><?php echo htmlspecialchars(timeAgoEnglish($publication['date_publication'])); ?></p>
 
                         <p>
                             <button class='btSignaler' data-post-id="<?= $publication['id_publication'] ?>">
