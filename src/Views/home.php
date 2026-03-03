@@ -57,15 +57,12 @@ require_once('utils/fonctions.php');?>
                             <button class='btCommenter'><i class='fa-regular fa-comment'></i></button>
                             <p><?php echo $publication['nbCommentaire'] ?></p>
                         </div>
+                        <button class='btSignaler' data-post-id="<?= $publication['id_publication'] ?>">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </button>
                     </div>
                     <div class="finPublication">
                         <p class='date'><?php echo htmlspecialchars(timeAgoEnglish($publication['date_publication'])); ?></p>
-
-                        <p>
-                            <button class='btSignaler' data-post-id="<?= $publication['id_publication'] ?>">
-                                <i class="fa-solid fa-triangle-exclamation"></i>
-                            </button>
-                        </p>
                         <output id="output"></output>
                     </div>
 
