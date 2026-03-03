@@ -16,9 +16,7 @@
         <a href="/home" class="boutonCote">Home</a>
         <a href="/discover" class="boutonCote">Discover</a>
         <a href="/messagerie" class="boutonCote">Messages</a>
-        <a href="" class="boutonCote">Notifications</a>
         <a href="/creerPublication" class="boutonCote">Create content</a>
-        <a href="/profil/<?= $_SESSION['utilisateur']['pseudo'] ?>" class="boutonCote">Profile</a>
         <?php if (isset($_SESSION['utilisateur']['pseudo']) && $_SESSION['utilisateur']['pseudo'] === 'admin') : ?>
             <a href="/admin" class="boutonCote admin-btn">Admin Panel</a>
         <?php endif; ?>
@@ -113,9 +111,6 @@
 
         </div>
 
-        <div class="suggestions">
-            <h1>Suggestions</h1>
-        </div>
     </div>
 
 
