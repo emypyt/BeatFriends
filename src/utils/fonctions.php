@@ -36,9 +36,9 @@
 
         $interval = $now->diff($dt);
         if($interval->y >= 1){
-            return $dt->format('j F Y');
+            return $dt->format('F j Y');
         }
 
-        return $dt->format('j F');
+        return $dt->format('F j');
     }
 ?>
