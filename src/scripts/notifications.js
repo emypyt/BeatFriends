@@ -13,7 +13,7 @@ function paintNotif(notification){
     let paragraphe = document.createElement("p") ;
     let date = document.createElement("span") ;
     paragraphe.textContent = notification["content"] ;
-    date.textContent = notification["date_notification"] ;
+    date.textContent = timeAgoEnglish(notification["date_notification"]) ;
     divNotif.appendChild(paragraphe) ;
     divNotif.appendChild(date) ;
     divNotif.className = notification["vue"] ? "vue" : "new" ;
@@ -46,4 +46,31 @@ async function checkNotifs(){
 }
 checkNotifs() ;
 
+function timeAgoEnglish(dateString) {
+    const date = new Date(dateString);
+    const now = new Date();
+    const secondsAgo = Math.floor((now - date) / 1000);
 
+    if (secondsAgo < 60) {
+        return `${secondsAgo} seconds ago`;
+    }
+    const minutesAgo = Math.floor(secondsAgo / 60);
+    if (minutesAgo < 60) {
+        return `${minutesAgo} minutes ago`;
+    }
+    const hoursAgo = Math.floor(minutesAgo / 60);
+    if (hoursAgo < 24) {
+        return `${hoursAgo} hours ago`;
+    }
+    const daysAgo = Math.floor(hoursAgo / 24);
+    if (daysAgo < 7) {
+        return `${daysAgo} days ago`;
+    }
+    if(daysAgo < 365){
+
+    const strDate = date.toLocaleDateString('en-US', {day: 'numeric',  month: 'long' });
+    return strDate;
+    }
+    const strDate = date.toLocaleDateString('en-US', { day: 'numeric', month: 'long',  year: 'numeric' });
+    return strDate;
+}

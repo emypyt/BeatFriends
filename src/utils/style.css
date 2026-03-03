@@ -316,6 +316,11 @@ button {
     border: 1px solid #5377ab;
 }
 
+.btsSuppPost:hover {
+    background-color: #c4d4f7;
+    border-color: #3a81cf;
+}
+
 /* ─── Forms ─────────────────────────────────────── */
 input[type="text"],
 input[type="email"],
@@ -1447,6 +1452,8 @@ label {
     padding: 0;
     max-width: 100%;
     background: radial-gradient(circle, rgb(110, 152, 206) 27%, rgb(110, 152, 206) 67%, rgb(145, 185, 236) 100%);
+    margin: 0;
+  width: 100%;
 }
 
 .conversations {
