@@ -14,7 +14,7 @@
         <a href="/creerPublication" class="boutonCote">Create content</a>
     </div>
 
-    <div class="signalements">
+    <div class="signalements" style="grid-area: signalements;">
         <h1>Reports</h1>
         <h2>all reports : <?= $nbSignalementsTotal ?> </h2>
         <h2>reports to be processed : <?= $nbSignalementsNonTraites ?></h2>
