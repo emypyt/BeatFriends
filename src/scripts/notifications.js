@@ -1,5 +1,5 @@
 const div = document.querySelector(".listeNotifs");
-const button = document.querySelector("header div.droite").children[2];
+const button = document.querySelector("header div.droite").children[1];
 const id = new URL(button.href).pathname.split('/').filter(Boolean).pop();
 
 function paintNotif(notification){
