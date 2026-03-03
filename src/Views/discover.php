@@ -1,7 +1,10 @@
 <?php require_once('utils/header.php') ?>
+
+<script src="/scripts/discover.js" defer></script>
+
+
 <div class="discover">
     <h1>Discover artists from all around the world!</h1>
-    <p>(coming soon)</p>
 
     <div class="genres-container">
         <h3>Explore by genre</h3>
@@ -18,11 +21,16 @@
     </div>
 
     <div class="map-container">
-        <img src="img/worldmap-blue.png" class='world-map' alt="world map">
+
+        <div class="map-container">
+            <?php include("img/worldmap.svg"); ?>
+        </div>
+
         <div class="info-panel">
             <h3>Artists around the world</h3>
             <p>Click on a country to see artists</p>
         </div>
-    </div
-        <?php require_once('utils/footer.php') ?>
+    </div>
 
+    <p>sadly we don't have any data for the black colored countries</p>
+    <?php require_once('utils/footer.php') ?>
