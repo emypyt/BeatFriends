@@ -334,6 +334,7 @@ select {
     font-size: 0.95rem;
     padding: 0.7rem 1rem;
     transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
 }
 
 input:focus,
@@ -461,18 +462,17 @@ main{
 
 /* ─── Menu Lateral ──────────────────────────────── */
 .menuBoutons {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  position: sticky;
-  top: 80px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 1rem;
-  grid-area: menu;
-  box-shadow: var(--shadow-soft);
-
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    position: sticky;
+    top: 80px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 1rem;
+    grid-area: menu;
+    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
 }
 
 /* ─── Feed ──────────────────────────────────────── */
@@ -502,17 +502,16 @@ main{
 
 /* ─── Posts / Articles ──────────────────────────── */
 .posts {
-
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 1.25rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease);
-  animation: fadeInUp var(--dur-slow) var(--ease-out) both;
-  box-shadow: var(--shadow-soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease);
+    animation: fadeInUp var(--dur-slow) var(--ease-out) both;
+    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
 }
 
 .posts:hover {
@@ -714,6 +713,7 @@ article p.date {
     padding-right: 2rem;
     max-height: 500px;
     overflow-y: auto;
+    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
 }
 
 .notifs h1,
@@ -872,7 +872,7 @@ article p.date {
 }
 
 .postRecherche:hover {
-    background: #5173a6;
+    background: #9bbae1;
 }
 
 .postRecherche img {
@@ -1240,6 +1240,7 @@ tbody td {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
 }
 
 .utilisateur {
@@ -1315,6 +1316,7 @@ tbody td {
     flex-direction: column;
     gap: 1.25rem;
     margin: 1.5rem 0;
+    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
 }
 
 .editProfil label img#photoProfilPreview {
@@ -1342,6 +1344,7 @@ tbody td {
     flex-direction: column;
     gap: 1.25rem;
     margin-top: 1.5rem;
+    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
 }
 
 .connexion h1,
@@ -1405,6 +1408,7 @@ label {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--r-xl);
+    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
 }
 
 /* ─── Create Publication ────────────────────────── */
@@ -1422,6 +1426,7 @@ label {
     flex-direction: column;
     gap: 1.25rem;
     margin-top: 1.5rem;
+    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
 }
 
 .search-fieldset input {
@@ -1675,6 +1680,7 @@ label {
     border: 1px solid var(--border);
     border-radius: var(--r-xl);
     padding: 1.5rem;
+    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
 }
 
 .genre-list {
@@ -1705,9 +1711,7 @@ label {
 }
 
 .map-container {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--r-xl);
+    background: transparent;
     padding: 1.5rem;
     position: relative;
     overflow: hidden;
@@ -1716,7 +1720,7 @@ label {
 }
 
 .map-container-map {
-    background: var(--surface);
+    background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: var(--r-xl);
     padding: 1.5rem;
@@ -1725,6 +1729,7 @@ label {
     display: flex;
     gap: inherit;
     width: 75%;
+    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
 }
 
 .world-map {
@@ -1744,6 +1749,7 @@ label {
     border-radius: var(--r-lg);
     padding: 1rem 1.25rem;
     min-width: 15%;
+    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
 }
 
 /* ─── Index / Landing ───────────────────────────── */
