@@ -57,8 +57,7 @@
                             <p><?php echo $publication['nbCommentaire'] ?></p>
                         </div>
                     </div>
-
-                    <p class='date'><?php echo htmlspecialchars($publication['date_publication']); ?></p>
+                        <p class='date'><?php echo htmlspecialchars($publication['date_publication']); ?></p>
 
                     <p>
                         <button class='btSignaler' data-post-id="<?= $publication['id_publication'] ?>">
@@ -66,6 +65,8 @@
                         </button>
                     </p>
                     <output id="output"></output>
+
+                    
 
 
                 </article>

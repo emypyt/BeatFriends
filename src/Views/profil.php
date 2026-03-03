@@ -11,7 +11,7 @@
 <script src="/scripts/focus.js" defer></script>
 <div class="profil">
 
-    <?= $button2 ?>
+    
 
 
     <?php if (!empty($_SESSION['update'])) : ?>
@@ -28,6 +28,7 @@
                     <h1 id="prenomUtilisateur"><?= $utilisateur->getPrenom() . " " . $utilisateur->getNom() ?></h1>
                     <h3 id="pseudoUtilisateur"><?= "@" . $utilisateur->getPseudo() ?></h3>
                     <?= $button ?>
+                    <?= $button2 ?>
                 </div>
 
             </div>
@@ -75,10 +76,12 @@
                             <p><?php echo $publication['nbCommentaire'] ?></p>
                         </div>
                     </div>
-
-                    <?= $button3 ?>
+                    <div class="finPublication">
+                        <?= $button3 ?>
 
                     <p class='date'><?php echo htmlspecialchars($publication['date_publication']); ?></p>
+                    </div>
+                    
                 </article>
             <?php endforeach; ?>
         <?php else: ?>
