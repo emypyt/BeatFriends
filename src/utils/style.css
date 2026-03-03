@@ -216,11 +216,13 @@ button[type="submit"]:hover {
   transition: all var(--dur-base) var(--ease);
   border: 1px solid transparent;
   text-decoration: none;
+  border-color: var(--border-hi);
+  background-color: var(--surface-2)
 }
 
 .boutonCote:hover {
   color: var(--text);
-  background: var(--surface-3);
+  background: rgba(7, 31, 69, 0.5);
   border-color: var(--border);
 }
 
@@ -382,13 +384,14 @@ textarea {
 .recherche-page {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 2rem 0.75rem;
 }
 
 /* HOME */
 .home {
-  display: flex;
+  display: grid;
   grid-template-columns: 240px 1fr 280px;
+  grid-template-areas: "menu feed sidebar";
   gap: 2rem;
   align-items: start;
   padding-top: 2rem;
@@ -405,6 +408,7 @@ textarea {
   border: 1px solid var(--border);
   border-radius: var(--r-xl);
   padding: 1rem;
+  grid-area: menu;
 }
 
 /* ─── Feed ──────────────────────────────────────── */
@@ -412,6 +416,8 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  grid-area: feed;
+  padding: 0 2.5rem;
 }
 
 .feed > h1 {
@@ -548,6 +554,7 @@ textarea {
   width: 100%;
   margin-top: 0.5rem;
   height: 32px;
+  background-color: white;
 }
 
 audio::-webkit-media-controls-panel {
@@ -579,7 +586,8 @@ audio::-webkit-media-controls-panel {
 }
 
 #loadMoreBtn {
-  align-self: center;
+  align-self: center; 
+  margin-top: auto;
   margin: 0.5rem auto;
   background: transparent;
   border: 1px solid var(--border-hi);
@@ -613,6 +621,7 @@ article p.date {
   gap: 1.5rem;
   position: sticky;
   top: 80px;
+  grid-area: sidebar;
 }
 
 .notifs, .suggestions {
@@ -632,14 +641,59 @@ article p.date {
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
+/* ─── Notifications ─────────────────────────────── */
+.listeNotifs > div {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.listeNotifs > div p {
+  font-size: 0.875rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.listeNotifs > div span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  opacity: 0.7;
+}
+
+.listeNotifs > div.new {
+  background: var(--surface-2);
+  border-color: var(--border-hi);
+}
+
+.listeNotifs > div.vue {
+  background: var(--surface-2);
+}
+
+.listeNotifs > div:hover {
+  border-color: var(--border-hi);
+  background: rgba(7, 31, 69, 0.5);
+}
 
 /* ─── Search Bar ────────────────────────────────── */
 .recherche {
-  position: relative;
+  position: sticky;
+  width: 100%; 
+  max-width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--bg);
+  padding: 0.75rem 1rem;
 }
 
 .search-bar {
   position: relative;
+  width: 100%;
 }
 
 .icone-annuler {
@@ -653,6 +707,7 @@ article p.date {
   padding-right: 2.5rem;
   border-radius: var(--r-full);
   background: var(--surface-2);
+  width: 100%;
 }
 
 .icone-annuler .fa-xmark {
@@ -676,7 +731,8 @@ article p.date {
   background: var(--surface-2);
   border: 1px solid var(--border-hi);
   border-radius: var(--r-lg);
-  max-height: 400px;
+  max-height: 480px;
+  min-width: 420px;
   overflow-y: auto;
   display: none;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), var(--glow-sm);
@@ -853,7 +909,7 @@ dialog .actions {
   transition: all var(--dur-fast) var(--ease);
 }
 
-#cancelBtn:hover { background: var(--surface-3); color: var(--text); }
+#cancelBtn:hover { background: rgba(7, 31, 69, 0.5); color: var(--text); }
 
 .btSupprimer {
   background: rgba(239, 68, 68, 0.15);
@@ -1563,6 +1619,7 @@ output { font-size: 0.8rem; color: var(--text-muted); }
   .boutonCote {
     font-size: 0.8rem;
     padding: 0.5rem 0.75rem;
+    
   }
 
   .messagerie {

@@ -9,9 +9,9 @@
 <script src="/scripts/afficherLienPublication.js" defer></script>
 <script src="/scripts/afficherPosts.js" defer></script>
 
-
+<?php include('recherche.php'); ?>
 <div class="home">
-    <?php include('recherche.php'); ?>
+    
     <div class="menuBoutons">
         <a href="/home" class="boutonCote">Home</a>
         <a href="/discover" class="boutonCote">Discover</a>
@@ -22,9 +22,8 @@
         <?php endif; ?>
     </div>
 
-
     <div class="feed">
-        <h1>FEED</h1>
+        
         <?php if (!empty($publications)): ?>
             <?php foreach ($publications as $publication): ?>
                 <article class="posts" id="<?= $publication['id_publication'] ?>">
@@ -57,17 +56,19 @@
                             <p><?php echo $publication['nbCommentaire'] ?></p>
                         </div>
                     </div>
+                    <div class="finPublication">
                         <p class='date'><?php echo htmlspecialchars($publication['date_publication']); ?></p>
 
-                    <p>
-                        <button class='btSignaler' data-post-id="<?= $publication['id_publication'] ?>">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-                        </button>
-                    </p>
-                    <output id="output"></output>
+                        <p>
+                            <button class='btSignaler' data-post-id="<?= $publication['id_publication'] ?>">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </button>
+                        </p>
+                        <output id="output"></output>
+                    </div>
+
 
                     
-
 
                 </article>
             <?php endforeach; ?>    
@@ -100,6 +101,7 @@
         <?php else: ?>
             <p>No posts available.</p>
         <?php endif; ?>
+        <button id="loadMoreBtn" class="bouton">Load more posts</button>
 
     </div>
             <button id="loadMoreBtn" class="bouton">Load more posts</button>
