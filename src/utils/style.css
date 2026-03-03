@@ -642,7 +642,7 @@ main{
 }
 
 audio::-webkit-media-controls-panel {
-    background: var(--surface-3);
+    background: var(--surface-2);
 }
 
 /* Track list */
