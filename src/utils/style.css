@@ -1594,6 +1594,9 @@ footer {
   color: var(--text-muted);
   font-size: 0.8rem;
   font-family: var(--font-mono);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 }
 
 /* ─── Output tag ────────────────────────────────── */

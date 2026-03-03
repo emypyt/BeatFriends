@@ -4,9 +4,10 @@
 
 
 <div class="discover">
-    <h1>Discover artists from all around the world!</h1>
+    
 
     <div class="genres-container">
+        <h1>Discover artists from all around the world!</h1>
         <h3>Explore by genre</h3>
         <ul class="genre-list">
             <li><a href="#" class="genre-link">Pop</a></li>
