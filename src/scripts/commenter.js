@@ -37,8 +37,13 @@ const commenter = (evt) => { //pas besoin de async car on manipule juste le dom,
     btPublier.innerHTML = "<i class='fa-regular fa-paper-plane'></i>";
 
     divCommentaires.appendChild(texteCommentaires); //on ajoute tout dans la grande div des commentaires
-    divCommentaires.appendChild(zoneCommentaire);
-    divCommentaires.appendChild(btPublier);
+    const inputWrapper = document.createElement("div");
+    inputWrapper.style.cssText = "display:flex; gap:0.5rem; align-items:center;";
+
+    inputWrapper.appendChild(zoneCommentaire);
+    inputWrapper.appendChild(btPublier);
+    divCommentaires.appendChild(texteCommentaires);
+    divCommentaires.appendChild(inputWrapper);
 
     texteCommentaires.appendChild(zoneAffichageCommentaires); //on ajoute les commentaires existants sous le titre
 

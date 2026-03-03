@@ -105,7 +105,6 @@
         <button id="loadMoreBtn" class="bouton">Load more posts</button>
 
     </div>
-            <button id="loadMoreBtn" class="bouton">Load more posts</button>
     <div class="sidebar">
         <div class="notifs">
             <h1>News</h1>
