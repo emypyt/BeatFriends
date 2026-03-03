@@ -54,6 +54,9 @@
   --dur-fast: 150ms;
   --dur-base: 250ms;
   --dur-slow: 400ms;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.18);
 }
 
 /* ─── Reset & Base ──────────────────────────────── */
@@ -180,10 +183,7 @@ button.bouton {
   border: none;
   border-radius: var(--r-md);
   cursor: pointer;
-  transition:
-    transform var(--dur-fast) var(--ease),
-    box-shadow var(--dur-base) var(--ease),
-    background var(--dur-base) var(--ease);
+  transition:transform var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease), background var(--dur-base) var(--ease);
   box-shadow: var(--glow-sm);
   text-decoration: none;
   white-space: nowrap;
@@ -362,12 +362,14 @@ textarea {
   border: 1px solid var(--border);
   border-radius: var(--r-xl);
   padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
   transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
 }
 
 .card:hover {
   border-color: var(--border-hi);
   box-shadow: var(--glow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 /* ─── Layout Containers ─────────────────────────── */
@@ -382,7 +384,7 @@ textarea {
 .choisirConnexion,
 .creaPub,
 .recherche-page {
-  max-width: 1200px;
+  width: 1200px;
   margin: 0 auto;
   padding: 2rem 0.75rem;
 }
@@ -397,6 +399,20 @@ textarea {
   padding-top: 2rem;
 }
 
+.notifs,
+.genres-container,
+.map-container,
+.signalementsNonTraites,
+.signalementsTraites,
+.signalementsTous,
+.infosUtilisateur,
+.creaPub-form,
+.editProfil form,
+.connexion form,
+.createAccount form {
+  box-shadow: var(--shadow-soft);
+}
+
 /* ─── Menu Lateral ──────────────────────────────── */
 .menuBoutons {
   display: flex;
@@ -409,6 +425,7 @@ textarea {
   border-radius: var(--r-xl);
   padding: 1rem;
   grid-area: menu;
+  box-shadow: var(--shadow-soft);
 }
 
 /* ─── Feed ──────────────────────────────────────── */
@@ -418,7 +435,11 @@ textarea {
   gap: 1.5rem;
   grid-area: feed;
   padding: 0 2.5rem;
+  height: 100%;
+  position: relative;
 }
+
+
 
 .feed > h1 {
   font-size: 1rem;
@@ -442,11 +463,13 @@ textarea {
   gap: 0.75rem;
   transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease);
   animation: fadeInUp var(--dur-slow) var(--ease-out) both;
+  box-shadow: var(--shadow-soft);
 }
 
 .posts:hover {
   border-color: var(--border-hi);
   box-shadow: var(--glow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 @keyframes fadeInUp {
@@ -629,7 +652,6 @@ article p.date {
   border: 1px solid var(--border);
   border-radius: var(--r-xl);
   padding: 1.25rem;
-  padding-right : 2rem;
   max-height: 500px;
   overflow-y: auto;
 }
@@ -852,19 +874,20 @@ article p.date {
 }
 
 .commentaires {
-  background: var(--surface-3);
   border-radius: var(--r-md);
   padding: 0.65rem 0.85rem;
+  margin: 0.25rem 0;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  border-left: 3px solid var(--blue-700);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
 }
 
 .commentaires p:first-child {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--blue-300);
+  color: var(--text);
 }
 
 .commentaires p:nth-child(2) {
@@ -875,7 +898,8 @@ article p.date {
 
 .commentaires p:last-child {
   font-size: 0.875rem;
-  color: var(--text);
+  color: var(--text-muted);
+  opacity: 0.7;
 }
 
 .btAffichageCommentaires {
@@ -887,7 +911,7 @@ article p.date {
   font-size: 0.8rem;
   cursor: pointer;
   transition: all var(--dur-fast) var(--ease);
-  align-self: flex-start;
+  align-self: center;
 }
 
 .btAffichageCommentaires:hover {
@@ -904,7 +928,7 @@ dialog {
   padding: 2rem;
   max-width: 440px;
   width: 90%;
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6), var(--glow-sm);
+  box-shadow: var(--shadow-lg);
 }
 
 dialog::backdrop {
@@ -1699,4 +1723,26 @@ output { font-size: 0.8rem; color: var(--text-muted); }
 .boutonResultat:hover {
   background: var(--surface-3);
   color: var(--cyan);
+}
+
+/* Scrollbar globale identique à celle des notifs */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-2);
+  border-radius: var(--r-full);
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--blue-500);
+  border-radius: var(--r-full);
+  border: 1px solid var(--border-hi);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan);
 }
