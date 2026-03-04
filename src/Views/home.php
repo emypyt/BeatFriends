@@ -60,13 +60,13 @@ require_once('utils/fonctions.php');?>
                         <button class='btSignaler' data-post-id="<?= $publication['id_publication'] ?>">
                             <i class="fa-solid fa-triangle-exclamation"></i>
                         </button>
+                        <div>
+                            <p class='date'><?php echo htmlspecialchars(timeAgoEnglish($publication['date_publication'])); ?></p>
+                        </div>
+                        
+                        
                     </div>
-                    <div class="finPublication">
-                        <p class='date'><?php echo htmlspecialchars(timeAgoEnglish($publication['date_publication'])); ?></p>
-                        <output id="output"></output>
-                    </div>
-
-
+                    <output id="output"></output>
                     
 
                 </article>
@@ -100,9 +100,10 @@ require_once('utils/fonctions.php');?>
         <?php else: ?>
             <p>No posts available.</p>
         <?php endif; ?>
-        <button id="loadMoreBtn" class="bouton">Load more posts</button>
+        
 
     </div>
+    <button id="loadMoreBtn" class="bouton">Load more posts</button>
     <div class="sidebar">
         <div class="notifs">
             <h1>News</h1>
