@@ -573,9 +573,9 @@ textarea {
 }
 
 .posts>div:first-child h3 {
-    font-size: 0.9rem;
+    font-size: 1.5rem;
     font-weight: 600;
-    color: var(--blue-300);
+    color: var(--blue-700);
 }
 
 .posts h4 {
@@ -1812,6 +1812,15 @@ path.country.selected {
     align-items: center;
     gap: 2.5rem;
 }
+
+.index-title-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 1rem 1.5rem;
+    box-shadow: var(--shadow-soft);
+}
+
 
 .atouts ul {
     list-style: none;
