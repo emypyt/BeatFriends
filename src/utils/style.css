@@ -296,7 +296,7 @@ button {
 }
 
 .btSignaler:hover {
-    color: #fb923c;
+    color: var(--grey-400);
 }
 
 .btEnvoyer:hover {
@@ -1768,7 +1768,7 @@ path.country:hover {
 
 /* Couleur quand un pays est sélectionné */
 path.country.selected {
-    fill: var(--bg) !important; /* orange, change si tu veux */
+    fill: var(--bg) !important; 
     stroke: #000;
     stroke-width: 1.5px;
 }
