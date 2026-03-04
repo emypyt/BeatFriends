@@ -1822,13 +1822,15 @@ path.country.selected {
 
 /* ─── Index / Landing ───────────────────────────── */
 .index {
-    max-width: 600px;
-    margin: 5rem auto;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2.5rem;
+    gap: 3.5rem;
+    height: 100%;
+    justify-content: center;
+    position: relative;
+    box-sizing: border-box;
 }
 
 .index-title-box {
