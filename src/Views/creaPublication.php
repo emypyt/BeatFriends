@@ -3,7 +3,7 @@
 
 
 <div class="creaPub">
-    <h1>Create a publication</h1>
+    
 
     <?php
     $erreurs = array_filter([$msgContenu, $msgLien, $msgImage]);
@@ -14,6 +14,7 @@
 
 
     <form action="" method="POST" enctype="multipart/form-data" class="creaPub-form">
+        <h1>Create a publication</h1>
         <fieldset>
             <legend>Type of content</legend>
             <label class="radioLabel">

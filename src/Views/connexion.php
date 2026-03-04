@@ -3,9 +3,10 @@
 <script src="../scripts/afficherMdp.js" defer></script>
 
 <div class="connexion">
-    <h1>Log in</h1>
+    
 
     <form method="post">
+        <h1>Log in</h1>
         <label>
             Identifiant
             <input type="text" name="id" placeholder="Username, mail or phone number" required 

@@ -50,4 +50,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    favDialog.addEventListener("click", (event) => { //quand on clique ds le vide
+        const rect = favDialog.getBoundingClientRect();
+
+        const clickedInDialog =
+            event.clientX >= rect.left &&
+            event.clientX <= rect.right &&
+            event.clientY >= rect.top &&
+            event.clientY <= rect.bottom;
+
+        if (!clickedInDialog) {
+            favDialog.close();
+        }
+    });
+
+
 });

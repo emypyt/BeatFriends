@@ -3,9 +3,10 @@
 
 
 <div class="createAccount">
-    <h1>Create your account</h1>
+    
 
     <form method="POST">
+        <h1>Create your account</h1>
         <label>
             Password
             <input type="password" name="mdp" required>

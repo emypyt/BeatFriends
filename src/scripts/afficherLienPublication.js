@@ -51,10 +51,17 @@ function afficherLienPublication(article, resultat) {
         const voirPlus = document.createElement('button');
         voirPlus.textContent = 'See more';
         voirPlus.classList = "voirPlus btSeeMore";
-        voirPlus.addEventListener('click', (async () => {
-            await printTrackList(resultat.type, resultat.id, divText);
-        }));
-        divText.appendChild(voirPlus);
+        voirPlus.addEventListener('click', async () => {
+            const isOpen = await printTrackList(resultat.type, resultat.id, divText);
+            console.log(isOpen)
+            if (isOpen) {
+                voirPlus.textContent = "See less";
+            } else {
+                voirPlus.textContent = "See more";
+            }
+        });
+        divResLien.appendChild(voirPlus);
+
     }
     divResLien.appendChild(divText);
 
@@ -126,7 +133,7 @@ async function printTrackList(type, id, divText) {
     divListTrack.classList.add("listTrack");
     if (divText.nextSibling && divText.nextSibling.classList && divText.nextSibling.classList.contains("listTrack") ) {
         divText.nextSibling.remove();
-        return;
+        return false;
     }
     data.forEach(track => {
         const divTrack = document.createElement("div");
@@ -143,6 +150,7 @@ async function printTrackList(type, id, divText) {
         divListTrack.appendChild(divTrack);
     });
     divText.parentNode.insertBefore(divListTrack, divText.nextSibling);
+    return true;
 }
 
 afficherPosts(posts).then(() => {

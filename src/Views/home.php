@@ -1,4 +1,5 @@
-<?php require_once('utils/header.php') ?>
+<?php require_once('utils/header.php');
+require_once('utils/fonctions.php');?>
 <script>
     const pseudoUtilisateur = <?= json_encode($_SESSION['utilisateur']['pseudo']) ?>
 </script>
@@ -11,7 +12,7 @@
 
 
 <div class="home">
-    <?php include('recherche.php'); ?>
+    
     <div class="menuBoutons">
         <a href="/home" class="boutonCote">Home</a>
         <a href="/discover" class="boutonCote">Discover</a>
@@ -22,9 +23,9 @@
         <?php endif; ?>
     </div>
 
-
     <div class="feed">
-        <h1>FEED</h1>
+        <?php include('recherche.php'); ?>
+        
         <?php if (!empty($publications)): ?>
             <?php foreach ($publications as $publication): ?>
                 <article class="posts" id="<?= $publication['id_publication'] ?>">
@@ -56,17 +57,17 @@
                             <button class='btCommenter'><i class='fa-regular fa-comment'></i></button>
                             <p><?php echo $publication['nbCommentaire'] ?></p>
                         </div>
-                    </div>
-
-                    <p class='date'><?php echo htmlspecialchars($publication['date_publication']); ?></p>
-
-                    <p>
                         <button class='btSignaler' data-post-id="<?= $publication['id_publication'] ?>">
                             <i class="fa-solid fa-triangle-exclamation"></i>
                         </button>
-                    </p>
+                        <div>
+                            <p class='date'><?php echo htmlspecialchars(timeAgoEnglish($publication['date_publication'])); ?></p>
+                        </div>
+                        
+                        
+                    </div>
                     <output id="output"></output>
-
+                    
 
                 </article>
             <?php endforeach; ?>    
@@ -99,9 +100,10 @@
         <?php else: ?>
             <p>No posts available.</p>
         <?php endif; ?>
+        
 
     </div>
-            <button id="loadMoreBtn" class="bouton">Load more posts</button>
+    <button id="loadMoreBtn" class="bouton">Load more posts</button>
     <div class="sidebar">
         <div class="notifs">
             <h1>News</h1>

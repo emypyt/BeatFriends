@@ -3,9 +3,10 @@
 ?>
 
 <div class="createAccount">
-    <h1>Create your account</h1>
+    
 
     <form method="POST" enctype="multipart/form-data">
+        <h1>Create your account</h1>
         <label>
             Profile picture
             <input type="file" name="photoProfil" accept="image/*">

@@ -56,7 +56,7 @@ function afficherConversation(conversation, pseudo) {
 
         const dateElement = document.createElement('span');
         dateElement.classList.add('date');
-        dateElement.textContent = message.date;
+        dateElement.textContent = timeAgoEnglish(message.date);
         messageElement.appendChild(dateElement);
 
         const contentElem = document.createElement('p');
@@ -134,4 +134,33 @@ btnNouvelleConv.addEventListener('click', () => {
 
     });
 });
+
+function timeAgoEnglish(dateString) {
+    const date = new Date(dateString);
+    const now = new Date();
+    const secondsAgo = Math.floor((now - date) / 1000);
+
+    if (secondsAgo < 60) {
+        return `${secondsAgo} seconds ago`;
+    }
+    const minutesAgo = Math.floor(secondsAgo / 60);
+    if (minutesAgo < 60) {
+        return `${minutesAgo} minutes ago`;
+    }
+    const hoursAgo = Math.floor(minutesAgo / 60);
+    if (hoursAgo < 24) {
+        return `${hoursAgo} hours ago`;
+    }
+    const daysAgo = Math.floor(hoursAgo / 24);
+    if (daysAgo < 7) {
+        return `${daysAgo} days ago`;
+    }
+    if(daysAgo < 365){
+
+    const strDate = date.toLocaleDateString('en-US', {day: 'numeric',  month: 'long' });
+    return strDate;
+    }
+    const strDate = date.toLocaleDateString('en-US', { day: 'numeric', month: 'long',  year: 'numeric' });
+    return strDate;
+}
 
