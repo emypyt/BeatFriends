@@ -89,8 +89,6 @@ class PublicationController
 
    public function chargerPosts()
 {
-    header('Content-Type: text/html; charset=utf-8');
-
     // Si la session n'a pas de feed initialisé, tenter de l'initialiser
     if (!isset($_SESSION['feed']) || !isset($_SESSION['feedIndex'])) {
         $initial = Publication::getPublications($this->connexion);
@@ -108,34 +106,24 @@ class PublicationController
 
     // Si aucun post à renvoyer depuis le feed, tenter de récupérer des posts plus anciens
     if (empty($postsToLoad)) {
-        if (!empty($_SESSION['feed'])) {
-            $minDate = min(array_column($_SESSION['feed'], 'date_publication'));
-        } else {
-            $minDate = null;
-        }
 
-        $nouveauxPosts = Publication::getPublications($this->connexion, $minDate);
-
+        $nouveauxPosts = Publication::getPublications($this->connexion);
         // filtrer pour éviter doublons
         $idsExistants = array_column($_SESSION['feed'] ?? [], 'id_publication');
         $nouveauxPosts = array_filter($nouveauxPosts, fn($p) => !in_array($p['id_publication'], $idsExistants));
 
         if (empty($nouveauxPosts)) {
-            header('Content-Type: application/json; charset=utf-8');
             echo json_encode([]);
             return;
         }
 
-        // fusionner et afficher les premiers nouveaux éléments
+
         $_SESSION['feed'] = array_merge($_SESSION['feed'] ?? [], $nouveauxPosts);
         $postsToLoad = array_slice($nouveauxPosts, 0, 15);
     }
 
-    // Mettre à jour l'index de session
     $_SESSION['feedIndex'] = ($index) + count($postsToLoad);
 
-    // Renvoyer les publications en JSON au front-end
-    header('Content-Type: application/json; charset=utf-8');
     echo json_encode(array_values($postsToLoad));
     exit();
 }

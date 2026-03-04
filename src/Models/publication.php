@@ -154,27 +154,8 @@ class Publication
 
     
     
-    public static function getPublications($connexion, $dateLimite = null)
+    public static function getPublications($connexion)
     {
-        if ($dateLimite === null) {
-            $dateLimite = date('Y-m-d H:i:s');
-        }
-        // Récupérer les IDs déjà chargés dans la session
-        $idDejaCharge = $_SESSION['feed'] ?? [];
-        $idDejaCharge = array_column($idDejaCharge, 'id_publication');
-
-        // Préparer la clause NOT IN seulement si on a des IDs
-        $notInSql1 = '';
-        $notInSql2 = '';
-        $paramsNotIn1 = [];
-        $paramsNotIn2 = [];
-        if (!empty($idDejaCharge)) {
-            $placeholders = implode(',', array_fill(0, count($idDejaCharge), '?'));
-            $notInSql1 = "AND p.id_publication NOT IN ($placeholders)";
-            $notInSql2 = "AND p.id_publication NOT IN ($placeholders)";
-            $paramsNotIn1 = $idDejaCharge;
-            $paramsNotIn2 = $idDejaCharge;
-        }
         try {
             $id = Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $connexion);
             $sql = "    SELECT * FROM (  
@@ -207,7 +188,7 @@ class Publication
             FROM Publication p
             JOIN Utilisateur u ON p.id_utilisateur = u.id_utilisateur
             JOIN EtreAmis e ON p.id_utilisateur = e.id_utilisateur2 and e.id_utilisateur1 = ? and e.statut='ami'
-            WHERE p.id_utilisateur != ? and p.date_publication < ? $notInSql1
+            WHERE p.id_utilisateur != ? 
             Order BY p.date_publication DESC
             LIMIT 85) 
     UNION ALL
@@ -245,21 +226,16 @@ class Publication
                     WHERE e2.id_utilisateur1 = ? 
                       AND e2.id_utilisateur2 = p.id_utilisateur 
                       AND e2.statut = 'ami'
-                ) and p.date_publication < ? $notInSql2
+                ) 
             Order BY p.date_publication DESC
              LIMIT 15) 
     ) AS feed 
     ORDER BY date_publication DESC
     LIMIT 100; ";
-    $params = [
-            $id, $id, $id, $id, $id, $id, $dateLimite,
-            ...$paramsNotIn1,
-            $id, $id, $id, $id, $id, $id, $dateLimite,
-            ...$paramsNotIn2
-        ];
-
+            $params = [
+                $id, $id, $id, $id, $id, $id, $id, $id, $id, $id, $id, $id
+            ];
             $stmt = $connexion->prepare($sql);
-
             $stmt->execute($params);
             $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);
             if (empty($publications)) {

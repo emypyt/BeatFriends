@@ -17,10 +17,17 @@
         if($diff < 0){
             return 'just now';
         }
-
+        if($diff < 60){
+            return $diff.' second'.($diff > 1 ? 's' : '').' ago';
+        }
+        $secondsInMinute = 60;
         $secondsInHour = 3600;
         $secondsInDay = 86400;
 
+        if($diff < $secondsInHour){
+            $minutes = (int) floor($diff / $secondsInMinute);
+            return $minutes === 1 ? '1 minute ago' : $minutes . ' minutes ago';
+        }
         if($diff < $secondsInDay){
             $hours = (int) floor($diff / $secondsInHour);
             if($hours < 1){

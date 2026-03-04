@@ -47,7 +47,7 @@ async function envoyerMessage(content, pseudo) {
 
             const dateElem = document.createElement("span");
             dateElem.classList.add('date')
-            dateElem.textContent = new Date().toLocaleString() ;
+            dateElem.textContent = window.timeAgoEnglish(new Date().toLocaleString());
 
             messageElement.appendChild(dateElem);
             messageElement.appendChild(contentElem);

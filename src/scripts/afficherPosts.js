@@ -44,7 +44,7 @@ function renderPublication(pub) {
             <button class="btSignaler" data-post-id="${pub.id_publication}">
                 <i class="fa-solid fa-triangle-exclamation"></i>
             </button>
-            <p class="date">${escapeHtml(pub.date_publication)}</p>
+            <p class="date">${window.timeAgoEnglish(escapeHtml(pub.date_publication))}</p>
         </div>
         <output id="output"></output>
 
@@ -67,7 +67,7 @@ if (loadMoreBtn) {
                 }
                 if (!Array.isArray(data) || data.length === 0) {
                     loadMoreBtn.style.display = 'none';
-                    feedContainer.insertAdjacentHTML('beforeend', '<p>Aucun post à charger</p>');
+                    feedContainer.insertAdjacentHTML('beforeend', '<p>No more posts to load</p>');
                     return;
                 }
                 const newPostsElements = [];

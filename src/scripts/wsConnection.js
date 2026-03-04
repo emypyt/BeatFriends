@@ -36,7 +36,7 @@ window.socket.addEventListener('message', (event)=>{
             
             const dateElement = document.createElement('span');
             dateElement.classList.add('date');
-            dateElement.textContent = data.date;
+            dateElement.textContent = window.timeAgoEnglish(data.date);
 
             messageElement.appendChild(dateElement);
             messageElement.appendChild(contentElem) ;

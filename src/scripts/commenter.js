@@ -157,7 +157,7 @@ function afficherCommentaire(commentaire, zoneAffichageCommentaires){
     pseudo.textContent = commentaire.pseudo;
 
     const date = document.createElement("p");
-    date.textContent = commentaire.date_commentaire;
+    date.textContent = window.timeAgoEnglish(commentaire.date_commentaire);
 
     const contenu = document.createElement("p");
     contenu.textContent = commentaire.contenu;

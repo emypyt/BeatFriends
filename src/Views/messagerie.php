@@ -30,7 +30,7 @@ require_once("./utils/header.php") ;
         <button>Send</button>
     </div>
 </div>
-
+<script src="../scripts/timeago.js"></script>
 <script src = "../scripts/wsConnection.js"></script>
 <script src="../scripts/envoyerMessage.js"></script>
 <script src="../scripts/messagerie.js" defer></script>
