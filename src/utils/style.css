@@ -197,8 +197,8 @@ button.bouton {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.65rem 1.4rem;
-  background: linear-gradient(135deg, #5377ab 0%, #93c5fd 100%);
-  color: var(--white);
+  background: #f9fbff;
+  color: #5079ae;
   font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 600;
@@ -345,6 +345,7 @@ button {
     border-color: #3a81cf;
 }
 
+
 /* ─── Forms ─────────────────────────────────────── */
 input[type="text"],
 input[type="email"],
@@ -363,7 +364,10 @@ select {
     font-size: 0.95rem;
     padding: 0.7rem 1rem;
     transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
-    box-shadow: 1px 3px 16px 2px rgba(11,6,12,0.53);
+}
+
+.icone-annuler input {
+    box-shadow: 1px 3px 10px 2px rgba(11,6,12,0.53);
 }
 
 input:focus,
@@ -371,7 +375,7 @@ textarea:focus,
 select:focus {
     outline: none;
     border-color: var(--blue-500);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    box-shadow: 1px 3px 10px 2px rgba(11,6,12,0.53);
 }
 
 input::placeholder,
@@ -463,27 +467,17 @@ textarea {
 /* HOME */
 .home {
     display: grid;
-    grid-template-columns: 240px 1fr 280px;
+    grid-template-columns: 1fr 4fr 2fr;
     grid-template-areas: "menu feed sidebar";
     gap: 2rem;
     align-items: start;
     padding-top: 2rem;
+    margin: 0;
+    width: 100%;
 }
 
 
-.notifs,
-.genres-container,
-.map-container,
-.signalementsNonTraites,
-.signalementsTraites,
-.signalementsTous,
-.infosUtilisateur,
-.creaPub-form,
-.editProfil form,
-.connexion form,
-.createAccount form {
-  box-shadow: var(--shadow-soft);
-}
+
 
 
 /* ─── Menu Lateral ──────────────────────────────── */
