@@ -16,7 +16,8 @@ window.socket.addEventListener('message', (event)=>{
             paintNotif(data) ;
         }
         else{
-           document.querySelector("header div.droite a:nth-child(1)").style.backgroundColor = "rgb(39, 5, 202)" ;
+           document.querySelector("header div.droite a:first-child").classList.add("nouvelle-notif") ;
+           
         }
     }
     
@@ -43,6 +44,9 @@ window.socket.addEventListener('message', (event)=>{
             messagesContainer.appendChild(messageElement);
             messagesContainer.scrollTop = messagesContainer.scrollHeight ; 
                
+    }
+    else{
+        document.querySelector("header div.droite a:first-child").classList.add("nouvelle-notif") ;
     }
 
 }) ;

@@ -65,7 +65,7 @@ function afficherConversation(conversation, pseudo) {
         messagesContainer.appendChild(messageElement);
     });
     convSelectionnee.appendChild(messagesContainer);
-
+    messagesContainer.scrollTop = messagesContainer.scrollHeight ;
     const inputContainer = document.createElement('div');
     inputContainer.classList.add('input-container');
 
