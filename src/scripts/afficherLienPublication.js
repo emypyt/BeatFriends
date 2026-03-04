@@ -103,6 +103,9 @@ async function afficherPosts(posts) {
 
         return getResultatLienPublication(linkEl.href).then(resultat => {
             afficherLienPublication(post, resultat);
+            if (resultat && post.id === idPublication.toString()) {
+                focus(idPublication);
+            }
         });
     });
 
@@ -153,6 +156,4 @@ async function printTrackList(type, id, divText) {
     return true;
 }
 
-afficherPosts(posts).then(() => {
-    focus(idPublication);
-});
+afficherPosts(posts) ;

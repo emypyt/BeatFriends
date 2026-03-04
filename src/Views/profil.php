@@ -3,6 +3,7 @@ require_once('utils/fonctions.php');?>
 <script>
     const pseudoUtilisateur = <?= json_encode($_SESSION['utilisateur']['pseudo']) ?>
 </script>
+<script src="/scripts/timeago.js"></script>
 <script src="/scripts/wsConnection.js"></script>
 <?= $script ?>
 <script src="/scripts/afficherLienPublication.js" defer></script>

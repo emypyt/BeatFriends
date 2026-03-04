@@ -452,6 +452,11 @@ textarea {
 }
 
 /* ─── Layout Containers ─────────────────────────── */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 .home,
 .profil,
 .messagerie,
