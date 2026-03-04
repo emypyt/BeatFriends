@@ -321,6 +321,11 @@ button {
     border-color: #3a81cf;
 }
 
+.loadMoreBtn{
+    grid-column: 2;
+    grid-row: 2;
+}
+
 
 /* ─── Forms ─────────────────────────────────────── */
 input[type="text"],
@@ -575,6 +580,10 @@ textarea {
     margin-top: 0.25rem;
 }
 
+.likeCommentaire p {
+    align-self: flex-end;
+}
+
 .contenaire {
     display: flex;
     align-items: center;
@@ -671,6 +680,8 @@ audio::-webkit-media-controls-panel {
     border-radius: var(--r-full);
     font-size: 0.875rem;
     transition: all var(--dur-base) var(--ease);
+    grid-column: 2;
+    grid-row: 2;
 }
 
 #loadMoreBtn:hover {

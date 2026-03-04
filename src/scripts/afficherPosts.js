@@ -41,13 +41,13 @@ function renderPublication(pub) {
                 <button class="btCommenter"><i class="fa-regular fa-comment"></i></button>
                 <p>${pub.nbCommentaire}</p>
             </div>
-        </div>
-        <p class="date">${escapeHtml(pub.date_publication)}</p>
-        <p>
             <button class="btSignaler" data-post-id="${pub.id_publication}">
                 <i class="fa-solid fa-triangle-exclamation"></i>
             </button>
-        </p>
+            <p class="date">${escapeHtml(pub.date_publication)}</p>
+        </div>
+        <output id="output"></output>
+
     `;
     return art;
 }
