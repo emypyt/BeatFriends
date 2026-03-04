@@ -1719,6 +1719,8 @@ label {
     display: flex;
     flex-direction: column;
     gap: 2rem;
+    margin: 0;
+  width: 100%;
 }
 
 .genres-container {
