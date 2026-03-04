@@ -574,7 +574,7 @@ textarea {
     height: 42px;
     border-radius: var(--r-full);
     object-fit: cover;
-    border: 2px solid var(--blue-700);
+    border: 2px solid #739fd6;
     transition: border-color var(--dur-fast) var(--ease);
 }
 
@@ -585,7 +585,7 @@ textarea {
 .posts>div:first-child h3 {
     font-size: 1.5rem;
     font-weight: 600;
-    color: var(--blue-700);
+    color: #739fd6;
 }
 
 .posts h4 {
