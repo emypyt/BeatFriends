@@ -287,6 +287,30 @@ button {
     gap: 0.3rem;
 }
 
+.voirPlus {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--blue-300);
+    padding: 0.4rem 1rem;
+    border-radius: var(--r-full);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 200ms var(--ease);
+}
+
+.voirPlus:hover {
+    background: var(--surface-3);
+    border-color: var(--border-hi);
+    color: var(--cyan);
+}
+
+.voirPlus.open {
+    background: var(--blue-600);
+    color: white;
+    border-color: var(--blue-500);
+}
+
+
 .like:hover {
     color: #f472b6;
 }
