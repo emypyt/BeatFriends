@@ -2,9 +2,10 @@
 
 <div class="editProfil">
 
-    <h1>Edit my profile</h1>
+    
 
     <form method="POST" enctype="multipart/form-data">
+        <h1>Edit my profile</h1>
         <label>
             <img src="<?= htmlspecialchars($photoProfil ?? '') ?>" alt="profile picture" id="photoProfilPreview">
             <div>

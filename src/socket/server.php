@@ -13,7 +13,7 @@ $server = IoServer::factory(
         )
     ),
     8080,
-    '127.0.0.1'
+    '0.0.0.0'
 );
 $server->run() ;
 ?>

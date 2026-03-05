@@ -1,27 +1,32 @@
-<?php require_once('utils/header.php') ?>
+<?php require_once('utils/header.php');
+require_once('utils/fonctions.php');?>
 <script>
     const pseudoUtilisateur = <?= json_encode($_SESSION['utilisateur']['pseudo']) ?>
 </script>
-<script src="../utils/wsConnection.js"></script>
-<script src="/utils/liker.js" defer></script>
-<script src="/utils/commenter.js" defer></script>
-<script src="/utils/afficherLienPublication.js" defer></script>
+<script src="../scripts/timeago.js"></script>
+<script src="../scripts/wsConnection.js"></script>
+<script src="/scripts/liker.js" defer></script>
+<script src="/scripts/commenter.js" defer></script>
+<script src="/scripts/signaler.js" defer></script>
+<script src="/scripts/afficherLienPublication.js" defer></script>
+<script src="/scripts/afficherPosts.js" defer></script>
 
 
 <div class="home">
-    <?php include('recherche.php'); ?>
+    
     <div class="menuBoutons">
         <a href="/home" class="boutonCote">Home</a>
         <a href="/discover" class="boutonCote">Discover</a>
-        <a href="" class="boutonCote">Messages</a>
-        <a href="" class="boutonCote">Notifications</a>
+        <a href="/messagerie" class="boutonCote">Messages</a>
         <a href="/creerPublication" class="boutonCote">Create content</a>
-        <a href="/profil/<?= $_SESSION['utilisateur']['pseudo'] ?>" class="boutonCote">Profile</a>
+        <?php if (isset($_SESSION['utilisateur']['pseudo']) && $_SESSION['utilisateur']['pseudo'] === 'admin') : ?>
+            <a href="/admin" class="boutonCote admin-btn">Admin Panel</a>
+        <?php endif; ?>
     </div>
 
-
     <div class="feed">
-        <h1>FEED</h1>
+        <?php include('recherche.php'); ?>
+        
         <?php if (!empty($publications)): ?>
             <?php foreach ($publications as $publication): ?>
                 <article class="posts" id="<?= $publication['id_publication'] ?>">
@@ -53,29 +58,62 @@
                             <button class='btCommenter'><i class='fa-regular fa-comment'></i></button>
                             <p><?php echo $publication['nbCommentaire'] ?></p>
                         </div>
+                        <button class='btSignaler' data-post-id="<?= $publication['id_publication'] ?>">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </button>
+                        <div>
+                            <p class='date'><?php echo htmlspecialchars(timeAgoEnglish($publication['date_publication'])); ?></p>
+                        </div>
+                        
+                        
                     </div>
+                    <output id="output"></output>
+                    
 
-                    <p class='date'><?php echo htmlspecialchars($publication['date_publication']); ?></p>
                 </article>
-            <?php endforeach; ?>
+            <?php endforeach; ?>    
+
+
+
+            <!-- Boîte de dialogue modale contenant le formulaire de signalement-->
+            <dialog id="favDialog">
+                <p>
+                    <label>
+                        Report a content: <br>
+                        <select id="reportReason">
+                            <option value="default">Choose an option</option>
+                            <option value="dislike">I just don't like it</option>
+                            <option value="bullying">Bullying</option>
+                            <option value="violence">Violence, hate</option>
+                            <option value="nudity">Nudity or sexual activities</option>
+                            <option value="scam">Scam or fraud</option>
+                        </select>
+                    </label>
+                </p>
+                <div>
+                    <button type="button" id="cancelBtn">Cancel</button>
+                    <button type="button" id="confirmBtn">Confirm</button>
+                </div>
+            </dialog>
+
+
+
         <?php else: ?>
             <p>No posts available.</p>
         <?php endif; ?>
+        
 
     </div>
-
+    <button id="loadMoreBtn" class="bouton">Load more posts</button>
     <div class="sidebar">
         <div class="notifs">
             <h1>News</h1>
             <div class="listeNotifs">
-                <script src="/utils/checkNotif.js"></script>
+                <script src="/scripts/notifications.js"></script>
             </div>
 
         </div>
 
-        <div class="suggestions">
-            <h1>Suggestions</h1>
-        </div>
     </div>
 
 

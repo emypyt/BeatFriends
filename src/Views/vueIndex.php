@@ -1,6 +1,8 @@
 <?php require_once("./utils/header.php") ;?>
 <div class="index">
-    <h1>Why join BeatFriends</br>community?</h1>
+    <div class="index-title-box">
+        <h1>Why join BeatFriends<br>community?</h1>
+    </div>
 
     <div class="centre">
         <img src="./img/vinyleBeatFriends2.png" alt="vinyleBeatFriends" class="rotate-vinyle" height="200" width="200">

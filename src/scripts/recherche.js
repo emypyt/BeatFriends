@@ -1,6 +1,4 @@
 const divRec = document.querySelector(".recherche");
-const buttons = divRec.getElementsByTagName("BUTTON") ;
-
 const divRes = document.querySelector(".resultatsRecherche");
 
 function paintPeopleRes(resultat){
@@ -95,7 +93,7 @@ function paintResultatRec(tabRes, type){
         }
 
         tabRes.forEach(resultat => {
-            if(type==="People"){
+            if(resultat.type==="utilisateur"){
                 paintPeopleRes(resultat) ;
 
             }
@@ -110,8 +108,8 @@ function paintResultatRec(tabRes, type){
 }
 const rechercher = async function (event){
     divRes.innerHTML = "";
-    let inputValue = encodeURIComponent(divRec.querySelector("input").value) ;
-    let typeRec = encodeURIComponent(event.target.textContent) ;
+    let inputValue = encodeURIComponent(searchInput.value) ;
+    let typeRec = "All" ;
     console.log(inputValue) ;
     console.log(typeRec) ;
     let res = await fetch(`/recherche/${inputValue}/${typeRec}`, { method: "POST" }) ;
@@ -122,13 +120,28 @@ const rechercher = async function (event){
     paintResultatRec(data, typeRec);
 }
 
-for(let element of buttons){
-    element.addEventListener('click', rechercher) ;
-};
-
 // Clear input when cross icon is clicked
 const clearIcon = document.querySelector('.fa-xmark');
 const searchInput = document.querySelector('.icone-annuler input[type="text"]');
+
+let timerRecherche = null;
+
+searchInput.addEventListener("input", () => { //dès qu'on tape
+    const value = searchInput.value.trim();
+
+    clearTimeout(timerRecherche);
+    if (!value) { //champ vide
+        divRes.innerHTML = "";
+        return;
+    }
+    timerRecherche = setTimeout(() => {rechercher();}, 150);
+});
+
+searchInput.addEventListener('keydown', function(event) { //quand on appuie sur entrer
+    if(event.key === "Enter") {
+        rechercher({ target: searchInput });
+    }
+});
 
 function toggleClearIcon() {
     if (searchInput && searchInput.value.trim() !== '') {

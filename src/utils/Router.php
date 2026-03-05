@@ -7,7 +7,7 @@
             try {
                 $this->connexion =  new PDO('mysql:host=localhost;dbname=BeatFriends;charset=utf8', $user, $mdp,[PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
             } catch(Exception $e){
-                die("Erreur connexion bdd" . $e->getMessage());
+                die("Erreur connexion bdd " . $e->getMessage());
              }
         }
 

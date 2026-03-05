@@ -12,6 +12,7 @@ error_reporting(E_ALL);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="/utils/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <title>BeatFriends</title>
@@ -23,13 +24,12 @@ error_reporting(E_ALL);
         <?php if (!empty($_SESSION['utilisateur'])) : ?>
             <div class="gauche">
                 <a href="/home" class="logo">
-                    <img src="/img/logoBeatFriends.svg" alt="logoBeatFriends" height="45" width="45" class="logo">
+                    <img src="/img/logobeatfriendsnouveau.svg" alt="logoBeatFriends" height="45" width="45" class="logo">
                     <h1>BeatFriends</h1>
                 </a>
             </div>
             <div class="droite">
                 <a href="/home" class="bouton">HOME</a>
-                <a href="/discover" class="bouton">DISCOVER</a>
                 <a href="/profil/<?= $_SESSION['utilisateur']['pseudo'] ?>" class="bouton">PROFILE</a>
             </div>
         <?php else : ?>

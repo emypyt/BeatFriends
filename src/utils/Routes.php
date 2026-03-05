@@ -9,11 +9,13 @@ $routes = [
     '/terms' => ['HomeController', 'terms'],
     '/thankyou' => ['HomeController', 'thankyou'],
     '/choixConnexion' => ['HomeController', 'choixConnexion'],
+    '/admin' => ['SignalementController', 'getSignalements'],
     '/login' => ['UtilisateurController', 'login'],
     '/creerCompte' => ['UtilisateurController', 'creerCompte'],
     '/creerMDP' => ['UtilisateurController', 'creerMDP'],
     '/editProfil/([0-1])' => ['UtilisateurController', 'editProfil'],
     '/profil/([a-zA-Z0-9_-]+)' => ['UtilisateurController', 'profil'],
+    '/profil/([a-zA-Z0-9_-]+)/([0-9]+)' => ['UtilisateurController', 'profil'],
     '/sabonner/(.*)' => ['UtilisateurController', 'sabonner'],
     '/desabonner/(.*)' => ['UtilisateurController', 'desabonner'],
     '/creerPublication' => ['PublicationController', 'creerPublication'],
@@ -22,10 +24,19 @@ $routes = [
     '/creerNotif/([a-z]+)/(.+)' => ['NotificationController', 'creerNotification'],
     '/getNotif/(.*)' => ['NotificationController', 'getNotifications'],
     '/commenter/([0-9]+)' => ['CommentaireController', 'commenterPublication'],
-    '/nbCommentaires/([0-9]+)' => ['CommentaireController', 'recupererNbCommentairesPublication'],
     '/getCommentaires/([0-9]+)' => ['CommentaireController', 'recupererCommentairesPublication'],
     '/callDeezerAPI/(.*)' => ['RechercheController', 'callDeezerAPI'], 
     '/deconnexion' => ['UtilisateurController', 'deconnexion'],
-    '/img/(.*)' => ['UtilisateurController', 'getImage']
+    '/img/(.*)' => ['UtilisateurController', 'getImage'],
+    '/signaler/([0-9]+)' => ['SignalementController', 'signaler'],
+    '/suppPost/([0-9]+)' => ['PublicationController', 'suppPublication'],
+    '/suppCommentaire/([0-9]+)' => ['CommentaireController', 'supprimerCommentaire'],
+    '/messagerie' => ['MessagerieController', 'getMessagerie'],
+    '/envoyerMessage' => ['MessagerieController', 'envoyerMessage'],
+    '/getConversation/(.*)' => ['MessagerieController', 'getConversation'],
+    '/traiterSignalement/([0-9]+)' => ['SignalementController', 'traiterSignalement'],
+    '/chargerPosts' => ['PublicationController', 'chargerPosts']
+
+
 ];
 ?>
