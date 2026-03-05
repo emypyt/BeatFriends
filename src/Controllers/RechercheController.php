@@ -15,7 +15,6 @@ class RechercheController
         $resultats = [];
 
         if (!empty($recherche) && !empty($selected)) {
-
             switch ($selected) {
                 case 'Artists':
                     $resultats = Recherche::rechercherArtistesAPI($recherche, $this->connexion);
@@ -30,11 +29,29 @@ class RechercheController
                     break;
 
                 case 'People':
-                    
-                    $resultats = Recherche::rechercherMembres($recherche, $this->connexion);
+                    $res = Recherche::rechercherMembres($recherche, $this->connexion);
+                    if (is_array($res)) {
+                        foreach ($res as &$user) {
+                            $user['type'] = 'utilisateur';
+                        }
+                    }
+                    $resultats = $res;
                     break;
-            }
+                case 'All':
+                    $res = Recherche::rechercherMembres($recherche, $this->connexion);
+                    if (is_array($res)) { //ajoute un champ "type" pour différencier les utilisateurs des résultats de l'api
+                        foreach ($res as &$user) {
+                            $user['type'] = 'utilisateur';
+                        }
+                    }
+                    $resultats = Recherche::rechercherToutAPI($recherche, $this->connexion);
+                    $resultats = array_merge($res, $resultats);
+                    break;
+                default:
+                    break;
+            }    
         }
+
         if (!is_array($resultats)) {
             $resultats = [];
         }

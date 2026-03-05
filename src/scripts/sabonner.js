@@ -30,7 +30,8 @@ const sabonner = async (e) => {
                         "type" : "notif",
                         "to" : id ,
                         "date_notification" : new Date().toLocaleString(),
-                        "content" : `${pseudoUtilisateur} accept your invitation`
+                        "content" : `${pseudoUtilisateur} accept your invitation`,
+                        "redirection" : `/profil/${pseudoUtilisateur}`
                     } ;
                     window.socket.send(JSON.stringify(data)) ;
                 }
@@ -46,7 +47,8 @@ const sabonner = async (e) => {
                         "type" : "notif",
                         "to" : id ,
                         "date_notification" : new Date().toLocaleString(),
-                        "content" : `${pseudoUtilisateur} is now your friend`
+                        "content" : `${pseudoUtilisateur} is now your friend`,
+                        "redirection" : `/profil/${pseudoUtilisateur}`
                     } ;
                     window.socket.send(JSON.stringify(data)) ;
                 }
@@ -69,7 +71,8 @@ const sabonner = async (e) => {
                     "type" : "notif",
                     "to" : id ,
                     "date_notification" : new Date().toLocaleString(),
-                    "content" : `${pseudoUtilisateur} wants to become your friend`
+                    "content" : `${pseudoUtilisateur} wants to become your friend`,
+                    "redirection" : `/profil/${pseudoUtilisateur}`
                 } ;
                 window.socket.send(JSON.stringify(data)) ;
                 bouton.textContent = "En attente…";

@@ -57,8 +57,8 @@ class PublicationController
                     trim($_POST['lien']),
                     $this->connexion
                 );
-                
-                header("Location: /profil/".$_SESSION['utilisateur']['pseudo']);
+
+                header("Location: /profil/" . $_SESSION['utilisateur']['pseudo']);
                 exit();
             }
         }
@@ -66,4 +66,66 @@ class PublicationController
         require './Views/creaPublication.php';
         exit();
     }
+
+    public function suppPublication()
+    {
+        $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+        $pattern = '#^/suppPost/([0-9]+)$#';
+
+        if (preg_match($pattern, $path, $matches)) {
+            $idPublication = (int)$matches[1];
+            Publication::suppPublication($idPublication, $this->connexion);
+
+            // renvoyer JSON pour le JS
+            header('Content-Type: application/json');
+            echo json_encode(['success' => true]);
+            return;
+        }
+
+        // Si l'URL ne match pas
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'ID invalide']);
+    }
+
+   public function chargerPosts()
+{
+    // Si la session n'a pas de feed initialisé, tenter de l'initialiser
+    if (!isset($_SESSION['feed']) || !isset($_SESSION['feedIndex'])) {
+        $initial = Publication::getPublications($this->connexion);
+        if (empty($initial)) {
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode([]);
+            return;
+        }
+    }
+
+    $feed = $_SESSION['feed'] ?? [];
+    $index = $_SESSION['feedIndex'] ?? 0;
+
+    $postsToLoad = array_slice($feed, $index, 15);
+
+    // Si aucun post à renvoyer depuis le feed, tenter de récupérer des posts plus anciens
+    if (empty($postsToLoad)) {
+
+        $nouveauxPosts = Publication::getPublications($this->connexion);
+        // filtrer pour éviter doublons
+        $idsExistants = array_column($_SESSION['feed'] ?? [], 'id_publication');
+        $nouveauxPosts = array_filter($nouveauxPosts, fn($p) => !in_array($p['id_publication'], $idsExistants));
+
+        if (empty($nouveauxPosts)) {
+            echo json_encode([]);
+            return;
+        }
+
+
+        $_SESSION['feed'] = array_merge($_SESSION['feed'] ?? [], $nouveauxPosts);
+        $postsToLoad = array_slice($nouveauxPosts, 0, 15);
+    }
+
+    $_SESSION['feedIndex'] = ($index) + count($postsToLoad);
+
+    echo json_encode(array_values($postsToLoad));
+    exit();
 }
+    }
+

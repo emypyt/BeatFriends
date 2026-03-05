@@ -401,6 +401,13 @@ Class  Utilisateur
         return $res ? $res : null ;
     }
 
+    public static function getPseudoById($id, $connexion){
+        $stmt = $connexion->prepare("SELECT pseudo FROM Utilisateur WHERE id_utilisateur = ?");
+        $stmt->execute([$id]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row ? $row['pseudo'] : null;
+    }
+
     //----------FONCTIONS UPDATE----------
     public static function updatePseudo($conn, $pseudo, $nouvPseudo) {
         $stmt = $conn->prepare("
@@ -636,6 +643,49 @@ Class  Utilisateur
         return $res ;
     }
 
-}
+    public static function getConvs($id, $connexion){
 
+        $stmt = $connexion->prepare("SELECT
+                                        m.id,
+                                        m.contenu,
+                                        m.date,
+                                        u.pseudo AS pseudo_autre
+                                    FROM Messages m
+                                    JOIN (
+                                        SELECT
+                                            LEAST(idExpe, idDest) AS u1,
+                                            GREATEST(idExpe, idDest) AS u2,
+                                            MAX(id) AS last_id
+                                        FROM Messages
+                                        WHERE idExpe = :idUser OR idDest = :idUser
+                                        GROUP BY u1, u2
+                                    ) t ON m.id = t.last_id
+                                    JOIN Utilisateur u
+                                        ON u.id_utilisateur = CASE
+                                            WHEN m.idExpe = :idUser THEN m.idDest
+                                            ELSE m.idExpe
+                                        END
+                                    ORDER BY m.date DESC;"
+                                    ) ;  
+        $stmt->execute(['idUser' => $id]) ;
+        $res = $stmt->fetchAll(PDO::FETCH_ASSOC); 
+        return $res ;
+    }
+
+    public static function getMessage($id, $idDest, $connexion){
+        $stmt = $connexion->prepare("Select m.contenu, m.date, uExpe.pseudo as pseudoExpe, uDest.pseudo as pseudoDest 
+                                    from Messages m join Utilisateur uExpe on uExpe.id_utilisateur = m.idExpe
+                                    join Utilisateur uDest on uDest.id_utilisateur = m.idDest 
+                                     where (m.idExpe = ? and m.idDest = ?) or (m.idExpe = ? and m.idDest = ?) 
+                                     order by m.date asc") ;  
+        $stmt->execute([$id, $idDest, $idDest, $id]) ;
+        $res = $stmt->fetchAll(PDO::FETCH_ASSOC); 
+        return $res ;
+    }
+
+    public static function envoyerMessage($idExpe, $idDest, $message, $connexion){
+        $stmt = $connexion->prepare("Insert into Messages(idExpe, idDest, contenu) values (?, ?, ?) ;") ;
+        $stmt->execute([$idExpe, $idDest, $message]) ;
+    }
+}
 ?>

@@ -216,13 +216,18 @@ class UtilisateurController{
         }
         if (!empty($_POST['pseudo'])) {
             $nouvPseudo = $_POST['pseudo'] ;
-            $msgPseudo = Utilisateur::verifierPseudo($_POST['pseudo'], $this->connexion) ;
-            if ($msgPseudo == null) {
-                Utilisateur::updatePseudo($this->connexion, $pseudo, $nouvPseudo);
-                $_SESSION['utilisateur']['pseudo'] = $nouvPseudo;
+            if($pseudo == $nouvPseudo){
+                $msgPseudo = null ;
             }
-            else if ($_SESSION['utilisateur']['pseudo'] != $nouvPseudo) {
-                $erreur = true ;
+             else {
+                $msgPseudo = Utilisateur::verifierPseudo($_POST['pseudo'], $this->connexion) ;
+                if ($msgPseudo == null) {
+                    Utilisateur::updatePseudo($this->connexion, $pseudo, $nouvPseudo);
+                    $_SESSION['utilisateur']['pseudo'] = $nouvPseudo;
+                }
+                else if ($_SESSION['utilisateur']['pseudo'] != $nouvPseudo) {
+                    $erreur = true ;
+                }
             }
         }
         if (!empty($_POST['prenom']) && $_POST['prenom'] != $prenom) {
@@ -318,12 +323,14 @@ class UtilisateurController{
         $nbPost = Utilisateur::getNbPost($pseudo, $this->connexion) ;
         $nbFollowers = Utilisateur::getNbFollowers($pseudo, $this->connexion) ;
         $nbFollowing = Utilisateur::getNbFollowing($pseudo, $this->connexion) ;
-        $script = " <script src='/utils/sabonner.js' defer></script>" ;
+        $script = " <script src='/scripts/sabonner.js' defer></script>";
         $statut = utilisateur::getStatut($_SESSION['utilisateur']['pseudo'],$pseudo, $this->connexion) ;
         $button2 = "";
+        $button3="";
         if ($pseudo == $_SESSION['utilisateur']['pseudo']) {
             $button = "<a href='/editProfil/0' class='bouton' id='btEditProfil'>Edit account</a>";
             $button2 = "<a href='/deconnexion' class='bouton deconnexion' id='deconnexion'>log out</a>";
+            $button3 = "<button class='btsSuppPost'><i class='fa-solid fa-trash'></i></button>";
 
         } elseif (empty($statut)) {
             $statutInverse = Utilisateur::getStatut($pseudo, $_SESSION['utilisateur']['pseudo'],$this->connexion) ;

@@ -44,6 +44,13 @@ class Recherche
         return $data;
     }
 
+    public static function rechercherToutAPI($mot, $conn)
+    {
+        $data = self::callAPI("https://api.deezer.com/search?q=" . urlencode($mot));
+        $resultats = [];
+        return $data;
+    }
+
 public static function callAPI($url)
 {
     $response = @file_get_contents($url);

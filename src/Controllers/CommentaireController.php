@@ -36,29 +36,21 @@
                     exit;
             }
             $idPublication  = $id ?? null ;
-            $commentaires = Commentaire::getCommentairesAvecArticle($this->connexion, $idPublication);
+            $commentaires = Commentaire::getCommentairesAvecPublication($this->connexion, $idPublication);
             
             header('Content-Type: application/json'); //dit que ça renvoie du json
             echo json_encode($commentaires); //renvoie les commentaires en json
             
         }
-        public function recupererNbCommentairesPublication($id){
+
+        public function supprimerCommentaire($id){
             if(!isset($_SESSION['utilisateur'])){
-                http_response_code(403);
-                exit;
+                    http_response_code(403);
+                    exit;
             }
-
-            $nbCommentaires = Commentaire::getNbCommentairesAvecArticle(
-                $this->connexion,
-                $id
-            );
-
-            
-            header('Content-Type: application/json');
-
-            echo json_encode($nbCommentaires);
-            
-            /*echo $nbCommentaires ;*/
+            $idCommentaire  = $id ?? null ;
+            $commentaires = Commentaire::supprimerCommentaire($this->connexion, $idCommentaire);
+            echo "success" ;
         }
     }
 ?>

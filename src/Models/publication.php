@@ -122,6 +122,19 @@ class Publication
     }
 
 
+    public static function suppPublication($id, $connexion)
+    {
+        Publication::deletePublication($id, $connexion);
+    }
+    public static function deletePublication($id, $conn)
+    {
+        $stmt = $conn->prepare("DELETE FROM Publication WHERE id_publication = :id");
+        $stmt->execute(['id' => $id]);
+        $deleted = $stmt->rowCount();
+        error_log("Suppression de publication $id, lignes affectées: $deleted");
+        return $deleted;
+    }
+
 
     public static function getNbCommentaires($connexion, $idPublication)
     {
@@ -139,32 +152,135 @@ class Publication
         return $nbCommentaires;
     }
 
+    
+    
     public static function getPublications($connexion)
     {
         try {
-            $sql = "SELECT p.id_publication, p.contenu, p.date_publication, p.lien, COALESCE(u.pseudo, 'unknown') AS pseudo,
-                COUNT(DISTINCT l.id_like) AS nbLike, COUNT(DISTINCT c.id_commentaire) AS nbCommentaire
+            $id = Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $connexion);
+            $sql = "    SELECT * FROM (  
+        (SELECT p.id_publication, p.contenu, p.date_publication, p.lien, COALESCE(u.pseudo, 'unknown') AS pseudo,    
+                (SELECT COUNT(*) FROM LikePublication l WHERE l.id_publication = p.id_publication) AS nbLike, (SELECT COUNT(*) FROM Commentaire c WHERE c.id_publication = p.id_publication) AS nbCommentaire, 
+                EXISTS (
+                    SELECT 1 
+                    FROM EtreAmis e2 
+                    WHERE e2.id_utilisateur2 = ? 
+                      AND e2.id_utilisateur1 = p.id_utilisateur 
+                      AND e2.statut = 'ami'
+                ) AS sontAmis, ExistS (
+                    SELECT 1 
+                    FROM LikePublication l2 
+                    WHERE l2.id_publication = p.id_publication 
+                      AND l2.id_utilisateur = ?
+                ) AS aLikePublication,
+                Exists (
+                    SELECT 1 
+                    FROM Commentaire c2 
+                    WHERE c2.id_publication = p.id_publication 
+                      AND c2.id_utilisateur = ?
+                ) AS aCommenterPublication,
+                Exists (
+                    SELECT 1
+                    FROM Messages m
+                    WHERE m.idExpe = ?
+                      AND m.idDest = p.id_utilisateur 
+                ) AS aEnvoyerMessage 
             FROM Publication p
             JOIN Utilisateur u ON p.id_utilisateur = u.id_utilisateur
-            LEFT JOIN LikePublication l ON p.id_publication = l.id_publication
-            LEFT JOIN Commentaire c ON p.id_publication = c.id_publication
-            GROUP BY p.id_publication, p.contenu, p.date_publication, p.lien, u.pseudo
-            ORDER BY p.date_publication DESC; ";
+            JOIN EtreAmis e ON p.id_utilisateur = e.id_utilisateur2 and e.id_utilisateur1 = ? and e.statut='ami'
+            WHERE p.id_utilisateur != ? 
+            Order BY p.date_publication DESC
+            LIMIT 85) 
+    UNION ALL
+            (SELECT p.id_publication, p.contenu, p.date_publication, p.lien, COALESCE(u.pseudo, 'unknown') AS pseudo,    
+                (SELECT COUNT(*) FROM LikePublication l WHERE l.id_publication = p.id_publication) AS nbLike, (SELECT COUNT(*) FROM Commentaire c WHERE c.id_publication = p.id_publication) AS nbCommentaire, 
+                EXISTS (
+                    SELECT 1 
+                    FROM EtreAmis e2 
+                    WHERE e2.id_utilisateur2 = ? 
+                      AND e2.id_utilisateur1 = p.id_utilisateur 
+                      AND e2.statut = 'ami'
+                ) AS sontAmis, ExistS (
+                    SELECT 1 
+                    FROM LikePublication l2 
+                    WHERE l2.id_publication = p.id_publication 
+                      AND l2.id_utilisateur = ?
+                ) AS aLikePublication,
+                Exists (
+                    SELECT 1 
+                    FROM Commentaire c2 
+                    WHERE c2.id_publication = p.id_publication 
+                      AND c2.id_utilisateur = ?
+                ) AS aCommenterPublication,
+                Exists (
+                    SELECT 1
+                    FROM Messages m
+                    WHERE m.idExpe = ? 
+                      AND m.idDest = p.id_utilisateur 
+                ) AS aEnvoyerMessage 
+            FROM Publication p
+            JOIN Utilisateur u ON p.id_utilisateur = u.id_utilisateur
+            WHERE p.id_utilisateur != ? and u.privee = 0 and not exists (
+                    SELECT 1 
+                    FROM EtreAmis e2 
+                    WHERE e2.id_utilisateur1 = ? 
+                      AND e2.id_utilisateur2 = p.id_utilisateur 
+                      AND e2.statut = 'ami'
+                ) 
+            Order BY p.date_publication DESC
+             LIMIT 15) 
+    ) AS feed 
+    ORDER BY date_publication DESC
+    LIMIT 100; ";
+            $params = [
+                $id, $id, $id, $id, $id, $id, $id, $id, $id, $id, $id, $id
+            ];
             $stmt = $connexion->prepare($sql);
-            $stmt->execute();
+            $stmt->execute($params);
             $publications = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            if (empty($publications)) {
+                return [];
+            }
+
             foreach ($publications as $key => $publication) {
                 $publications[$key]['like'] = Like::aLikePublication(
                     $connexion,
                     $publication['id_publication'],
                     Utilisateur::getId($_SESSION['utilisateur']['pseudo'], $connexion)
                 );
+                $publications[$key]['score'] = self::calculerScore($publication['nbLike'], $publication['nbCommentaire'], $publication['sontAmis'], $publication['aLikePublication'], $publication['aCommenterPublication'], $publication['aEnvoyerMessage'], $publication['date_publication']);
             }
+            usort($publications, function ($a, $b) {
+                return $b['score'] <=> $a['score'];
+            });
+            
+            $_SESSION['feed'] = $publications;
+            $_SESSION['feedIndex'] = 15;
+            
+            
+
         } catch (PDOException $e) {
             echo "<p>Error while fetching posts : " . $e->getMessage() . "</p>";
             $publications = [];
         }
-        return $publications;
+        return array_slice($publications, 0, 15);
+    }
+
+    private static function calculerScore($nbLike, $nbCommentaire, $sontAmis, $aLikePublication, $aCommenterPublication, $aEnvoyerMessage, $datePublication)
+    {
+        
+    $ageHours = (time() - strtotime($datePublication)) / 3600;
+    $likeScore = min(0.9 * log($nbLike + 1), 8);  
+    $commentScore = min(1.5 * log($nbCommentaire + 1), 8); 
+
+    return
+        ($sontAmis ? 8 : 0)
+        + ($aEnvoyerMessage ? 3 : 0)
+        + ($aCommenterPublication ? 2 : 0)
+        + ($aLikePublication ? 1 : 0)
+        + $likeScore
+        + $commentScore
+        - ($ageHours * 0.25);
     }
 
     public static function getUserPublications($id, $connexion)

@@ -1,20 +1,5 @@
 const commentairePosts = document.querySelectorAll(".btCommenter");
 
-async function chargerNbCommentaires(id, bouton){
-    try{
-        const reponse = await fetch(`/nbCommentaires/${parseInt(id)}`);
-        if(!reponse.ok) return;
-
-        const nb = await reponse.json();
-        const nbCommentaires = document.createElement("p");
-        nbCommentaires.textContent = nb;
-        bouton.parentElement.appendChild(nbCommentaires)
-
-    } catch(e){
-        console.error("Erreur réseau", e);
-    }
-}
-
 const commenter = (evt) => { //pas besoin de async car on manipule juste le dom, pas de await
     evt.preventDefault();
 
@@ -52,8 +37,13 @@ const commenter = (evt) => { //pas besoin de async car on manipule juste le dom,
     btPublier.innerHTML = "<i class='fa-regular fa-paper-plane'></i>";
 
     divCommentaires.appendChild(texteCommentaires); //on ajoute tout dans la grande div des commentaires
-    divCommentaires.appendChild(zoneCommentaire);
-    divCommentaires.appendChild(btPublier);
+    const inputWrapper = document.createElement("div");
+    inputWrapper.style.cssText = "display:flex; gap:0.5rem; align-items:center;";
+
+    inputWrapper.appendChild(zoneCommentaire);
+    inputWrapper.appendChild(btPublier);
+    divCommentaires.appendChild(texteCommentaires);
+    divCommentaires.appendChild(inputWrapper);
 
     texteCommentaires.appendChild(zoneAffichageCommentaires); //on ajoute les commentaires existants sous le titre
 
@@ -63,47 +53,50 @@ const commenter = (evt) => { //pas besoin de async car on manipule juste le dom,
 
     chargerCommentaires(id, zoneAffichageCommentaires);
 
-    //quand le bouton envoyer est cliqué
-    btPublier.addEventListener('click', async() => {
+    btPublier.addEventListener('click', async () => {
         const contenu = zoneCommentaire.value.trim();
-        if(!contenu) return ; //ne rien faire si le commentaire est vide
+        if (!contenu) return;
 
-        try{
-            //appel du fetch pour envoyer le commentaire
-            const reponse = await fetch(`/commenter/${parseInt(id)}`, { method: 'POST', headers: { 'Content-Type' : 'application/json' }, body: JSON.stringify({ contenu }) });
-            if (!reponse.ok) {
-                console.error("Erreur serveur");
-                return;
-            }
-            else if(document.getElementById(id).querySelector("h3").textContent !== pseudoUtilisateur){
-                let notif = await fetch(`/creerNotif/commentaire/${id}`, {method : "POST"}) ;
-                if(!notif.ok){
-                    console.log("Erreur lors de l'envoie de la notif") ;
-                }
-                else{
-                    let data = {
-                        "id_notif" : (await notif.text()).trim(),
-                        "type" : "notif",
-                        "to" : document.getElementById(id).querySelector("h3").textContent ,
-                        "date_notification" : new Date().toLocaleString(),
-                        "content" : `${pseudoUtilisateur} commented your post`
-                    } ;
-                    console.log(data) ;
-                    window.socket.send(JSON.stringify(data)) ;
-                }
-            }
-            const resultat = (await reponse.text()).trim();
+        try {
+            const reponse = await fetch(`/commenter/${parseInt(id)}`, { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify({ contenu }) 
+            });
 
-            //vide le input et recharge les commentaires
-            zoneCommentaire.value = "" ; 
+            if (!reponse.ok) throw new Error("Erreur lors de l'envoi du commentaire");
+
+            zoneCommentaire.value = ""; 
             zoneAffichageCommentaires.innerHTML = "";
-            chargerCommentaires(id, zoneAffichageCommentaires);
+            await chargerCommentaires(id, zoneAffichageCommentaires); // On recharge tout de suite
+
+
+            let auteurPost = document.getElementById("pseudoUtilisateur")?.textContent.replace('@', '');
+            if(!auteurPost) {
+                auteurPost = publication.querySelector("h3")?.textContent.replace('@', '') || null;
+            };
+
+            if (auteurPost !== pseudoUtilisateur) {
+                let notif = await fetch(`/creerNotif/commentaire/${id}`, { method: "POST" });
+                if (notif.ok) {
+                    let id_notif_brut = await notif.text();
+                    let data = {
+                        "id_notif": id_notif_brut.trim(),
+                        "type": "notif",
+                        "to": auteurPost,
+                        "date_notification": new Date().toLocaleString(),
+                        "content": `${pseudoUtilisateur} commented your post`,
+                        "redirection": `/profil/${auteurPost}/${id}`
+                    };
+                    window.socket.send(JSON.stringify(data));
+                }
+            }
 
         } catch (e) {
-            console.error("Erreur réseau", e);
+            console.error("Erreur :", e);
         }
     });
-    
+   
 }
 
 async function chargerCommentaires(id, zoneAffichageCommentaires) {
@@ -122,16 +115,11 @@ async function chargerCommentaires(id, zoneAffichageCommentaires) {
             afficherCommentaire(commentaire, zoneAffichageCommentaires);
         });
         
-        /*
-        for(let i = 4; i > 0; i--){
-            afficherCommentaire(commentaires[i], zoneAffichageCommentaires);
-        }
-        */
 
         if(commentaires.length > NB_MAX){ //si plus de 4 commentaires, on ajoute le bouton voir tout
 
             const btVoirtout = document.createElement("button");
-            btVoirtout.setAttribute("class", "btAffichageCommentaires");
+            btVoirtout.setAttribute("class", "btAffichageCommentaires"); 
             btVoirtout.textContent = "show all comments";
             zoneAffichageCommentaires.appendChild(btVoirtout); //on ajoute le bouton voir tout au dom
 
@@ -162,11 +150,14 @@ function afficherCommentaire(commentaire, zoneAffichageCommentaires){
     const divComm = document.createElement("div");
     divComm.setAttribute("class", "commentaires");
 
+    //const photoProfil = document.createElement("img");
+    //photoProfil.src = ;
+
     const pseudo = document.createElement("p");
     pseudo.textContent = commentaire.pseudo;
 
     const date = document.createElement("p");
-    date.textContent = commentaire.date_commentaire;
+    date.textContent = window.timeAgoEnglish(commentaire.date_commentaire);
 
     const contenu = document.createElement("p");
     contenu.textContent = commentaire.contenu;
@@ -175,13 +166,45 @@ function afficherCommentaire(commentaire, zoneAffichageCommentaires){
     divComm.appendChild(date);
     divComm.appendChild(contenu);
 
+    //affichage de la poubelle que si c'est le bon utilisateur
+    if(commentaire.pseudo === pseudoUtilisateur){
+        const poubelle = document.createElement("button");
+        poubelle.setAttribute("class", "btEnvoyer");
+        poubelle.setAttribute("type", "button");
+        poubelle.innerHTML = "<i class='fa-solid fa-trash'></i>";
+        poubelle.addEventListener('click', async(evt) =>{
+            console.log(commentaire.id_commentaire)
+            try{
+                const reponse = await fetch(`/suppCommentaire/${parseInt(commentaire.id_commentaire)}`);
+                if (!reponse.ok) {
+                    console.error("Erreur serveur");
+                    return;
+                }
+                else {
+                    divComm.remove();
+                    console.log("ca marche")
+                }
+
+            } catch (e) {
+                console.error("Erreur réseau", e);
+            }
+        })
+        divComm.appendChild(poubelle);
+    }
+    
+
     zoneAffichageCommentaires.appendChild(divComm);
 }
 
-commentairePosts.forEach(post => {
+/* commentairePosts.forEach(post => {
     const publication = post.parentElement;
     const id = publication.id;
 
-    chargerNbCommentaires(id, post);
     post.addEventListener('click', commenter);
+}); */
+
+document.addEventListener("click", (evt) => {
+    const bouton = evt.target.closest(".btCommenter");
+    if (!bouton) return;
+    commenter({ currentTarget: bouton, preventDefault: () => {} });
 });
